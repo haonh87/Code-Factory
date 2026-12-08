@@ -10,10 +10,10 @@ delivery_context: brownfield
 artifact_role: primary
 artifact_kind: primary-note
 source_of_truth: true
-status: draft
+status: reviewed
 governance_ref: "project-context/project-context.md"
 governance_profile: strict
-governance_status: CHECKS_PENDING
+governance_status: ALIGNED
 checklist_refs:
   - "project-context/checklists/strict.md"
 change_id: ""
@@ -25,7 +25,7 @@ spec_refs:
   brd: ""
   srs: ""
   card: "product-specs/cards/a5-release-integration.md"
-spec_status: draft
+spec_status: frozen
 planning_track: full
 execution_mode: agentic
 execution_roles: ["developer", "qc", "devops"]
@@ -64,12 +64,12 @@ gate_reviews:
   task_plan_reviewed_at: ""
   uat_reviewed_by: []
   uat_reviewed_at: ""
-  release_reviewed_by: []
-  release_reviewed_at: ""
+  release_reviewed_by: ["devops"]
+  release_reviewed_at: "2026-12-08T14:20:56.389408+00:00"
   business_acceptance_reviewed_by: []
   business_acceptance_reviewed_at: ""
-  dod_reviewed_by: []
-  dod_reviewed_at: ""
+  dod_reviewed_by: ["qc"]
+  dod_reviewed_at: "2026-12-08T14:20:56.389408+00:00"
 content_skills:
   - "codex-workflow-chain"
   - "testing"
@@ -223,9 +223,9 @@ notes: ["Integrated accepted maintenance scope; no new business rule"]
 
 ## Release Summary
 ```yaml
-status: PENDING
-reviewers: []
-notes: ["Technically ready; human exact-artifact release approval pending", "Authorize PR26 merge, immutable v2.11.0 tag, retained assets and public download verification only after signed gates and final/main CI"]
+status: PASS
+reviewers: ["devops"]
+notes: ["Human accepted this exact artifact and bounded promotion scope in normal Terminal", "Authorize PR26 merge, immutable v2.11.0 tag, retained assets and public download verification only after signed gates and final/main CI"]
 ```
 
 ## Business Acceptance Summary
@@ -262,7 +262,7 @@ next_action: "Human review of the exact artifact; independent receipt verificati
 ```
 
 The DONE value is an advisory technical recommendation, not human approval or protocol
-closure. Release Summary and gate metadata remain pending until actual human review.
+closure. Actual human review is recorded in gate metadata and evidence/release-acceptance.json; trusted receipts must still be independently verified.
 
 ## Session Handoff
 
