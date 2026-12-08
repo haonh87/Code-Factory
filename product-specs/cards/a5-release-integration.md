@@ -2,7 +2,7 @@
 artifact_id: "a5-release-integration.card"
 artifact_family: product-spec
 spec_type: SPEC_CARD
-spec_status: draft
+spec_status: frozen
 spec_version: "1.0"
 owner: developer
 reviewers: ["qc", "devops"]

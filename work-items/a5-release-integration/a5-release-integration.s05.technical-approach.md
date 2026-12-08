@@ -10,10 +10,10 @@ delivery_context: brownfield
 artifact_role: primary
 artifact_kind: primary-note
 source_of_truth: true
-status: draft
+status: reviewed
 governance_ref: "project-context/project-context.md"
 governance_profile: strict
-governance_status: CHECKS_PENDING
+governance_status: ALIGNED
 checklist_refs:
   - "project-context/checklists/strict.md"
 change_id: ""
@@ -25,7 +25,7 @@ spec_refs:
   brd: ""
   srs: ""
   card: "product-specs/cards/a5-release-integration.md"
-spec_status: draft
+spec_status: frozen
 planning_track: full
 execution_mode: agentic
 execution_roles: ["developer", "qc", "devops"]
@@ -56,8 +56,8 @@ gate_reviews:
   contract_reviewed_at: ""
   dor_reviewed_by: []
   dor_reviewed_at: ""
-  approach_reviewed_by: []
-  approach_reviewed_at: ""
+  approach_reviewed_by: ["developer"]
+  approach_reviewed_at: "2026-12-08T03:53:46.220171+00:00"
   foundation_reviewed_by: []
   foundation_reviewed_at: ""
   task_plan_reviewed_by: []
@@ -286,8 +286,7 @@ checklist_applied:
 checks:
   - "Single integrated release outcome; developer owns technical scope, QC verification, DevOps artifact/release"
   - "No new business rules, schema migration or delegated implementation"
-blocking_items:
-  - "Trusted readiness signatures pending"
+blocking_items: []
 owner: "developer"
 next_action: "Review and sign the prepared readiness packet; then activate exact source and evidence paths."
 ```

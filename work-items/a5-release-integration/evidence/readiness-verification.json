@@ -1,0 +1,37 @@
+{
+  "checked_at": "2026-12-08T03:54:33.483Z",
+  "checks": [
+    {
+      "gate": "spec",
+      "valid": true,
+      "role_matches": true,
+      "host_matches": true,
+      "host_digest": "6708066e3dfcc4d94177b888eb88c08def0fbafc6b9bf5aeaa7a14cc3c3b7da2"
+    },
+    {
+      "gate": "dor",
+      "valid": true,
+      "role_matches": true,
+      "host_matches": true,
+      "host_digest": "6708066e3dfcc4d94177b888eb88c08def0fbafc6b9bf5aeaa7a14cc3c3b7da2"
+    },
+    {
+      "gate": "approach",
+      "valid": true,
+      "role_matches": true,
+      "host_matches": true,
+      "host_digest": "ef4cf61bdf52c51591da3d9b76161542e0b04be564475d544e40c93e235fd4c7"
+    },
+    {
+      "gate": "task_plan",
+      "valid": true,
+      "role_matches": true,
+      "host_matches": true,
+      "host_digest": "bf12fd3087bb4e0181f19998c67c13308c5f50788faf9d895b72612e1c590026"
+    },
+    {
+      "gate": "work-item",
+      "valid": true
+    }
+  ]
+}

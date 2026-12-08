@@ -170,3 +170,7 @@ and host digests independently, then activate exact planned paths plus generated
 runtime and owning evidence; execute T1-T10. Keep final publication gated by exact
 artifact DoD/Release. Context checkpoint attempt returned: Installed helper cannot
 read a different project root; this note owns the durable handoff.
+
+### Activated — 2026-12-08
+
+Actual human acceptance and normal-Terminal readiness completed at 03:54 UTC. Independent verification confirms work-item approval plus four valid, correctly role-bound and host-bound readiness receipts (evidence/readiness-verification.json). Supported CLI activated s07 with the exact planned paths and generated-runtime/evidence scope. Source integration reuses the completed child implementations and their recorded RED/GREEN evidence; each source patch is followed by its independent regression suite. Any integration-specific behavior correction requires a fresh reproducing failure before the fix. No new behavior is invented during composition. Next: T1-T6 in order, then candidate metadata and full integrated qualification.
