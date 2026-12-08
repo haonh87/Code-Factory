@@ -1,0 +1,11 @@
+{
+  "run_id": 48012648515,
+  "job_id": 147294061217,
+  "conclusion": "failure",
+  "findings": [
+    "Python default Windows text encoding changes UTF-8 oracle input",
+    "Checkout CRLF conversion changes reviewed vendor digest"
+  ],
+  "correction": "Disposable CI runner: PYTHONUTF8=1 and core.autocrlf=false before checkout. Assertions and vendor bytes unchanged.",
+  "url": "https://github.com/haonh87/Code-Factory/actions/runs/48012648515/job/147294061217"
+}

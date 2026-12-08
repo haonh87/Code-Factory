@@ -15,6 +15,8 @@ jobs:
     name: MCP installers (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
     timeout-minutes: 10
+    env:
+      PYTHONUTF8: "1"
     strategy:
       fail-fast: false
       matrix:
@@ -24,6 +26,8 @@ jobs:
           - os: windows-2022
             installer-pattern: pwsh|PowerShell
     steps:
+      - name: Preserve reviewed vendor bytes during checkout
+        run: git config --global core.autocrlf false
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
