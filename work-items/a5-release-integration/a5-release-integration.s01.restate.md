@@ -287,11 +287,12 @@ decision_owner: "agent"
 protocol_owner: "maintainer"
 reviewed_by: "maintainer"
 reviewed_at: "2026-12-08T03:53:57.481Z"
-handoff_target: "definition-of-done"
-last_transition_action: "verify"
-last_transition_at: "2026-12-08T13:54:59.648Z"
+handoff_target: "protocol-close"
+last_transition_action: "approve-closeout-bundle"
+last_transition_at: "2026-12-08T14:20:56.389408+00:00"
 required_actions:
   - {"id":"se:7ff9803d472887ffd040a0dc215c07a71161dcd62169b1630fe72ad9c37fa9c0","kind":"workflow_followup","text":"Collect DoD evidence and close the work item when ready."}
+  - {"id":"se:b8105993482c3538513737ffc576d78902490f5977f31a42bc267b33bb575649","kind":"work_item_close","text":"wfc work-item close --work-item a5-release-integration"}
 blockers: []
 review_notes:
   - "Human accepted A5 integrated candidate Card, three admission dispositions, seven ACs and T1-T10; final publication remains gated."
@@ -311,5 +312,6 @@ audit_events:
   - "READINESS_BUNDLE_APPROVED"
   - "WORK_ITEM_ACTIVATED"
   - "VERIFICATION_CONFIRMED"
+  - "CLOSEOUT_BUNDLE_APPROVED"
 ```
 

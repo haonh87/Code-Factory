@@ -174,12 +174,17 @@
   ],
   "change_strategy": "none",
   "change_id": "",
-  "handoff_target": "definition-of-done",
+  "handoff_target": "protocol-close",
   "required_actions": [
     {
       "id": "se:7ff9803d472887ffd040a0dc215c07a71161dcd62169b1630fe72ad9c37fa9c0",
       "kind": "workflow_followup",
       "text": "Collect DoD evidence and close the work item when ready."
+    },
+    {
+      "id": "se:b8105993482c3538513737ffc576d78902490f5977f31a42bc267b33bb575649",
+      "kind": "work_item_close",
+      "text": "wfc work-item close --work-item a5-release-integration"
     }
   ],
   "blockers": [],
@@ -199,7 +204,8 @@
     "WORK_ITEM_APPROVED",
     "READINESS_BUNDLE_APPROVED",
     "WORK_ITEM_ACTIVATED",
-    "VERIFICATION_CONFIRMED"
+    "VERIFICATION_CONFIRMED",
+    "CLOSEOUT_BUNDLE_APPROVED"
   ],
   "review_required": true,
   "approval_status": "APPROVED",
@@ -269,6 +275,15 @@
       "from_status": "ACTIVE",
       "to_status": "VERIFIED",
       "note": "Technical verification completed."
+    },
+    {
+      "timestamp": "2026-12-08T14:20:56.389408+00:00",
+      "action": "approve-closeout-bundle",
+      "actor": "human-review-bundle",
+      "from_status": "VERIFIED",
+      "to_status": "VERIFIED",
+      "note": "APPROVED closeout gates: dod, release",
+      "transaction_id": "8ce7a8d3-ce39-46f5-9baf-760a7033b2ed"
     }
   ],
   "resolved_state_history": [

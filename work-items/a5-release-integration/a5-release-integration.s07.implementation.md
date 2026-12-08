@@ -259,3 +259,19 @@ finalized-host preflight passes in a separate project export without any real
 approval or receipt. Evidence/release-approval-packet.json pins source, gate draft,
 verification files and the retained archive/checksum. Human acceptance and official
 closeout signing remain the only pending gate; no duplicate readiness is required.
+
+### Human closeout verified — 2026-12-08
+
+Human acceptance at2026-12-08T14:20:56.389408+00:00 explicitly authorizes QC DoD,
+DevOps Release, PR26 merge, immutable v2.11.0 GitHub publication and public download
+verification under final/main CI. Both trusted signatures independently validate
+against unchanged s08 SHA256 e7c8fbee1d49442c9baba9f2d1f51f720843d027d93b6295718a2a3fab1c6f9d.
+Evidence: evidence/closeout-verification.json and evidence/release-acceptance.json.
+The signed host remains untouched. Source/readiness/retained-archive guards pass.
+Remote main is still0ba639fd5717e9c77139160df7e6b8e37d29d1ef; v2.10.2 remains latest.
+
+Branch finish: verify, DoD, findings and exceptions PASS; merge is allowed after
+the approval/evidence commit passes required CI. No branch deletion or worktree
+cleanup is requested. Publication and public download verification must precede
+protocol closure. Next: push reconciled approval state, final-head CI, merge with
+expected-head guard, main CI/payload comparison, immutable release publication.

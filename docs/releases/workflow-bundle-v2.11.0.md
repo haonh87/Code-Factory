@@ -1,6 +1,6 @@
 # workflow-bundle v2.11.0 candidate
 
-Status: unpublished; technical qualification passed, final human QC/Release pending. No release tag or asset is created by this record.
+Status: unpublished; technical qualification and human QC/Release approved; promotion pending. No release tag or asset is created by this record.
 
 ## Scope
 
@@ -50,6 +50,8 @@ files and context. Any later real installation is a separate selected-project ac
 
 ## Release Gates
 
-Technical checks are complete. HOLD for exact-artifact human QC/Release approval,
-then final PR/main checks before merge/tag/publication.
+Technical checks and exact-artifact human QC/Release approval are complete.
+Trusted QC and DevOps receipts bind s08 SHA256
+e7c8fbee1d49442c9baba9f2d1f51f720843d027d93b6295718a2a3fab1c6f9d.
+Require final PR/main checks before merge/tag/publication.
 Promotion must use the verified archive bytes; no npm registry publication is implied.
