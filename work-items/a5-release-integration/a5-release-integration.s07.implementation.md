@@ -295,3 +295,11 @@ publication status; root and packaged README retain their candidate snapshot.
 No real installation, npm publication, branch deletion, tag replacement or worktree
 cleanup occurred. Next: commit publication evidence, close the VERIFIED work item
 through the CLI with no waiver, then merge the evidence follow-up into main.
+
+### Protocol closure — 2026-12-08
+
+The official CLI close transition succeeded: protocol_status=DONE, approval_status=
+APPROVED, current_step=s08, no uncommitted-delivery waiver. All publication controls
+are satisfied. The branch/worktree is retained; archival and cleanup are not run.
+The remaining repository action is the documentation-only follow-up PR carrying
+publication evidence and this DONE state; it cannot alter the v2.11.0 tag or assets.

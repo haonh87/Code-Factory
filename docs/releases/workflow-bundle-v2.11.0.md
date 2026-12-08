@@ -96,3 +96,7 @@ Review the selected home/project, then use an explicit managed update, for examp
 Use `--mode claude` for Claude. Publication itself leaves existing installations
 unchanged. For rollback retain the exact v2.10.2 artifact above and use intentional
 reinstall/restore; ordinary update refuses downgrades.
+
+The canonical work item `a5-release-integration` reached **DONE** through the official
+CLI on 2026-12-08 after verified publication, with no delivery waiver. Trusted
+DoD/Release signatures and the signed s08 host remain unchanged.

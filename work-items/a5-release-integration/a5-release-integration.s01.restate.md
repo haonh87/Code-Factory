@@ -172,7 +172,7 @@ are pending. Draft notes do not authorize implementation. See s06 for exact path
 
 ## Work Item Protocol
 ```yaml
-protocol_status: VERIFIED
+protocol_status: DONE
 approval_status: APPROVED
 review_required: true
 work_item_slug: "a5-release-integration"
@@ -287,12 +287,11 @@ decision_owner: "agent"
 protocol_owner: "maintainer"
 reviewed_by: "maintainer"
 reviewed_at: "2026-12-08T03:53:57.481Z"
-handoff_target: "protocol-close"
-last_transition_action: "approve-closeout-bundle"
-last_transition_at: "2026-12-08T14:20:56.389408+00:00"
+handoff_target: "archive-lifecycle"
+last_transition_action: "close"
+last_transition_at: "2026-12-08T14:43:21.879Z"
 required_actions:
-  - {"id":"se:7ff9803d472887ffd040a0dc215c07a71161dcd62169b1630fe72ad9c37fa9c0","kind":"workflow_followup","text":"Collect DoD evidence and close the work item when ready."}
-  - {"id":"se:b8105993482c3538513737ffc576d78902490f5977f31a42bc267b33bb575649","kind":"work_item_close","text":"wfc work-item close --work-item a5-release-integration"}
+  - {"id":"se:15ac75be6e497fc2258348d7cf8447710f06d0ef7e2c6b8a69e689bcafa3cb9c","kind":"workflow_followup","text":"Archive the work item when all downstream lifecycle actions are complete."}
 blockers: []
 review_notes:
   - "Human accepted A5 integrated candidate Card, three admission dispositions, seven ACs and T1-T10; final publication remains gated."
@@ -313,5 +312,6 @@ audit_events:
   - "WORK_ITEM_ACTIVATED"
   - "VERIFICATION_CONFIRMED"
   - "CLOSEOUT_BUNDLE_APPROVED"
+  - "DONE_CONFIRMED"
 ```
 

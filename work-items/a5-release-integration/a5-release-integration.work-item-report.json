@@ -1,6 +1,6 @@
 {
   "materialization_status": "READY",
-  "protocol_status": "VERIFIED",
+  "protocol_status": "DONE",
   "decision_owner": "agent",
   "protocol_owner": "maintainer",
   "raw_request_summary": "Integrate A5 qualified source and completed security corrections into one immutable candidate with compatibility verification and archive qualification.",
@@ -174,17 +174,12 @@
   ],
   "change_strategy": "none",
   "change_id": "",
-  "handoff_target": "protocol-close",
+  "handoff_target": "archive-lifecycle",
   "required_actions": [
     {
-      "id": "se:7ff9803d472887ffd040a0dc215c07a71161dcd62169b1630fe72ad9c37fa9c0",
+      "id": "se:15ac75be6e497fc2258348d7cf8447710f06d0ef7e2c6b8a69e689bcafa3cb9c",
       "kind": "workflow_followup",
-      "text": "Collect DoD evidence and close the work item when ready."
-    },
-    {
-      "id": "se:b8105993482c3538513737ffc576d78902490f5977f31a42bc267b33bb575649",
-      "kind": "work_item_close",
-      "text": "wfc work-item close --work-item a5-release-integration"
+      "text": "Archive the work item when all downstream lifecycle actions are complete."
     }
   ],
   "blockers": [],
@@ -205,7 +200,8 @@
     "READINESS_BUNDLE_APPROVED",
     "WORK_ITEM_ACTIVATED",
     "VERIFICATION_CONFIRMED",
-    "CLOSEOUT_BUNDLE_APPROVED"
+    "CLOSEOUT_BUNDLE_APPROVED",
+    "DONE_CONFIRMED"
   ],
   "review_required": true,
   "approval_status": "APPROVED",
@@ -284,6 +280,14 @@
       "to_status": "VERIFIED",
       "note": "APPROVED closeout gates: dod, release",
       "transaction_id": "8ce7a8d3-ce39-46f5-9baf-760a7033b2ed"
+    },
+    {
+      "timestamp": "2026-12-08T14:43:21.879Z",
+      "action": "close",
+      "actor": "coordinator",
+      "from_status": "VERIFIED",
+      "to_status": "DONE",
+      "note": "Human QC/Release verified; PR26 merged; final/main CI12/12; immutable v2.11.0 published; both assets byte-identical and public smoke4/4. No waiver."
     }
   ],
   "resolved_state_history": [
