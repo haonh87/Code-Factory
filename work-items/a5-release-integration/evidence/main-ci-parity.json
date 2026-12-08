@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "merge_commit": "7ff5edf723170c48e467fd60283648c545f95bef",
+  "main_ci_run": 48083018852,
+  "files": 950,
+  "compared": [
+    "paths",
+    "sizes",
+    "modes",
+    "contents"
+  ],
+  "release_archive_sha256": "3ecf6accad18179d1ec1bfecf396aaff45bba836c9d10a09075b733cf973206e",
+  "ci_archive_sha256": "593e3e60a562b933dad975e13989744058a004bddf9b94d8a5bd2603445aae8f",
+  "differences": []
+}

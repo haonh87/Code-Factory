@@ -275,3 +275,23 @@ the approval/evidence commit passes required CI. No branch deletion or worktree
 cleanup is requested. Publication and public download verification must precede
 protocol closure. Next: push reconciled approval state, final-head CI, merge with
 expected-head guard, main CI/payload comparison, immutable release publication.
+
+### Publication verified — 2026-12-08
+
+PR26 merged at7ff5edf723170c48e467fd60283648c545f95bef after final CI48081411545
+passed all12 jobs. Main CI48083018852 also passed all12; all950 main artifact files
+match approved contents/modes/sizes. Tag v2.11.0 was absent, then created on that
+verified merge commit. Release published at2026-12-08T14:39:47Z with the retained
+archive SHA2563ecf6accad18179d1ec1bfecf396aaff45bba836c9d10a09075b733cf973206e
+and checksum file. Both public downloads match original bytes; Node22 public smoke
+passes all4 Codex/Claude global/project scenarios. See evidence/publication.json,
+main-ci.json, main-ci-parity.json and public-smoke.log.
+
+The post-publication delta only records results. All signed s08 bytes, source files
+and archive bytes remain unchanged. An attempted README publication-pointer update
+was refused by VERIFIED capability locks before any README write; locks were not
+weakened. The versioned release record and public GitHub Release own the completed
+publication status; root and packaged README retain their candidate snapshot.
+No real installation, npm publication, branch deletion, tag replacement or worktree
+cleanup occurred. Next: commit publication evidence, close the VERIFIED work item
+through the CLI with no waiver, then merge the evidence follow-up into main.

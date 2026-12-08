@@ -1,0 +1,74 @@
+{
+  "release": {
+    "assets": [
+      {
+        "apiUrl": "https://api.github.com/repos/haonh87/Code-Factory/releases/assets/850861525",
+        "contentType": "application/octet-stream",
+        "createdAt": "2026-12-08T14:39:44Z",
+        "digest": "sha256:13fc472df841ef7bdd8074bcbf1320fc2df226b1436c164dd6168b73f48cc8a0",
+        "downloadCount": 0,
+        "id": "RA_kwDORveAMc4ytx3V",
+        "label": "",
+        "name": "SHA256SUMS",
+        "size": 93,
+        "state": "uploaded",
+        "updatedAt": "2026-12-08T14:39:44Z",
+        "url": "https://github.com/haonh87/Code-Factory/releases/download/v2.11.0/SHA256SUMS"
+      },
+      {
+        "apiUrl": "https://api.github.com/repos/haonh87/Code-Factory/releases/assets/850861529",
+        "contentType": "application/x-gtar",
+        "createdAt": "2026-12-08T14:39:44Z",
+        "digest": "sha256:3ecf6accad18179d1ec1bfecf396aaff45bba836c9d10a09075b733cf973206e",
+        "downloadCount": 0,
+        "id": "RA_kwDORveAMc4ytx3Z",
+        "label": "",
+        "name": "workflow-bundle-2.11.0.tgz",
+        "size": 1675281,
+        "state": "uploaded",
+        "updatedAt": "2026-12-08T14:39:45Z",
+        "url": "https://github.com/haonh87/Code-Factory/releases/download/v2.11.0/workflow-bundle-2.11.0.tgz"
+      }
+    ],
+    "isDraft": false,
+    "isPrerelease": false,
+    "publishedAt": "2026-12-08T14:39:47Z",
+    "tagName": "v2.11.0",
+    "targetCommitish": "7ff5edf723170c48e467fd60283648c545f95bef",
+    "url": "https://github.com/haonh87/Code-Factory/releases/tag/v2.11.0"
+  },
+  "tag": {
+    "ref": "refs/tags/v2.11.0",
+    "node_id": "REF_kwDORveAMbFyZWZzL3RhZ3MvdjIuMTEuMA",
+    "url": "https://api.github.com/repos/haonh87/Code-Factory/git/refs/tags/v2.11.0",
+    "object": {
+      "sha": "7ff5edf723170c48e467fd60283648c545f95bef",
+      "type": "commit",
+      "url": "https://api.github.com/repos/haonh87/Code-Factory/git/commits/7ff5edf723170c48e467fd60283648c545f95bef"
+    }
+  },
+  "final_pr_ci": {
+    "run": 48081411545,
+    "head": "e2380371671cdfad2786295636bfec91ea5b45a7",
+    "conclusion": "success",
+    "jobs_passed": 12
+  },
+  "main_ci": {
+    "run": 48083018852,
+    "head": "7ff5edf723170c48e467fd60283648c545f95bef",
+    "conclusion": "success",
+    "jobs_passed": 12
+  },
+  "public_download_verification": {
+    "status": "PASS",
+    "both_assets_byte_identical": true,
+    "command": [
+      "/Users/haonguyen87/.nvm/versions/node/v22.23.2/bin/node",
+      "packages/workflow-bundle/test/release-candidate-artifact-smoke.test.js"
+    ],
+    "exit_code": 0,
+    "log": "public-smoke.log",
+    "node": "22.23.2",
+    "combinations": 4
+  }
+}

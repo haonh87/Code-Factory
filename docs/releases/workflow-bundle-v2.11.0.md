@@ -1,10 +1,10 @@
-# workflow-bundle v2.11.0 candidate
+# Workflow Bundle v2.11.0
 
-Status: unpublished; technical qualification and human QC/Release approved; promotion pending. No release tag or asset is created by this record.
+Status: **PUBLISHED** — [GitHub Release](https://github.com/haonh87/Code-Factory/releases/tag/v2.11.0), 2026-12-08T14:39:47Z.
 
 ## Scope
 
-Candidate source starts at main 0ba639fd5717e9c77139160df7e6b8e37d29d1ef and preserves
+Release source starts at main 0ba639fd5717e9c77139160df7e6b8e37d29d1ef and preserves
 v2.10.2 session briefing and CLI update-source fixes. It integrates A3–A4 opt-in
 execution evidence (d83a17e), A5 config/list/finalization corrections (d62caba),
 NotebookLM pinned provisioning (dfa3d90), MCP TOML atomic encoding (3786a3a),
@@ -53,5 +53,46 @@ files and context. Any later real installation is a separate selected-project ac
 Technical checks and exact-artifact human QC/Release approval are complete.
 Trusted QC and DevOps receipts bind s08 SHA256
 e7c8fbee1d49442c9baba9f2d1f51f720843d027d93b6295718a2a3fab1c6f9d.
-Require final PR/main checks before merge/tag/publication.
+Final PR and main checks passed before merge/tag/publication.
 Promotion must use the verified archive bytes; no npm registry publication is implied.
+
+
+## Publication Evidence
+
+[PR26](https://github.com/haonh87/Code-Factory/pull/26) merged at
+`7ff5edf723170c48e467fd60283648c545f95bef`, the immutable `v2.11.0` tag target.
+[Final PR CI](https://github.com/haonh87/Code-Factory/actions/runs/48081411545)
+and [main CI](https://github.com/haonh87/Code-Factory/actions/runs/48083018852)
+passed all 12 jobs each. The main CI archive matches all 950 payload files by path,
+content, size and mode. The original local archive was published without repacking.
+
+| Asset | SHA-256 |
+|---|---|
+| workflow-bundle-2.11.0.tgz | `3ecf6accad18179d1ec1bfecf396aaff45bba836c9d10a09075b733cf973206e` |
+| SHA256SUMS | `13fc472df841ef7bdd8074bcbf1320fc2df226b1436c164dd6168b73f48cc8a0` |
+
+Both downloaded assets are byte-identical to the approved originals. The public
+archive passes all 4 Codex/Claude global/project install/update scenarios on
+Node 22.23.2. Evidence: [publication.json](../../work-items/a5-release-integration/evidence/publication.json),
+[public smoke log](../../work-items/a5-release-integration/evidence/public-smoke.log),
+[main payload parity](../../work-items/a5-release-integration/evidence/main-ci-parity.json).
+No tag replacement, CI bypass, npm publication or real installation was performed.
+The archive's bundled README remains the pre-publication candidate snapshot; this
+versioned release record and the GitHub Release own the final publication status.
+
+## Install Or Upgrade
+
+Download `workflow-bundle-2.11.0.tgz` and `SHA256SUMS` from the release into one folder:
+
+```sh
+shasum -a 256 -c SHA256SUMS
+npm install -g ./workflow-bundle-2.11.0.tgz
+wfc version
+wfc status --mode codex --json
+```
+
+Review the selected home/project, then use an explicit managed update, for example
+`wfc update --mode codex --scope both --project-root /absolute/path/to/project`.
+Use `--mode claude` for Claude. Publication itself leaves existing installations
+unchanged. For rollback retain the exact v2.10.2 artifact above and use intentional
+reinstall/restore; ordinary update refuses downgrades.
