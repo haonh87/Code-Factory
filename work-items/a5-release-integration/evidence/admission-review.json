@@ -1,0 +1,20 @@
+[
+  {
+    "slug": "integrate-design-checklists-into-sa-ta",
+    "status": "DONE",
+    "approval": "APPROVED",
+    "purpose": "Derive domain-neutral, confidentiality-safe design-readiness rules and checklists from human-capability-documents/docs/design.md for SA and TA while preserving their s01-s04 authority boundary and bundle parity."
+  },
+  {
+    "slug": "closeout-bundle-legacy-dod-compatibility",
+    "status": "ARCHIVED",
+    "approval": "APPROVED",
+    "purpose": "Fix the CR-008 legacy closeout bundle so mandatory DoD cannot be omitted and partial terminal state cannot be recorded as success."
+  },
+  {
+    "slug": "fix-update-source-resolution",
+    "status": "DONE",
+    "approval": "APPROVED",
+    "purpose": ""
+  }
+]

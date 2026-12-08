@@ -1,0 +1,138 @@
+{
+  "materialization_status": "PROPOSED",
+  "protocol_status": "PROPOSED",
+  "decision_owner": "agent",
+  "protocol_owner": "",
+  "raw_request_summary": "Integrate A5 qualified source and completed security corrections into one immutable candidate with compatibility verification and archive qualification.",
+  "request_source": "user",
+  "candidate_count": 1,
+  "split_decision": "single",
+  "dedup_result": "needs_review",
+  "work_items": [
+    {
+      "work_item_slug": "a5-release-integration",
+      "work_item_title": "A5 Release Integration",
+      "work_item_type": "CHANGE",
+      "scope_summary": "Integrate A5 qualified source and completed security corrections into one immutable candidate with compatibility verification and archive qualification.",
+      "primary_outcome": "Integrate A5 qualified source and completed security corrections into one immutable candidate with compatibility verification and archive qualification.",
+      "in_scope": [],
+      "out_of_scope": [],
+      "planning_track": "full",
+      "delivery_context": "brownfield",
+      "sdd_mode": "none",
+      "selected_profile": "strict",
+      "sdd_reasons": [
+        "planning-track-not-quick",
+        "governance-profile-not-default",
+        "risk-not-low-or-medium"
+      ],
+      "sdd_preset": "auto",
+      "sdd_light_profile": "preview",
+      "governance_profile": "strict",
+      "execution_mode": "agentic",
+      "existing_refs": [
+        "work-items/integrate-design-checklists-into-sa-ta",
+        "work-items/closeout-bundle-legacy-dod-compatibility",
+        "work-items/fix-update-source-resolution"
+      ],
+      "collision_notes": [
+        "integrate-design-checklists-into-sa-ta (score=2)",
+        "closeout-bundle-legacy-dod-compatibility (score=1)",
+        "fix-update-source-resolution (score=1)"
+      ],
+      "change_strategy": "none",
+      "change_id": "",
+      "change_reason": "Scope chưa cần change layer riêng.",
+      "change_refs": [],
+      "scaffold_actions": [
+        "npm run scaffold:workflow -- --work-item a5-release-integration --planning-track full --delivery-context brownfield --governance-profile strict",
+        "npm run validate:workflow -- --workflow-root work-items/a5-release-integration --project-root /Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/a5-release-candidate"
+      ],
+      "blockers": [
+        {
+          "id": "se:e6c9ed5e512f94c86944bd912bad0313b7c5dea0f10d51d5f3b28713ff187fc7",
+          "kind": "delivery_blocker",
+          "text": "Có work item gần nghĩa cần review: integrate-design-checklists-into-sa-ta, closeout-bundle-legacy-dod-compatibility, fix-update-source-resolution"
+        }
+      ]
+    }
+  ],
+  "decision_log": [
+    "split_decision=single",
+    "work_item_type=CHANGE",
+    "delivery_context=brownfield",
+    "dedup_result=needs_review",
+    "change_strategy=none",
+    "planning_track=full",
+    "governance_profile=strict",
+    "sdd_preset=auto",
+    "selected_profile=strict",
+    "sdd_mode=none",
+    "sdd_escalation_reasons=planning-track-not-quick|governance-profile-not-default|risk-not-low-or-medium"
+  ],
+  "work_item_slug": "a5-release-integration",
+  "work_item_type": "CHANGE",
+  "delivery_context": "brownfield",
+  "selected_profile": "strict",
+  "sdd_mode": "none",
+  "sdd_preset": "auto",
+  "sdd_light_profile": "preview",
+  "sdd_reasons": [
+    "planning-track-not-quick",
+    "governance-profile-not-default",
+    "risk-not-low-or-medium"
+  ],
+  "workflow_root": "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/a5-release-candidate/work-items/a5-release-integration",
+  "current_step": "",
+  "change_strategy": "none",
+  "change_id": "",
+  "handoff_target": "human-clarify",
+  "required_actions": [
+    {
+      "id": "se:d5a15f685a707db29516b6f9cb72ffba0b3028f7427a1897578f6a7bfd64b5be",
+      "kind": "workflow_followup",
+      "text": "Làm rõ scope để chốt single hay split."
+    },
+    {
+      "id": "se:a48de631afaef68f5dffdbfe4c6293f6b0a78fd6e478bfdb66be7bc1bb4362b5",
+      "kind": "workflow_followup",
+      "text": "Review existing work-items/changes trước khi scaffold."
+    }
+  ],
+  "blockers": [
+    {
+      "id": "se:e6c9ed5e512f94c86944bd912bad0313b7c5dea0f10d51d5f3b28713ff187fc7",
+      "kind": "delivery_blocker",
+      "text": "Có work item gần nghĩa cần review: integrate-design-checklists-into-sa-ta, closeout-bundle-legacy-dod-compatibility, fix-update-source-resolution"
+    }
+  ],
+  "refs": [
+    "work-items/integrate-design-checklists-into-sa-ta",
+    "work-items/closeout-bundle-legacy-dod-compatibility",
+    "work-items/fix-update-source-resolution"
+  ],
+  "audit_events": [
+    "REQUEST_CAPTURED",
+    "CANDIDATE_PROPOSED",
+    "SLUG_LOCKED"
+  ],
+  "bootstrap_gate_status": "NOT_REQUIRED",
+  "bootstrap_gate_ref": "",
+  "bootstrap_reviewed_by": "",
+  "bootstrap_reviewed_at": "",
+  "review_required": true,
+  "approval_status": "PENDING_REVIEW",
+  "reviewed_by": "",
+  "reviewed_at": "",
+  "review_notes": [],
+  "protocol_events": [
+    {
+      "timestamp": "2026-12-08T02:29:39.376Z",
+      "action": "propose",
+      "actor": "agent",
+      "from_status": "INTAKE",
+      "to_status": "PROPOSED",
+      "note": "Initial work item materialization decision."
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "checked_at": "2026-12-08T02:30:48.146Z",
+  "checks": [
+    {
+      "slug": "sdd-evidence-review-contract",
+      "source_root": "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/sdd-evidence-review-contract",
+      "valid": true,
+      "host": "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/sdd-evidence-review-contract/work-items/sdd-evidence-review-contract/sdd-evidence-review-contract.s08.verification.md",
+      "host_sha256": "055f99a202ae1961d43dde89ebdcb6e2488fe04c1810a27973f61d11580a95fe",
+      "receipt_sha256": "055f99a202ae1961d43dde89ebdcb6e2488fe04c1810a27973f61d11580a95fe",
+      "reviewed_by": "qc"
+    },
+    {
+      "slug": "a5-tooling-corrections",
+      "source_root": "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/a5-corrections",
+      "valid": true,
+      "host": "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/a5-corrections/work-items/a5-tooling-corrections/a5-tooling-corrections.s08.verification.md",
+      "host_sha256": "089c023fce3269bc31f5910557824dce8e6803fcc4c31dd92f6ff6699543e1b5",
+      "receipt_sha256": "089c023fce3269bc31f5910557824dce8e6803fcc4c31dd92f6ff6699543e1b5",
+      "reviewed_by": "qc"
+    },
+    {
+      "slug": "pin-notebooklm-launcher-dependency",
+      "source_root": "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory",
+      "valid": true,
+      "host": "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/work-items/pin-notebooklm-launcher-dependency/pin-notebooklm-launcher-dependency.s08.verification.md",
+      "host_sha256": "2276cb6c8c97f013a3f347427c1269ae9d61a53a494a24b035c192d8c6be2732",
+      "receipt_sha256": "2276cb6c8c97f013a3f347427c1269ae9d61a53a494a24b035c192d8c6be2732",
+      "reviewed_by": "qc"
+    },
+    {
+      "slug": "mcp-installer-toml-encoding",
+      "source_root": "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory",
+      "valid": true,
+      "host": "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/work-items/mcp-installer-toml-encoding/mcp-installer-toml-encoding.s08.verification.md",
+      "host_sha256": "184128f1056bee3c7c044ce46168aa68f92c88133204993c2018424143465ba9",
+      "receipt_sha256": "184128f1056bee3c7c044ce46168aa68f92c88133204993c2018424143465ba9",
+      "reviewed_by": "qc"
+    },
+    {
+      "slug": "gitlab-directional-remote-validation",
+      "source_root": "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory",
+      "valid": true,
+      "host": "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/work-items/gitlab-directional-remote-validation/gitlab-directional-remote-validation.s08.verification.md",
+      "host_sha256": "a10dd8efc7e5d54d63b9d40f6337e84de6d9f4a44343a6b3af5b131a2ecbada0",
+      "receipt_sha256": "a10dd8efc7e5d54d63b9d40f6337e84de6d9f4a44343a6b3af5b131a2ecbada0",
+      "reviewed_by": "qc"
+    },
+    {
+      "slug": "validator-spec-reference-containment",
+      "source_root": "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory",
+      "valid": true,
+      "host": "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/work-items/validator-spec-reference-containment/validator-spec-reference-containment.s08.verification.md",
+      "host_sha256": "2e241f9fb75a838c95062733a10ca3e257d9706e341269f0411e3dbca7ba95cc",
+      "receipt_sha256": "2e241f9fb75a838c95062733a10ca3e257d9706e341269f0411e3dbca7ba95cc",
+      "reviewed_by": "qc"
+    },
+    {
+      "slug": "sdd-a5-delivery-pilot",
+      "source_root": "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory",
+      "valid": true,
+      "host": "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/work-items/sdd-a5-delivery-pilot/sdd-a5-delivery-pilot.s08.verification.md",
+      "host_sha256": "12e6a93bf46f4f32947bb7e7c614d75fbd42b739d31449aa8bcb30dc5807dfec",
+      "receipt_sha256": "12e6a93bf46f4f32947bb7e7c614d75fbd42b739d31449aa8bcb30dc5807dfec",
+      "reviewed_by": "qc"
+    }
+  ]
+}
