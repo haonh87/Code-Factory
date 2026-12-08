@@ -1,0 +1,46 @@
+[
+  {
+    "node": "node18",
+    "command": [
+      "/private/tmp/a5-release-tools/node-v18.20.8-darwin-arm64/bin/node",
+      "packages/workflow-bundle/test/release-candidate-artifact-smoke.test.js"
+    ],
+    "exit_code": 0,
+    "stdout": "Running exact v2.11.0 package-artifact smoke...\n\n  PASS: tarball=/private/tmp/a5-release-artifacts/workflow-bundle-2.11.0.tgz\n  PASS: sha256=3ecf6accad18179d1ec1bfecf396aaff45bba836c9d10a09075b733cf973206e\n  PASS: wfc version=2.11.0; Codex/Claude x global/project=4/4\n\nOK: release-candidate-artifact-smoke.test.js passed\n",
+    "stderr": "",
+    "artifact_sha256": "3ecf6accad18179d1ec1bfecf396aaff45bba836c9d10a09075b733cf973206e"
+  },
+  {
+    "node": "node18",
+    "command": [
+      "/private/tmp/a5-release-tools/node-v18.20.8-darwin-arm64/bin/node",
+      "packages/workflow-bundle/test/release-rollback-smoke.test.js"
+    ],
+    "exit_code": 0,
+    "stdout": "Running exact v2.11.0 -> v2.10.2 rollback transition smoke...\n\n  PASS: codex/global installed_version=2.10.2, managed_skills=48, unmanaged_markers=1\n  PASS: codex/project installed_version=2.10.2, managed_skills=48, unmanaged_markers=2\n  PASS: claude/global installed_version=2.10.2, managed_skills=48, unmanaged_markers=1\n  PASS: claude/project installed_version=2.10.2, managed_skills=48, unmanaged_markers=2\n  PASS: candidate_sha256=3ecf6accad18179d1ec1bfecf396aaff45bba836c9d10a09075b733cf973206e\n  PASS: rollback_sha256=b846fa659cd8d1526631efe4cd0fb1dc9e29e45582b9ea294d28c437084cd2d0\n\nOK: release-rollback-smoke.test.js passed\n",
+    "stderr": "",
+    "artifact_sha256": "3ecf6accad18179d1ec1bfecf396aaff45bba836c9d10a09075b733cf973206e"
+  },
+  {
+    "node": "node22",
+    "command": [
+      "/Users/haonguyen87/.nvm/versions/node/v22.23.2/bin/node",
+      "packages/workflow-bundle/test/release-candidate-artifact-smoke.test.js"
+    ],
+    "exit_code": 0,
+    "stdout": "Running exact v2.11.0 package-artifact smoke...\n\n  PASS: tarball=/private/tmp/a5-release-artifacts/workflow-bundle-2.11.0.tgz\n  PASS: sha256=3ecf6accad18179d1ec1bfecf396aaff45bba836c9d10a09075b733cf973206e\n  PASS: wfc version=2.11.0; Codex/Claude x global/project=4/4\n\nOK: release-candidate-artifact-smoke.test.js passed\n",
+    "stderr": "",
+    "artifact_sha256": "3ecf6accad18179d1ec1bfecf396aaff45bba836c9d10a09075b733cf973206e"
+  },
+  {
+    "node": "node22",
+    "command": [
+      "/Users/haonguyen87/.nvm/versions/node/v22.23.2/bin/node",
+      "packages/workflow-bundle/test/release-rollback-smoke.test.js"
+    ],
+    "exit_code": 0,
+    "stdout": "Running exact v2.11.0 -> v2.10.2 rollback transition smoke...\n\n  PASS: codex/global installed_version=2.10.2, managed_skills=48, unmanaged_markers=1\n  PASS: codex/project installed_version=2.10.2, managed_skills=48, unmanaged_markers=2\n  PASS: claude/global installed_version=2.10.2, managed_skills=48, unmanaged_markers=1\n  PASS: claude/project installed_version=2.10.2, managed_skills=48, unmanaged_markers=2\n  PASS: candidate_sha256=3ecf6accad18179d1ec1bfecf396aaff45bba836c9d10a09075b733cf973206e\n  PASS: rollback_sha256=b846fa659cd8d1526631efe4cd0fb1dc9e29e45582b9ea294d28c437084cd2d0\n\nOK: release-rollback-smoke.test.js passed\n",
+    "stderr": "",
+    "artifact_sha256": "3ecf6accad18179d1ec1bfecf396aaff45bba836c9d10a09075b733cf973206e"
+  }
+]

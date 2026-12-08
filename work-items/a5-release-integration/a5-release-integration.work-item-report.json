@@ -1,6 +1,6 @@
 {
   "materialization_status": "READY",
-  "protocol_status": "ACTIVE",
+  "protocol_status": "VERIFIED",
   "decision_owner": "agent",
   "protocol_owner": "maintainer",
   "raw_request_summary": "Integrate A5 qualified source and completed security corrections into one immutable candidate with compatibility verification and archive qualification.",
@@ -74,7 +74,7 @@
   "work_item_type": "CHANGE",
   "delivery_context": "brownfield",
   "workflow_root": "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/a5-release-candidate/work-items/a5-release-integration",
-  "current_step": "s07",
+  "current_step": "s08",
   "granted_write_paths": [
     ".github/workflows/workflow-guardrails.yml",
     "README.md",
@@ -174,12 +174,12 @@
   ],
   "change_strategy": "none",
   "change_id": "",
-  "handoff_target": "step-s07-owner",
+  "handoff_target": "definition-of-done",
   "required_actions": [
     {
-      "id": "se:baa26ed53ace3cc5cc67a8aacb638b0a28fca0b2f5e1da6fc2b30cde3e017eef",
+      "id": "se:7ff9803d472887ffd040a0dc215c07a71161dcd62169b1630fe72ad9c37fa9c0",
       "kind": "workflow_followup",
-      "text": "Continue active execution from step 7 onward."
+      "text": "Collect DoD evidence and close the work item when ready."
     }
   ],
   "blockers": [],
@@ -198,7 +198,8 @@
     "STEP_OPENED",
     "WORK_ITEM_APPROVED",
     "READINESS_BUNDLE_APPROVED",
-    "WORK_ITEM_ACTIVATED"
+    "WORK_ITEM_ACTIVATED",
+    "VERIFICATION_CONFIRMED"
   ],
   "review_required": true,
   "approval_status": "APPROVED",
@@ -260,6 +261,14 @@
       "from_status": "MATERIALIZED",
       "to_status": "ACTIVE",
       "note": "Work item moved into active workflow execution."
+    },
+    {
+      "timestamp": "2026-12-08T13:54:59.648Z",
+      "action": "verify",
+      "actor": "qc",
+      "from_status": "ACTIVE",
+      "to_status": "VERIFIED",
+      "note": "Technical verification completed."
     }
   ],
   "resolved_state_history": [

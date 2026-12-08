@@ -1,0 +1,12 @@
+{
+  "command": [
+    "/private/tmp/a5-release-tools/node-v18.20.8-darwin-arm64/bin/node",
+    "packages/workflow-bundle/test/run-all.js"
+  ],
+  "cwd": "/private/tmp/a5-release-source-7slhvmnw/source",
+  "source_sha": "ab288588a7f8f1dbd47608bd90ae5a5800c8490d",
+  "node": "v18.20.8",
+  "exit_code": 0,
+  "seconds": 50.79637908935547,
+  "log": "export-unit-node18.log"
+}

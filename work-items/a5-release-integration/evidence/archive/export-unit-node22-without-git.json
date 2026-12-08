@@ -1,0 +1,12 @@
+{
+  "command": [
+    "/Users/haonguyen87/.nvm/versions/node/v22.23.2/bin/node",
+    "packages/workflow-bundle/test/run-all.js"
+  ],
+  "cwd": "/private/tmp/a5-release-source-7slhvmnw/source",
+  "source_sha": "ab288588a7f8f1dbd47608bd90ae5a5800c8490d",
+  "node": "v22.23.2",
+  "exit_code": 1,
+  "seconds": 43.60183596611023,
+  "log": "export-unit-node22.log"
+}

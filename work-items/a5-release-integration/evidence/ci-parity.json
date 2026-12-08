@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "ci_run": 48070806786,
+  "local_sha256": "3ecf6accad18179d1ec1bfecf396aaff45bba836c9d10a09075b733cf973206e",
+  "ci_sha256": "593e3e60a562b933dad975e13989744058a004bddf9b94d8a5bd2603445aae8f",
+  "files": 950,
+  "compared": [
+    "path",
+    "size",
+    "mode",
+    "sha256"
+  ],
+  "differences": [],
+  "source_commit": "ab288588a7f8f1dbd47608bd90ae5a5800c8490d",
+  "ci_head": "26ffe9e79dd028a4d114e668df8958e364ce15d4"
+}

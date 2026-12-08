@@ -10,10 +10,10 @@ delivery_context: brownfield
 artifact_role: primary
 artifact_kind: primary-note
 source_of_truth: true
-status: draft
+status: reviewed
 governance_ref: "project-context/project-context.md"
 governance_profile: strict
-governance_status: CHECKS_PENDING
+governance_status: ALIGNED
 checklist_refs:
   - "project-context/checklists/strict.md"
 change_id: ""
@@ -25,7 +25,7 @@ spec_refs:
   brd: ""
   srs: ""
   card: "product-specs/cards/a5-release-integration.md"
-spec_status: draft
+spec_status: frozen
 planning_track: full
 execution_mode: agentic
 execution_roles: ["developer", "qc", "devops"]
@@ -104,23 +104,33 @@ owner: "developer"
 
 ## Main Artifact
 ```yaml
-implementation_status: "NOT_STARTED"
-completed_tasks: []
-remaining_tasks:
-  - "T1"
-  - "T2"
-  - "T3"
-  - "T4"
-  - "T5"
-  - "T6"
-  - "T7"
-  - "T8"
-  - "T9"
-  - "T10"
-blockers:
-  - "Readiness signatures pending"
-follow_up_items:
-  - "R5 final promotion after qualified-artifact approval"
+implementation_status: COMPLETE
+completed_tasks: ["T1", "T2", "T3", "T4", "T5", "T6", "T7", "T8", "T9", "T10"]
+remaining_tasks: []
+blockers: []
+follow_up_items: ["Human QC/Release seal, then final-head/main CI and exact-byte publication"]
+```
+
+## Delivery Rule Evidence
+```yaml
+behavior_change: YES
+tdd_status: DONE
+tdd_test_refs: ["evidence/session-template-red.json", "evidence/session-template-green.json", "evidence/legacy-mapping-red.json", "evidence/legacy-mapping-green.json", "evidence/child-provenance.json"]
+tdd_exception_reason: ""
+tdd_alternative_verify_path: []
+change_risk_profile: LARGE_OR_RISKY
+worktree_status: USED
+worktree_refs: ["integrate/a5-release-candidate"]
+worktree_reason: "Isolated integration; retain completed source worktrees and signed hosts"
+review_status: COMPLETED
+spec_compliance_status: PASS
+code_quality_status: PASS
+review_refs: ["evidence/composition-review.json", "evidence/source-inventory.json", "#Session Handoff", "a5-release-integration.s08.verification.md"]
+delegation_mode: agentic
+independence_status: NOT_APPLICABLE
+independence_refs: []
+merge_path: "PR26 after valid human DoD/Release and required checks"
+verify_path: ["Full Node18/22 suites", "Native MCP Windows/Linux CI", "Exact immutable archive smoke and upgrade/rollback", "CI payload parity"]
 ```
 
 ## Implementation Notes
@@ -141,7 +151,7 @@ execution_guards:
 skip_reason: ""
 cleanup_preconditions:
   - "Completed QC/Release and recorded promotion or explicit cancellation"
-notes_for_implementation: "Worktree is retained; no source mutation before activation."
+notes_for_implementation: "Integration completed after verified activation; retain worktree through promotion."
 ```
 
 ## Session Handoff
@@ -212,3 +222,40 @@ Node22 full unit run encountered two known fixture-mode EACCES failures; actual 
 and logs retained. Next: export the committed candidate with normal Git file modes,
 verify identical source bytes, run the full supported matrix, then pack once and test
 that exact archive. Do not weaken source capability locks to make tests pass.
+
+### Technical qualification completed — 2026-12-08
+
+Normal-mode Git export of ab28858 matches all 1546 tracked source files. The first
+export run lacked a Git index; that failure remains archived. After indexing those
+same tracked files, both Node18.20.8 and Node22.23.2 full suites pass all 56 test files.
+No capability locks were weakened. One archive was packed and retained at
+.release-candidate/v2.11.0/workflow-bundle-2.11.0.tgz (SHA256
+3ecf6accad18179d1ec1bfecf396aaff45bba836c9d10a09075b733cf973206e).
+Both Node lines pass Codex/Claude global/project clean install/update and verified
+v2.10.2 upgrade/rollback; unmanaged bytes/modes and selected skills survive.
+
+Hosted CI48070806786 is green for all12 jobs at26ffe9e, including native Windows MCP.
+Windows failures were test-environment issues: Python UTF8, autocrlf altering reviewed
+vendor bytes, then short TEMP alias vs PowerShell long paths. Fixes retain independent
+TOML parsing, strict vendor hashes, literal assertions and all negative cases.
+No production changes followed packing. CI payload matches all950 archive files by
+path/content/mode/size; container digests differ and the original local archive remains
+the only promotion asset. Gitleaks scans six integration commits with no leaks.
+Original A5 preservation check passes:10046 inputs,5 retired snapshots,12 attempts,
+72 raw files and292 archived files retained, with no new model calls or writes.
+
+T1-T10 are technically complete; s08 owns the concrete advisory QC/Release assessment.
+No merge, tag, publication or real installation has occurred. Next: final packet/head
+checks, normal-Terminal human closeout signing, independent receipt validation, then
+promotion only under the signed conditions. Keep s08 immutable after sealing; record
+later CI/public-download results here and in docs/releases/workflow-bundle-v2.11.0.md.
+The installed context helper remains root-bound and cannot checkpoint this worktree;
+this canonical Session Handoff is the continuation source.
+
+Protocol is now VERIFIED/s08. Final provenance recheck passes seven original child
+DoD signatures/hosts and four current readiness receipts. The final approval helper
+is evidence/Sign-A5-Release.command; its read-only --check passes. A synthetic
+finalized-host preflight passes in a separate project export without any real
+approval or receipt. Evidence/release-approval-packet.json pins source, gate draft,
+verification files and the retained archive/checksum. Human acceptance and official
+closeout signing remain the only pending gate; no duplicate readiness is required.

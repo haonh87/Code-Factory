@@ -1,6 +1,6 @@
 # workflow-bundle v2.11.0 candidate
 
-Status: unpublished; qualification in progress. No release tag or asset is created by this record.
+Status: unpublished; technical qualification passed, final human QC/Release pending. No release tag or asset is created by this record.
 
 ## Scope
 
@@ -26,13 +26,18 @@ selected Codex home/sessions, separate from the allowed project boundary.
 
 The owning work item is work-items/a5-release-integration. Its evidence directory
 records source integration, negative cases, integrated regressions and exact-archive
-qualification. Source and archive digests will be recorded after qualification.
+qualification. Packed source: ab288588a7f8f1dbd47608bd90ae5a5800c8490d.
+Archive SHA256: 3ecf6accad18179d1ec1bfecf396aaff45bba836c9d10a09075b733cf973206e.
+Archive:1675281 bytes,950files, retained under .release-candidate/v2.11.0.
+Both Node18/22 full56-file suites and exact-archive install/update/upgrade/rollback
+pass. All12 CI jobs pass at26ffe9e;950 payload files match CI by bytes/modes/sizes.
+Source CI: https://github.com/haonh87/Code-Factory/actions/runs/48070806786.
 No current PASS or published status is inferred from readiness signatures.
 
 ## Known Limitations
 
-Native Windows/PowerShell and optional PNG/browser coverage must be explicitly
-reported; POSIX results cannot certify them. The inherited Claude 10,000-character
+Native MCP PowerShell on Windows and Bash/PowerShell on Linux pass. Full workflow
+Windows lifecycle and optional PNG/browser coverage remain unverified. The inherited Claude 10,000-character
 briefing cap is unchanged. No claim is made that A5 research outcomes establish
 success of this integrated candidate. No new pilot attempts were run.
 
@@ -45,6 +50,6 @@ files and context. Any later real installation is a separate selected-project ac
 
 ## Release Gates
 
-HOLD until integrated tests, the same-archive Node18/22 matrix, upgrade/rollback,
-applicable hosted checks and exact-artifact human QC/Release approval are complete.
+Technical checks are complete. HOLD for exact-artifact human QC/Release approval,
+then final PR/main checks before merge/tag/publication.
 Promotion must use the verified archive bytes; no npm registry publication is implied.

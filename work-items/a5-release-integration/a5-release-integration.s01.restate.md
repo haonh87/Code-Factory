@@ -172,14 +172,14 @@ are pending. Draft notes do not authorize implementation. See s06 for exact path
 
 ## Work Item Protocol
 ```yaml
-protocol_status: ACTIVE
+protocol_status: VERIFIED
 approval_status: APPROVED
 review_required: true
 work_item_slug: "a5-release-integration"
 work_item_type: CHANGE
 delivery_context: brownfield
 workflow_root: "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/a5-release-candidate/work-items/a5-release-integration"
-current_step: "s07"
+current_step: "s08"
 granted_write_paths:
   - ".github/workflows/workflow-guardrails.yml"
   - "README.md"
@@ -287,11 +287,11 @@ decision_owner: "agent"
 protocol_owner: "maintainer"
 reviewed_by: "maintainer"
 reviewed_at: "2026-12-08T03:53:57.481Z"
-handoff_target: "step-s07-owner"
-last_transition_action: "activate"
-last_transition_at: "2026-12-08T03:54:49.760Z"
+handoff_target: "definition-of-done"
+last_transition_action: "verify"
+last_transition_at: "2026-12-08T13:54:59.648Z"
 required_actions:
-  - {"id":"se:baa26ed53ace3cc5cc67a8aacb638b0a28fca0b2f5e1da6fc2b30cde3e017eef","kind":"workflow_followup","text":"Continue active execution from step 7 onward."}
+  - {"id":"se:7ff9803d472887ffd040a0dc215c07a71161dcd62169b1630fe72ad9c37fa9c0","kind":"workflow_followup","text":"Collect DoD evidence and close the work item when ready."}
 blockers: []
 review_notes:
   - "Human accepted A5 integrated candidate Card, three admission dispositions, seven ACs and T1-T10; final publication remains gated."
@@ -310,5 +310,6 @@ audit_events:
   - "WORK_ITEM_APPROVED"
   - "READINESS_BUNDLE_APPROVED"
   - "WORK_ITEM_ACTIVATED"
+  - "VERIFICATION_CONFIRMED"
 ```
 
