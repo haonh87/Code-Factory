@@ -21,7 +21,8 @@ It is intentionally small. It does not create repositories, open merge requests,
 - Only works inside `GITLAB_ALLOWED_ROOT`
 - Fails fast if the current branch has no upstream
 - Fails fast if `pull_current_branch` sees a dirty working tree
-- Fails fast if the tracked remote does not match the expected GitLab host
+- Validates the effective fetch URL for pull and every effective push URL for push
+- Allows only HTTPS and SSH URLs with an exact, case-insensitive `GITLAB_HOST` match
 - Does not force push, rewrite history, merge, or rebase
 - Does not change the existing `github-push` lane
 
@@ -99,7 +100,12 @@ Input:
 }
 ```
 
-Returns repository status, current branch, tracked upstream, remotes, and the selected GitLab remote metadata.
+Returns repository status, current branch, tracked upstream, remotes, and GitLab
+remote policy metadata. `gitLabRemote.directions.fetch` and `.push` each expose
+`effectiveUrls`, `resolved` and `hostMatchesExpected`. The existing top-level
+`hostMatchesExpected` is true only when both directions pass. Its legacy selected
+URL fields describe fetch; operation results describe the requested direction.
+An unresolved URL is reported as invalid, without starting a transfer.
 
 ### `pull_current_branch`
 
@@ -115,6 +121,7 @@ Behavior:
 
 - requires a clean working tree
 - requires an upstream on the current branch
+- checks the first effective fetch URL, independently of push URLs
 - runs `git pull --ff-only`
 
 ### `push_current_branch`
@@ -133,6 +140,61 @@ Behavior:
 - requires an upstream on the current branch
 - pushes `HEAD` to the tracked upstream branch
 - supports `dryRun`
+- checks every effective push URL before starting even a dry run
+
+## Direction-specific endpoint policy
+
+The wrapper asks Git for its resolved URLs using `remote get-url` for fetch and
+`remote get-url --push --all` for push. Git applies `insteadOf`, `pushInsteadOf`
+and remote URL fallback rules. The wrapper does not reimplement those rules or
+use `remote -v` display data as authorization. With several remote URLs, Git
+fetches from the first; absent explicit push URLs, all remote URLs are push
+targets. With several explicit push URLs, every target must pass before any
+push is started. One disallowed or unresolved target rejects the whole operation.
+
+Because `get-url` prints one URL per line, the wrapper first reads configured
+source URLs and rewrite records with NUL framing. Whitespace/control ambiguity
+in those records is rejected, including ambiguous rewrite rules even when unused
+by this particular remote. Git's final line terminator is removed without trimming
+the URL. Percent-encoded hostnames are rejected rather than normalized into an
+allowed hostname; encoded path/userinfo values remain supported.
+
+For example, an allowed fetch URL plus a disallowed push URL permits pull but
+rejects push. An allowed push URL cannot authorize pull from a disallowed fetch
+URL. This applies equally to `dryRun`. `branch.<name>.pushRemote` and
+`remote.pushDefault` do not select another target: this tool retains its explicit
+tracked-upstream remote and branch contract.
+
+Supported forms are `https://host/group/repo.git`, `ssh://git@host/group/repo.git`
+and `[user@]host:group/repo.git`. A hostname suffix is not an exact match.
+Local/file URLs, HTTP, git://, custom helper transports, malformed URLs and raw
+whitespace/control/backslash ambiguities fail closed. This intentionally rejects
+some schemes previously accepted by the generic URL parser. Remote/ref operands
+are passed after `--`; the wrapper does not evaluate them as shell commands.
+
+Endpoint validation checks the configured URL hostname after Git rewriting. It
+does not constrain DNS, SSH host aliases/configuration, proxies, HTTP redirects,
+hooks or all Git configuration effects. The Git binary and repository config
+remain trusted; configuration must not be changed concurrently with operations.
+The check and transfer are not atomic against hostile same-user config writers.
+Operation authentication diagnostics name the selected direction and endpoint
+count instead of appending an unrelated URL from the opposite direction. Git's
+own original error is retained; callers should still treat Git diagnostics and
+returned remote metadata as potentially sensitive.
+
+## Verification
+
+Run `npm --prefix mcp/gitlab test` and `npm --prefix mcp/gitlab run check` from the
+repository root. Endpoint tests use real Git URL resolution in temporary
+repositories, with system/global config and credentials isolated. Pull/push
+processes in those tests are intercepted and never reach a remote; a file-only
+transport environment adds a second guard. Existing local bare-repository tests
+also use file-only transport. Host user config and real credentials are not used.
+
+The local-fetch/allowed-push fixture now expects denial; it previously depended
+on SEC-005. A separate intercepted regression checks the ff-only failure message.
+Containment tests are unchanged. Results identify the platform actually tested;
+macOS tests do not establish native Windows parity or live GitLab compatibility.
 
 ## Suggested Flow
 

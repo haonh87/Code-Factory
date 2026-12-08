@@ -1,0 +1,10 @@
+{
+  "command": [
+    "/Users/haonguyen87/.nvm/versions/node/v22.23.2/bin/node",
+    "packages/workflow-bundle/test/run-all.js"
+  ],
+  "exit_code": 1,
+  "seconds": 44.90199279785156,
+  "node": "v22.23.2",
+  "log": "full-unit-node22.log"
+}

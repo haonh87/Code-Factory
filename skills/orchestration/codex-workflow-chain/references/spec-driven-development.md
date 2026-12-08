@@ -303,3 +303,68 @@ Use its paired JSON owners instead of duplicating task/AC data into YAML or the
 legacy SDD Traceability block. The Spec Card/SRS still owns accepted behavior and
 AC IDs; the plan owns changed-AC-to-task mappings. Structural validity does not
 prove semantic coverage, passing tests or authorization to execute.
+
+
+## Opt-in execution evidence and review (version 1)
+
+Select integer `verification_contract_version: 1` on s06 before its human approval;
+repeat it on s07/s08. This version is independent of `task_contract_version` and
+works with full/Light layouts. Absence preserves legacy behavior. Do not retrofit
+signed historical notes. Changing or removing a selected version invalidates the
+approved host digest. Default scaffolds remain unchanged; the internal
+`getVerificationContractSections(stepId, 1)` helper provides empty authoring blocks.
+
+Use exactly one JSON `Execution Evidence` owner at s07 (`runs`, `tdd_pairs`), one
+JSON `Targeted Review` owner at s07 (`reviews`), and one JSON `Review Findings`
+owner at s08 (`reviews`, `coverage`). Duplicate decoded keys, ambiguous owners,
+unknown versions and mismatched hosts fail without legacy fallback.
+
+The explicit internal recorder is invoked as
+`node packages/workflow-bundle/scripts/capture-workflow-execution.js request.json`.
+The request names `projectRoot`, `executionRoot`, `workItemSlug`, `taskId`, `runId`
+and `subjects` (exact relative `path` and `kind`: source/test/config/lockfile).
+Only planned source additions may declare `allow_absent: true`. The recorder
+requires ACTIVE s07, current trusted authoring/work-item/change approval and a
+granted execution root. It selects the task's approved `verification.cwd/argv`;
+request command overrides are rejected. Both legacy structured YAML tasks and v1
+JSON task contracts are supported. Include all runtime-affecting inputs in the
+reviewed task scope and subject list; the reviewer must inspect closure, since a
+hash list cannot discover omitted imports/configuration automatically.
+
+Capture produces `work-items/<slug>/evidence/<runId>.json` and `.log`, without
+overwriting prior evidence. It records actual exit/signal, UTC start/end, safe
+platform/arch/Node fingerprint, before/after subject hashes and the log digest.
+Timeout defaults to 120 seconds (maximum 600); combined output is bounded at
+10 MiB. Signals, timeout, output overflow, spawn error and subject mutation cannot
+support completion. The recorder uses shell=false and no retry. It is not a sandbox:
+approved executables retain their OS privileges. Use synthetic, non-sensitive data
+and inspect logs before sharing; environment secrets are not serialized.
+
+Each `tdd_pairs` entry names `task_id`, `red_run_id`, `green_run_id`, `assertion`,
+`qc` (`reviewer`, `classification: expected_assertion_failure`, `log_excerpt`) and
+`source_before/source_after` fingerprints. Fingerprints are SHA-256 of the JSON
+array of `{path,kind,sha256}` subjects sorted lexically by path. RED must precede
+GREEN, use the same command/test bytes and show a different production-source
+state. QC must identify the expected assertion in the RED log; nonzero exit alone
+is insufficient. Changed test bytes require a fresh pair. Historical RED source
+bytes are not compared with current production. Current GREEN subjects and logs
+must match; unrelated files outside the reviewed closure do not invalidate proof.
+
+Reviews name `id`, `stage` (early/final), `lane` (spec/code_quality),
+`predecessor_spec_id` (null for spec), `reviewer` (`role`, `name`), `timestamp`,
+`task_ids`, `ac_ids`, `run_ids`, `subject_digest`, `verdict` and `findings`.
+Findings name `id`, `severity`, `blocking`, `location`, `rationale` and
+`resolution_evidence`. Quality follows successful Spec for the same subject/scope.
+An exception must first be adjudicated through existing governance authority;
+record its evidence in the subsequent Spec review, never an inline auto-approval.
+Final reviews reference `early_review_ids` and exact `finding_dispositions`
+(`finding_id`, `rationale`, `evidence_refs`), preserving the early owner.
+Coverage has exactly one entry per approved changed AC: `ac_id`, `verdict`,
+`rationale`, `run_ids`, `test_refs`. Reviewers inspect missing/extra behavior and
+incorrect expectations; structural checks cannot decide product correctness.
+
+Validators only read local evidence (1 MiB JSON, 200 runs, 2,000 subjects/run,
+10 MiB log/run). Governance, SDD and protocol verify/close share the reader.
+Captured data is inspectable under a trusted-filesystem assumption, not remote
+attestation against a writer replacing both manifest and log. Technical PASS
+never supplies human DoD. A5 live pilots and A6 release/installation remain separate.

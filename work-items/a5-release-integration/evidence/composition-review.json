@@ -1,0 +1,272 @@
+[
+  {
+    "path": "packages/workflow-bundle/scripts/capture-workflow-execution.js",
+    "origin": "d83a17e85cd0e70471e244f24960b0e1bb5e5ec0",
+    "exact_bytes": true
+  },
+  {
+    "path": "packages/workflow-bundle/scripts/validate-workflow-governance.js",
+    "origin": "d83a17e85cd0e70471e244f24960b0e1bb5e5ec0",
+    "exact_bytes": true
+  },
+  {
+    "path": "packages/workflow-bundle/scripts/workflow-execution-evidence.js",
+    "origin": "d83a17e85cd0e70471e244f24960b0e1bb5e5ec0",
+    "exact_bytes": true
+  },
+  {
+    "path": "packages/workflow-bundle/scripts/workflow-step-definitions.js",
+    "origin": "d83a17e85cd0e70471e244f24960b0e1bb5e5ec0",
+    "exact_bytes": true
+  },
+  {
+    "path": "packages/workflow-bundle/test/capture-workflow-execution.test.js",
+    "origin": "d83a17e85cd0e70471e244f24960b0e1bb5e5ec0",
+    "exact_bytes": true
+  },
+  {
+    "path": "packages/workflow-bundle/test/scaffold-workflow.test.js",
+    "origin": "d83a17e85cd0e70471e244f24960b0e1bb5e5ec0",
+    "exact_bytes": true
+  },
+  {
+    "path": "packages/workflow-bundle/test/workflow-execution-evidence.test.js",
+    "origin": "d83a17e85cd0e70471e244f24960b0e1bb5e5ec0",
+    "exact_bytes": true
+  },
+  {
+    "path": "skills/delivery/implementation/SKILL.md",
+    "origin": "d83a17e85cd0e70471e244f24960b0e1bb5e5ec0",
+    "exact_bytes": false
+  },
+  {
+    "path": "skills/delivery/implementation/SKILL.vi.md",
+    "origin": "d83a17e85cd0e70471e244f24960b0e1bb5e5ec0",
+    "exact_bytes": true
+  },
+  {
+    "path": "skills/guardrails/definition-of-done-gate/SKILL.md",
+    "origin": "d83a17e85cd0e70471e244f24960b0e1bb5e5ec0",
+    "exact_bytes": true
+  },
+  {
+    "path": "skills/guardrails/definition-of-done-gate/SKILL.vi.md",
+    "origin": "d83a17e85cd0e70471e244f24960b0e1bb5e5ec0",
+    "exact_bytes": true
+  },
+  {
+    "path": "skills/orchestration/codex-workflow-chain/references/spec-driven-development.md",
+    "origin": "d83a17e85cd0e70471e244f24960b0e1bb5e5ec0",
+    "exact_bytes": true
+  },
+  {
+    "path": "skills/orchestration/codex-workflow-chain/references/spec-driven-development.vi.md",
+    "origin": "d83a17e85cd0e70471e244f24960b0e1bb5e5ec0",
+    "exact_bytes": true
+  },
+  {
+    "path": "mcp/notebooklm/README.md",
+    "origin": "dfa3d9027cc49f4d2a7e3eb6793bc2deb967f6c7",
+    "exact_bytes": true
+  },
+  {
+    "path": "mcp/notebooklm/src/core.js",
+    "origin": "dfa3d9027cc49f4d2a7e3eb6793bc2deb967f6c7",
+    "exact_bytes": true
+  },
+  {
+    "path": "mcp/notebooklm/src/index.js",
+    "origin": "dfa3d9027cc49f4d2a7e3eb6793bc2deb967f6c7",
+    "exact_bytes": true
+  },
+  {
+    "path": "mcp/notebooklm/src/provision.js",
+    "origin": "dfa3d9027cc49f4d2a7e3eb6793bc2deb967f6c7",
+    "exact_bytes": true
+  },
+  {
+    "path": "mcp/notebooklm/test/core.test.js",
+    "origin": "dfa3d9027cc49f4d2a7e3eb6793bc2deb967f6c7",
+    "exact_bytes": true
+  },
+  {
+    "path": "mcp/notebooklm/test/installer.test.js",
+    "origin": "dfa3d9027cc49f4d2a7e3eb6793bc2deb967f6c7",
+    "exact_bytes": true
+  },
+  {
+    "path": "mcp/notebooklm/test/launcher.test.js",
+    "origin": "dfa3d9027cc49f4d2a7e3eb6793bc2deb967f6c7",
+    "exact_bytes": true
+  },
+  {
+    "path": "mcp/notebooklm/test/provision.test.js",
+    "origin": "dfa3d9027cc49f4d2a7e3eb6793bc2deb967f6c7",
+    "exact_bytes": true
+  },
+  {
+    "path": "adapters/mcp/README.md",
+    "origin": "3786a3aa1b47cf1a5285ebc876f48c1e1e1cabed",
+    "exact_bytes": true
+  },
+  {
+    "path": "adapters/mcp/install-github-push.ps1",
+    "origin": "3786a3aa1b47cf1a5285ebc876f48c1e1e1cabed",
+    "exact_bytes": true
+  },
+  {
+    "path": "adapters/mcp/install-github-push.sh",
+    "origin": "3786a3aa1b47cf1a5285ebc876f48c1e1e1cabed",
+    "exact_bytes": true
+  },
+  {
+    "path": "adapters/mcp/install-gitlab.ps1",
+    "origin": "3786a3aa1b47cf1a5285ebc876f48c1e1e1cabed",
+    "exact_bytes": true
+  },
+  {
+    "path": "adapters/mcp/install-gitlab.sh",
+    "origin": "3786a3aa1b47cf1a5285ebc876f48c1e1e1cabed",
+    "exact_bytes": true
+  },
+  {
+    "path": "adapters/mcp/install-notebooklm.ps1",
+    "origin": "3786a3aa1b47cf1a5285ebc876f48c1e1e1cabed",
+    "exact_bytes": true
+  },
+  {
+    "path": "adapters/mcp/install-notebooklm.sh",
+    "origin": "3786a3aa1b47cf1a5285ebc876f48c1e1e1cabed",
+    "exact_bytes": true
+  },
+  {
+    "path": "adapters/mcp/install-session-search.ps1",
+    "origin": "3786a3aa1b47cf1a5285ebc876f48c1e1e1cabed",
+    "exact_bytes": false
+  },
+  {
+    "path": "adapters/mcp/install-session-search.sh",
+    "origin": "3786a3aa1b47cf1a5285ebc876f48c1e1e1cabed",
+    "exact_bytes": false
+  },
+  {
+    "path": "adapters/mcp/lib/config-toml.cjs",
+    "origin": "3786a3aa1b47cf1a5285ebc876f48c1e1e1cabed",
+    "exact_bytes": false
+  },
+  {
+    "path": "adapters/mcp/lib/vendor/README.md",
+    "origin": "3786a3aa1b47cf1a5285ebc876f48c1e1e1cabed",
+    "exact_bytes": true
+  },
+  {
+    "path": "adapters/mcp/lib/vendor/smol-toml.LICENSE",
+    "origin": "3786a3aa1b47cf1a5285ebc876f48c1e1e1cabed",
+    "exact_bytes": true
+  },
+  {
+    "path": "adapters/mcp/lib/vendor/smol-toml.cjs",
+    "origin": "3786a3aa1b47cf1a5285ebc876f48c1e1e1cabed",
+    "exact_bytes": true
+  },
+  {
+    "path": "adapters/mcp/test/config-toml.test.cjs",
+    "origin": "3786a3aa1b47cf1a5285ebc876f48c1e1e1cabed",
+    "exact_bytes": true
+  },
+  {
+    "path": "adapters/mcp/test/installers.test.cjs",
+    "origin": "3786a3aa1b47cf1a5285ebc876f48c1e1e1cabed",
+    "exact_bytes": false
+  },
+  {
+    "path": "mcp/gitlab/README.md",
+    "origin": "f69d40d75cf172f66d73b4504ff212f47f71807b",
+    "exact_bytes": true
+  },
+  {
+    "path": "mcp/gitlab/src/core.js",
+    "origin": "f69d40d75cf172f66d73b4504ff212f47f71807b",
+    "exact_bytes": true
+  },
+  {
+    "path": "mcp/gitlab/test/core.test.js",
+    "origin": "f69d40d75cf172f66d73b4504ff212f47f71807b",
+    "exact_bytes": true
+  },
+  {
+    "path": "mcp/gitlab/test/remote-policy.test.js",
+    "origin": "f69d40d75cf172f66d73b4504ff212f47f71807b",
+    "exact_bytes": true
+  },
+  {
+    "path": "packages/workflow-bundle/README.md",
+    "origin": "f82098b7ecdec33109db59afbacd8c500e5050e5",
+    "exact_bytes": false
+  },
+  {
+    "path": "packages/workflow-bundle/scripts/validate-workflow-change.js",
+    "origin": "f82098b7ecdec33109db59afbacd8c500e5050e5",
+    "exact_bytes": true
+  },
+  {
+    "path": "packages/workflow-bundle/scripts/validate-workflow-sdd.js",
+    "origin": "f82098b7ecdec33109db59afbacd8c500e5050e5",
+    "exact_bytes": false
+  },
+  {
+    "path": "packages/workflow-bundle/scripts/workflow-reference-path.js",
+    "origin": "f82098b7ecdec33109db59afbacd8c500e5050e5",
+    "exact_bytes": true
+  },
+  {
+    "path": "packages/workflow-bundle/test/validator-reference-containment.test.js",
+    "origin": "f82098b7ecdec33109db59afbacd8c500e5050e5",
+    "exact_bytes": true
+  },
+  {
+    "path": "packages/workflow-bundle/bin/wfc.js",
+    "origin": "d62caba7f393f18b07f845ae6108069d6460eb73",
+    "exact_bytes": false
+  },
+  {
+    "path": "packages/workflow-bundle/scripts/workflow-gate-evidence-utils.js",
+    "origin": "d62caba7f393f18b07f845ae6108069d6460eb73",
+    "exact_bytes": true
+  },
+  {
+    "path": "packages/workflow-bundle/test/validate-workflow-governance.test.js",
+    "origin": "d62caba7f393f18b07f845ae6108069d6460eb73",
+    "exact_bytes": true
+  },
+  {
+    "path": "packages/workflow-bundle/test/wfc.test.js",
+    "origin": "d62caba7f393f18b07f845ae6108069d6460eb73",
+    "exact_bytes": true
+  },
+  {
+    "path": "packages/workflow-bundle/test/workflow-gate-evidence-utils.test.js",
+    "origin": "d62caba7f393f18b07f845ae6108069d6460eb73",
+    "exact_bytes": true
+  },
+  {
+    "path": "skills/delivery/review-discipline/SKILL.md",
+    "origin": "d62caba7f393f18b07f845ae6108069d6460eb73",
+    "exact_bytes": false
+  },
+  {
+    "path": "skills/delivery/review-discipline/SKILL.vi.md",
+    "origin": "d62caba7f393f18b07f845ae6108069d6460eb73",
+    "exact_bytes": true
+  },
+  {
+    "path": "skills/delivery/testing/SKILL.md",
+    "origin": "d62caba7f393f18b07f845ae6108069d6460eb73",
+    "exact_bytes": false
+  },
+  {
+    "path": "skills/delivery/testing/SKILL.vi.md",
+    "origin": "d62caba7f393f18b07f845ae6108069d6460eb73",
+    "exact_bytes": true
+  }
+]

@@ -1,5 +1,6 @@
 const { readTaskContract, validateTaskContract } = require("./validate-workflow-planning");
 const path = require("path");
+const { resolveContainedReferenceFile } = require("./workflow-reference-path");
 const {
   collectFilesRecursive,
   formatErrors,
@@ -75,18 +76,16 @@ function resolveSpecPath(projectRoot, specRef, label, filePath, errors) {
     return null;
   }
 
-  const resolved = path.resolve(projectRoot, specRef);
-  if (!resolved.startsWith(projectRoot)) {
+  const result = resolveContainedReferenceFile(projectRoot, specRef);
+  if (result.ok) return result.path;
+  if (result.reason === "outside") {
     errors.push(`spec_refs.${label} must stay within project root: ${filePath}`);
-    return null;
-  }
-
-  try {
-    return resolveExistingPath(resolved, `spec_refs.${label}`);
-  } catch (_error) {
+  } else if (result.reason === "missing") {
     errors.push(`Missing referenced spec '${specRef}' for ${filePath}`);
-    return null;
+  } else {
+    errors.push(`spec_refs.${label} must resolve to an existing regular project file: ${filePath}`);
   }
+  return null;
 }
 
 function validateStrictSectionContent(stepId, filePath, content, errors, versionedTask = false) {
@@ -366,6 +365,16 @@ function validateWorkflowSdd(options) {
 
     const stepId = match.groups.step_id;
     const content = readUtf8(filePath);
+    if (['s06','s07','s08'].includes(stepId)) {
+      try { require('./workflow-execution-evidence').readEvidenceVersion(content); }
+      catch (error) { errors.push('Execution evidence: ' + error.message); }
+      if (['s07','s08'].includes(stepId) && getFrontmatterValue(frontmatterLines, 'status') !== 'draft') {
+        errors.push(...require('./workflow-execution-evidence').validateWorkflowEvidence({
+          projectRoot, workflowRoot: path.dirname(filePath), workItemSlug: match.groups.work_item_slug,
+          finalRequired: stepId === 's08'
+        }));
+      }
+    }
     let taskContract = null;
     if (stepId === 's06') {
       try { taskContract = readTaskContract({ content, filePath }); }

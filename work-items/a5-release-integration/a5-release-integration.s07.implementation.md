@@ -174,3 +174,41 @@ read a different project root; this note owns the durable handoff.
 ### Activated — 2026-12-08
 
 Actual human acceptance and normal-Terminal readiness completed at 03:54 UTC. Independent verification confirms work-item approval plus four valid, correctly role-bound and host-bound readiness receipts (evidence/readiness-verification.json). Supported CLI activated s07 with the exact planned paths and generated-runtime/evidence scope. Source integration reuses the completed child implementations and their recorded RED/GREEN evidence; each source patch is followed by its independent regression suite. Any integration-specific behavior correction requires a fresh reproducing failure before the fix. No new behavior is invented during composition. Next: T1-T6 in order, then candidate metadata and full integrated qualification.
+
+### T3 integration finding: current Session Search template
+
+Original SEC004 source predates the current template SESSIONS_ROOT placeholder. Targeted installers tests reproduced two failures; the shared renderer rejects the unknown token before any config write. A fresh regression now also asserts default Codex-home/sessions and an explicit hostile-string transcript-root override independently of allowed project root (evidence/session-template-red.json). Fix is bounded to the already granted installer/helper/test paths: pass the existing documented SESSION_SEARCH_SESSIONS_ROOT override or Codex-home/sessions through encoded template values. Do not alter template, allow-root policy, automatic indexing or existing config atomicity. Spec review: required by AC001/004 compatibility, no new feature. Code-quality review follows GREEN and confirms unknown placeholders still fail closed.
+
+### T1-T8 source integration and review
+
+Six source deltas applied in plan order. SEC006 README context was resolved by appending
+the unchanged new boundary section while retaining all v2.10.2 paragraphs. The three
+EN skill differences from child branches preserve the newer Vietnamese communication
+policy. validate-workflow-sdd.js retains both original evidence validation and SEC006
+physical/lexical regular-file checks. T1-T6 targeted tests pass, with the documented
+localhost permission rerun for real uv. T3 Session Search compatibility has RED/GREEN
+with the same test digest; all 14 local Bash installer assertions and 14 TOML helper
+assertions pass. Fifteen PowerShell assertions are skipped locally; the new hosted
+MCP installer job will exercise native PowerShell on Windows and Bash on Linux.
+
+A second integration regression was reproduced: R1 rejected legacy block flow-style
+mappings, so whole-repo validation failed on eight historical s05 notes and one
+baseline evidence list. Four fresh RED assertions precede the structural mapping
+counter fix; the same tests now pass, and all 405 governed notes validate without
+rewriting any historical note. Scalar inline lists retain malformed/empty negatives.
+The counter still does not claim general YAML parsing. Evidence: legacy-mapping-red
+and legacy-mapping-green; original governance failure retained.
+
+Spec compliance review: AC001-004 source composition and compatibility are covered;
+no new pilot/model attempts or signed-child edits. Code quality review: bounded
+linear scanner, same atomic TOML writer, explicit whitelist addition only, no new
+dependency; session-root data never becomes shell code. Unknown template tokens and
+invalid config still fail closed. Syntax/UTF-8 pass. Security/performance reviews are
+manual heuristics and focused tests, not a claim of SAST or benchmarking.
+
+Candidate metadata is 2.11.0; public docs explicitly retain 2.10.2 as latest published.
+Runtime sync and pack audit pass; 10 governance fixtures and 13 authoring cases pass.
+Node22 full unit run encountered two known fixture-mode EACCES failures; actual exit1
+and logs retained. Next: export the committed candidate with normal Git file modes,
+verify identical source bytes, run the full supported matrix, then pack once and test
+that exact archive. Do not weaken source capability locks to make tests pass.

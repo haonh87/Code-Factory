@@ -1,0 +1,23 @@
+{
+  "reason": "Supported activation pre-created empty planned source files; remove only zero-byte untracked files absent from pinned baseline so original add-file patches can apply.",
+  "paths": [
+    "packages/workflow-bundle/scripts/capture-workflow-execution.js",
+    "packages/workflow-bundle/scripts/workflow-execution-evidence.js",
+    "packages/workflow-bundle/test/capture-workflow-execution.test.js",
+    "packages/workflow-bundle/test/workflow-execution-evidence.test.js",
+    "mcp/notebooklm/src/provision.js",
+    "mcp/notebooklm/test/installer.test.js",
+    "mcp/notebooklm/test/launcher.test.js",
+    "mcp/notebooklm/test/provision.test.js",
+    "adapters/mcp/README.md",
+    "adapters/mcp/lib/config-toml.cjs",
+    "adapters/mcp/lib/vendor/README.md",
+    "adapters/mcp/lib/vendor/smol-toml.LICENSE",
+    "adapters/mcp/lib/vendor/smol-toml.cjs",
+    "adapters/mcp/test/config-toml.test.cjs",
+    "adapters/mcp/test/installers.test.cjs",
+    "mcp/gitlab/test/remote-policy.test.js",
+    "packages/workflow-bundle/scripts/workflow-reference-path.js",
+    "packages/workflow-bundle/test/validator-reference-containment.test.js"
+  ]
+}

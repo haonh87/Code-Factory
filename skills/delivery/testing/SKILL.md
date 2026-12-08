@@ -188,3 +188,32 @@ If this skill's output is saved as a `.md` note in the workflow chain:
 - Complete `criteria_results` for the part to verify.
 - Clear `test_evidence`, `commands_run` and `skipped_checks`.
 - Specific `release_blockers`, `status` and `recommendation` for the next step.
+
+## Versioned evidence and review
+
+When approved s06 selects `verification_contract_version: 1`, use the shared
+[execution evidence contract](../../orchestration/codex-workflow-chain/references/spec-driven-development.md#opt-in-execution-evidence-and-review-version-1).
+Capture only the approved task command under ACTIVE scope. Include source, tests,
+config and lockfiles affecting execution. Inspect RED as an expected assertion,
+then record GREEN with unchanged test bytes and fresh subject/log hashes. Keep
+s07 Spec then Code Quality review distinct from final s08 review; reconcile early
+findings and inspect intended AC behavior, not only trace IDs. Missing/extra
+behavior and wrong expectations are Spec findings. Technical PASS cannot approve
+DoD; any exception uses existing human governance authority. Legacy notes remain
+unchanged, and live-agent pilots/release are separate work.
+
+## Technical verification and human finalization
+
+Keep the s08 host `status: draft` while collecting results and preparing the
+technical recommendation. A technical PASS or advisory DoD verdict does not fill
+`gate_reviews.dod_reviewed_by` or `dod_reviewed_at`. Missing or interrupted review
+evidence remains a gap even when tests pass.
+
+Before handoff, finish the distinct s07 Spec and Code Quality review records in
+that order and finalize s07 for the technical `work-item verify` transition.
+Then present the concrete s08 evidence and limitations to the authorized human
+QC reviewer. Only after that review, record the actual decision, reviewer and
+time, finalize the s08 host, validate it, and seal its trusted DoD receipt.
+Do not edit the signed host afterward: any change requires renewed review and
+sealing. Close the work item only through its valid protocol transition; draft
+status, successful tests and AI review never substitute for a required receipt.

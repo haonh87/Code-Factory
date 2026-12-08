@@ -1,0 +1,15 @@
+{
+  "command": [
+    "node",
+    "mcp/notebooklm/test/provision.test.js"
+  ],
+  "exit_code": 0,
+  "tests": 7,
+  "pass_count": 7,
+  "fail_count": 0,
+  "tool_chunk": "602f15",
+  "reason": "Sandbox bind EPERM; approved rerun permits temporary loopback index.",
+  "uv": "0.11.32",
+  "platform": "aarch64-apple-darwin",
+  "result": "Cold/warm/evicted/reprepared uv cache verified with local synthetic dependency; runtime network deny=false."
+}

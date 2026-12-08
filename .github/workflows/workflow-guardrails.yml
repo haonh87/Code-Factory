@@ -11,6 +11,30 @@ permissions:
   contents: read
 
 jobs:
+  mcp-installers:
+    name: MCP installers (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            installer-pattern: bash|pwsh|PowerShell
+          - os: windows-2022
+            installer-pattern: pwsh|PowerShell
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - name: Verify independent TOML parser
+        run: python3 -c "import tomllib; print('tomllib available')"
+      - name: Verify shared atomic TOML updater
+        run: node --test adapters/mcp/test/config-toml.test.cjs
+      - name: Verify native installer behavior
+        run: node --test --test-name-pattern="${{ matrix.installer-pattern }}" adapters/mcp/test/installers.test.cjs
+
   validate:
     name: Validate (${{ matrix.name }})
     runs-on: ubuntu-latest

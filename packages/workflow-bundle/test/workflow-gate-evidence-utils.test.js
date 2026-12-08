@@ -3,6 +3,7 @@ const os = require("os");
 const path = require("path");
 const {
   getRequiredFinalizedGateKeys,
+  countYamlListItemsInSection,
   resolveArtifactReference
 } = require("../scripts/workflow-gate-evidence-utils");
 
@@ -30,6 +31,47 @@ function expectReferenceError(fn, code) {
 }
 
 console.log("Running artifact reference resolver tests...\n");
+
+// A5 EVIDENCE-FORMAT-001: equivalent authored lists must have equivalent counts.
+for (const [value, expected] of [
+  ['["test/a.js"]', 1],
+  ["['test/a.js', test/b.js] # references", 2],
+  ['["test/a,b.js", "test/c#case.js"]', 2],
+  [String.raw`["test/a\"b.js", "test/c\\d.js"]`, 2],
+  ["['test/it''s.js']", 1],
+  ['[plain ref, path/file.js:12,]', 2],
+  ['[]', 0], ['[ ] # empty', 0], ['["", " "]', 0], ['[null]', 0],
+  ['["valid", ""]', 0], ['[valid,,next]', 0], ['[,valid]', 0],
+  ['["unfinished]', 0], ['["ref" junk]', 0], ['["ref"] junk', 0],
+  ['[ref', 0], ['ref', 0], ['null', 0], ['[{}]', 0], ['[[ref]]', 0],
+  ['[name: value]', 0], ['[ref # missing closing bracket]', 0],
+  ['["\\q"]', 0], ['[- invalid]', 0], ['[? invalid]', 0],
+  ['\n  - "test/a.js"\n  - test/b.js # comment', 2],
+  [' # list comment\n  - "test/a.js"\n  # comment\n  - test/b.js', 2],
+  ['\n- "test/a.js"', 1],
+  ['\n  - ""', 0], ['\n  - " "', 0], ['\n  - # comment only', 0],
+  ['\n  - null', 0], ['\n  - "valid"\n  - ""', 0],
+  ['\n  - "unfinished', 0], ['\n  - valid\n  -', 0]
+]) {
+  const actual = countYamlListItemsInSection(`\`\`\`yaml\ntdd_test_refs: ${value}\nreview_refs:\n  - unrelated\n\`\`\``, 'tdd_test_refs');
+  assert(actual === expected, `A5 list ${JSON.stringify(value)}: expected ${expected}, got ${actual}`);
+}
+assert(countYamlListItemsInSection('options:\n  - name: first\n    pros:\n      - nested\n      - nested\n  - name: second\nnext: value', 'options') === 2,
+  'option mappings count direct items, not nested lists');
+for (const [payload, expected] of [
+  ['{ name: "first", pros: ["one", "two"] }', 1],
+  ['{"name": "first", "details": {"summary": "nested"}} # comment', 1],
+  ["{ name: 'it''s valid', summary: 'literal } and [' }", 1],
+  ['{}', 0], ['{ name: }', 0], ['{ name: "unfinished }', 0],
+  ['{ name: "first", pros: ["one" }', 0], ['{ name: "first" } junk', 0]
+]) {
+  assert(countYamlListItemsInSection(`options:\n  - ${payload}\nnext: value`, 'options') === expected,
+    `legacy block flow mapping: ${payload}`);
+}
+assert(countYamlListItemsInSection('current_behavior_refs:\n  - { id: "BASE-001", fact: "retained", evidence: "source" }', 'current_behavior_refs') === 1,
+  'historical baseline mappings remain accepted without rewriting signed notes');
+assert(countYamlListItemsInSection('tdd_test_refs:\n  # none\nreview_refs:\n  - other', 'tdd_test_refs') === 0,
+  'an empty block does not borrow items from a sibling field');
 
 const adaptiveMaintenanceGates = {
   spec: "not_applicable",

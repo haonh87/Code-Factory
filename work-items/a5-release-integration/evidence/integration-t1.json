@@ -1,0 +1,45 @@
+{
+  "source": "d83a17e85cd0e70471e244f24960b0e1bb5e5ec0",
+  "paths": [
+    "packages/workflow-bundle/scripts/capture-workflow-execution.js",
+    "packages/workflow-bundle/scripts/validate-workflow-governance.js",
+    "packages/workflow-bundle/scripts/validate-workflow-sdd.js",
+    "packages/workflow-bundle/scripts/workflow-execution-evidence.js",
+    "packages/workflow-bundle/scripts/workflow-gate-evidence-utils.js",
+    "packages/workflow-bundle/scripts/workflow-step-definitions.js",
+    "packages/workflow-bundle/test/capture-workflow-execution.test.js",
+    "packages/workflow-bundle/test/scaffold-workflow.test.js",
+    "packages/workflow-bundle/test/workflow-execution-evidence.test.js",
+    "skills/delivery/implementation/SKILL.md",
+    "skills/delivery/implementation/SKILL.vi.md",
+    "skills/delivery/review-discipline/SKILL.md",
+    "skills/delivery/review-discipline/SKILL.vi.md",
+    "skills/delivery/testing/SKILL.md",
+    "skills/delivery/testing/SKILL.vi.md",
+    "skills/guardrails/definition-of-done-gate/SKILL.md",
+    "skills/guardrails/definition-of-done-gate/SKILL.vi.md",
+    "skills/orchestration/codex-workflow-chain/references/spec-driven-development.md",
+    "skills/orchestration/codex-workflow-chain/references/spec-driven-development.vi.md"
+  ],
+  "applied_at": "2026-12-08T04:35:07.663391+00:00",
+  "checks": [
+    {
+      "command": [
+        "node",
+        "packages/workflow-bundle/test/workflow-execution-evidence.test.js"
+      ],
+      "exit_code": 0,
+      "stdout": "PASS: fresh capture is inspectable\nPASS: unrelated documentation is irrelevant\nPASS: source changes invalidate GREEN\nPASS: historical source is not compared to current bytes\nPASS: changed log is rejected\nPASS: invented task is rejected\nPASS: edited note cannot impersonate original capture\nPASS: changed command cannot certify a task\nPASS: missing subject test is rejected\nPASS: mutation during the check is rejected as fresh proof\nPASS: outside evidence refs are rejected\nPASS: reversed chronology is rejected\nPASS: duplicate run IDs are rejected\nExecution evidence core checks passed\nPASS: RED/GREEN and separate reviews pass\nPASS: setup RED is not assertion evidence\nPASS: changed focused tests require fresh RED\nPASS: reversed RED/GREEN is rejected\nPASS: unrelated GREEN is rejected\nPASS: unchanged production cannot claim TDD delta\nPASS: missing behavior pair is rejected\nPASS: Spec FAIL cannot be hidden by quality PASS\nPASS: stale final review rejected\nPASS: open blocking findings reject completion\nPASS: coverage must identify every AC exactly once\nPASS: misleading test reference rejected\nPASS: cyclic review predecessor rejected\nPASS: final must reconcile early owners\nPASS: QC semantic finding: omitted behavior\nPASS: QC semantic finding: extra behavior\nPASS: QC semantic finding: incorrect test expectation\nPASS: versioned host requires approved binding\nPASS: mismatched version cannot fall back\nPASS: legacy absence preserves interpretation\nPASS: signed plan, complete evidence, full and Light layout\nPASS: governance, SDD and direct protocol share rejection\nPASS: early review is enforced before final review exists\nPASS: capture_ref cannot alias the log\nPASS: oversized JSON rejected before parsing\nPASS: deleted subject invalidates GREEN\nPASS: symlink evidence escape rejected\nPASS: final dispositions preserve a failed early review without rewriting it\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "node",
+        "packages/workflow-bundle/test/capture-workflow-execution.test.js"
+      ],
+      "exit_code": 0,
+      "stdout": "PASS: capture results, authorization, signed host binding, task scope, timeout/output limits and mutation detection\n",
+      "stderr": ""
+    }
+  ]
+}

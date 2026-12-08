@@ -1,0 +1,172 @@
+{
+  "checked_at": "2026-12-08T07:29:48.474099+00:00",
+  "checks": [
+    {
+      "path": "adapters/mcp/lib/config-toml.cjs",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "path": "adapters/mcp/test/config-toml.test.cjs",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "path": "adapters/mcp/test/installers.test.cjs",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "path": "mcp/gitlab/src/core.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "path": "mcp/gitlab/test/core.test.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "path": "mcp/gitlab/test/remote-policy.test.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "path": "mcp/notebooklm/src/core.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "path": "mcp/notebooklm/src/index.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "path": "mcp/notebooklm/src/provision.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "path": "mcp/notebooklm/test/core.test.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "path": "mcp/notebooklm/test/installer.test.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "path": "mcp/notebooklm/test/launcher.test.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "path": "mcp/notebooklm/test/provision.test.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "path": "packages/workflow-bundle/bin/wfc.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "path": "packages/workflow-bundle/scripts/capture-workflow-execution.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "path": "packages/workflow-bundle/scripts/validate-workflow-change.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "path": "packages/workflow-bundle/scripts/validate-workflow-governance.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "path": "packages/workflow-bundle/scripts/validate-workflow-sdd.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "path": "packages/workflow-bundle/scripts/workflow-execution-evidence.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "path": "packages/workflow-bundle/scripts/workflow-gate-evidence-utils.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "path": "packages/workflow-bundle/scripts/workflow-reference-path.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "path": "packages/workflow-bundle/scripts/workflow-step-definitions.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "path": "packages/workflow-bundle/test/capture-workflow-execution.test.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "path": "packages/workflow-bundle/test/release-candidate-artifact-smoke.test.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "path": "packages/workflow-bundle/test/release-install-all-smoke.test.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "path": "packages/workflow-bundle/test/release-rollback-smoke.test.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "path": "packages/workflow-bundle/test/release-surface.test.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "path": "packages/workflow-bundle/test/scaffold-workflow.test.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "path": "packages/workflow-bundle/test/validate-workflow-governance.test.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "path": "packages/workflow-bundle/test/validator-reference-containment.test.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "path": "packages/workflow-bundle/test/wfc.test.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "path": "packages/workflow-bundle/test/workflow-execution-evidence.test.js",
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "path": "packages/workflow-bundle/test/workflow-gate-evidence-utils.test.js",
+      "exit_code": 0,
+      "stderr": ""
+    }
+  ],
+  "utf8": "PASS",
+  "static_analysis": "No configured ESLint or installed Semgrep; manual diff review only, no automated SAST claim."
+}

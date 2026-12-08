@@ -1,0 +1,6 @@
+{
+  "exit_code": 1,
+  "stdout": "Running artifact reference resolver tests...\n\n",
+  "stderr": "  FAIL: legacy block flow mapping: { name: \"first\", pros: [\"one\", \"two\"] }\n  FAIL: legacy block flow mapping: {\"name\": \"first\", \"details\": {\"summary\": \"nested\"}} # comment\n  FAIL: legacy block flow mapping: { name: 'it''s valid', summary: 'literal } and [' }\n  FAIL: historical baseline mappings remain accepted without rewriting signed notes\n\n4 assertion(s) failed in workflow-gate-evidence-utils.test.js\n",
+  "test_sha256": "b5f616dd4e04d6ec64f2eb9db924cb8d971c10d92f97b41063c151f4baeb6619"
+}

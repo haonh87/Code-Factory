@@ -1,0 +1,72 @@
+[
+  {
+    "name": "fixtures",
+    "command": [
+      "node",
+      "packages/workflow-bundle/bin/wfc.js",
+      "fixtures",
+      "--project-root",
+      "."
+    ],
+    "exit_code": 0,
+    "stdout": "PASS: valid-default\nPASS: valid-regulated-waiver\nPASS: valid-custom\nEXPECTED_FAIL: invalid-missing-block\nEXPECTED_FAIL: invalid-checklist-mismatch\nEXPECTED_FAIL: invalid-waiver-missing-approval\nEXPECTED_FAIL: invalid-waiver-wrong-authority\nEXPECTED_FAIL: invalid-reviewed-gate-pending\nEXPECTED_FAIL: invalid-option-count\nEXPECTED_FAIL: invalid-s07-rule-evidence\nOK: validated 10 workflow governance fixture cases under /Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/a5-release-candidate/packages/workflow-bundle/tests/fixtures/workflow-governance\n",
+    "stderr": ""
+  },
+  {
+    "name": "authoring",
+    "command": [
+      "node",
+      "packages/workflow-bundle/bin/wfc.js",
+      "smoke",
+      "--project-root",
+      "."
+    ],
+    "exit_code": 0,
+    "stdout": "PASS: basic-full\nPASS: light-golden-budget\nPASS: semantic-evidence-guard\nPASS: quick-single-step\nPASS: legacy-scaffold-approval-bootstraps-report\nPASS: strict-default-blocks-legacy-scaffold\nPASS: capability-control\nPASS: approval-requires-interactive-human\nPASS: enterprise-multi-agent\nPASS: strict-sdd-change\nPASS: materialize-auto-scaffold\nPASS: greenfield-bootstrap-preflight\nPASS: greenfield-qr-voucher-proposal\nOK: workflow authoring smoke passed for 13 scaffold cases under /var/folders/w2/l4tbcf3d0_196pvyvzsdm81h0000gn/T/workflow-authoring-smoke-hfm9Tr\n",
+    "stderr": ""
+  },
+  {
+    "name": "workflow",
+    "command": [
+      "node",
+      "packages/workflow-bundle/bin/wfc.js",
+      "--project-root",
+      ".",
+      "--workflow-root",
+      "work-items"
+    ],
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "ERROR: Finalized s05 note requires 2-3 options in '## Option Analysis'; got 0: /Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/a5-release-candidate/work-items/adaptive-governance-human-approval-ux/adaptive-governance-human-approval-ux.s05.technical-approach.md\nERROR: Finalized s05 note requires 2-3 options in '## Option Analysis'; got 0: /Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/a5-release-candidate/work-items/closeout-bundle-repeat-cycle-reconciliation/closeout-bundle-repeat-cycle-reconciliation.s05.technical-approach.md\nERROR: Existing System Baseline.current_behavior_refs must be a non-empty evidence list in finalized note: /Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/a5-release-candidate/work-items/code-factory-holistic-audit-remediation/code-factory-holistic-audit-remediation.s04.acceptance-criteria.md\nERROR: Finalized s05 note requires 2-3 options in '## Option Analysis'; got 0: /Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/a5-release-candidate/work-items/code-factory-holistic-audit-remediation/code-factory-holistic-audit-remediation.s05.technical-approach.md\nERROR: Finalized s05 note requires 2-3 options in '## Option Analysis'; got 0: /Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/a5-release-candidate/work-items/integrate-design-checklists-into-sa-ta/integrate-design-checklists-into-sa-ta.s05.technical-approach.md\nERROR: Finalized s05 note requires 2-3 options in '## Option Analysis'; got 0: /Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/a5-release-candidate/work-items/materialization-dedup-recovery/materialization-dedup-recovery.s05.technical-approach.md\nERROR: Finalized s05 note requires 2-3 options in '## Option Analysis'; got 0: /Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/a5-release-candidate/work-items/recover-proposals-with-new-change/recover-proposals-with-new-change.s05.technical-approach.md\nERROR: Finalized s05 note requires 2-3 options in '## Option Analysis'; got 0: /Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/a5-release-candidate/work-items/release-workflow-bundle-v2-6-4-cr010/release-workflow-bundle-v2-6-4-cr010.s05.technical-approach.md\nERROR: Finalized s05 note requires 2-3 options in '## Option Analysis'; got 0: /Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/a5-release-candidate/work-items/stabilize-architecture-skill-bundle/stabilize-architecture-skill-bundle.s05.technical-approach.md\n"
+  },
+  {
+    "name": "planning",
+    "command": [
+      "node",
+      "packages/workflow-bundle/bin/wfc.js",
+      "plan",
+      "--project-root",
+      ".",
+      "--workflow-root",
+      "work-items"
+    ],
+    "exit_code": 0,
+    "stdout": "OK: validated planning track for 405 workflow note files under /Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/a5-release-candidate/work-items\n",
+    "stderr": ""
+  },
+  {
+    "name": "sdd",
+    "command": [
+      "node",
+      "packages/workflow-bundle/bin/wfc.js",
+      "sdd",
+      "--project-root",
+      ".",
+      "--workflow-root",
+      "work-items"
+    ],
+    "exit_code": 0,
+    "stdout": "OK: validated SDD for 65 workflow note files under /Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/a5-release-candidate/work-items\n",
+    "stderr": ""
+  }
+]

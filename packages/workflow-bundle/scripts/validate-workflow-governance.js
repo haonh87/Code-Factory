@@ -465,6 +465,16 @@ function validateWorkflowGovernance(options) {
     const workItemSlug = match.groups.work_item_slug;
 
     const content = readUtf8(filePath);
+    if (['s06','s07','s08'].includes(stepId)) {
+      try { require('./workflow-execution-evidence').readEvidenceVersion(content); }
+      catch (error) { errors.push('Execution evidence: ' + error.message); }
+      if (['s07','s08'].includes(stepId) && getFrontmatterValue(frontmatterLines, 'status') !== 'draft') {
+        errors.push(...require('./workflow-execution-evidence').validateWorkflowEvidence({
+          projectRoot, workflowRoot: path.dirname(filePath), workItemSlug: match.groups.work_item_slug,
+          finalRequired: stepId === 's08'
+        }));
+      }
+    }
     const governanceRef = getFrontmatterValue(frontmatterLines, "governance_ref");
     const governanceProfile = getFrontmatterValue(frontmatterLines, "governance_profile");
     const governanceStatus = getFrontmatterValue(frontmatterLines, "governance_status");

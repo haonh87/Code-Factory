@@ -188,3 +188,31 @@ Nếu output của skill này được lưu thành note `.md` trong workflow cha
 - Có `criteria_results` đầy đủ cho phần cần verify.
 - Có `test_evidence`, `commands_run` và `skipped_checks` rõ ràng.
 - Có `release_blockers`, `status` và `recommendation` cụ thể cho bước tiếp theo.
+
+
+## Bằng chứng và review có version
+
+Khi s06 đã duyệt chọn `verification_contract_version: 1`, dùng
+[contract bằng chứng chung](../../orchestration/codex-workflow-chain/references/spec-driven-development.vi.md).
+Chỉ capture command của task đã duyệt trong scope ACTIVE. Bao gồm source, test,
+config và lockfile ảnh hưởng thực thi. Xác nhận RED là assertion mong đợi rồi ghi
+GREEN với bytes test không đổi và hash subject/log còn mới. Tách Spec → Code Quality
+ở s07 khỏi review cuối s08; đối chiếu finding sớm và kiểm tra behavior AC thực tế,
+không chỉ ID trace. Thiếu/thừa behavior và expectation sai là finding Spec.
+Technical PASS không duyệt DoD; exception theo authority human governance hiện có.
+Giữ nguyên note legacy; live-agent pilot và release là công việc riêng.
+
+## Kiểm chứng kỹ thuật và hoàn tất duyệt của con người
+
+Giữ host s08 ở `status: draft` khi thu thập kết quả và chuẩn bị khuyến nghị kỹ
+thuật. Technical PASS hoặc đề xuất DoD không điền thay
+`gate_reviews.dod_reviewed_by` hay `dod_reviewed_at`. Bằng chứng review còn thiếu
+hoặc bị gián đoạn vẫn là khoảng trống dù test đã đạt.
+
+Trước bàn giao, hoàn thành hai bản ghi Spec và Code Quality ở s07 theo đúng thứ
+tự, rồi finalize s07 để chuyển kỹ thuật bằng `work-item verify`. Sau đó trình
+bằng chứng và giới hạn cụ thể trong s08 cho người duyệt QC có thẩm quyền.
+Chỉ sau review đó mới ghi quyết định, người duyệt và thời gian thực tế, finalize
+host s08, validate rồi ký trusted receipt DoD. Không sửa host đã ký; mọi thay
+đổi cần review và ký lại. Chỉ đóng work item qua chuyển trạng thái hợp lệ;
+trạng thái draft, test đạt và review của AI không thay thế receipt bắt buộc.

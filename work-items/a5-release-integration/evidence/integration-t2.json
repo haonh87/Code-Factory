@@ -1,0 +1,54 @@
+{
+  "source": "dfa3d9027cc49f4d2a7e3eb6793bc2deb967f6c7",
+  "paths": [
+    "adapters/mcp/install-notebooklm.ps1",
+    "adapters/mcp/install-notebooklm.sh",
+    "mcp/notebooklm/README.md",
+    "mcp/notebooklm/src/core.js",
+    "mcp/notebooklm/src/index.js",
+    "mcp/notebooklm/src/provision.js",
+    "mcp/notebooklm/test/core.test.js",
+    "mcp/notebooklm/test/installer.test.js",
+    "mcp/notebooklm/test/launcher.test.js",
+    "mcp/notebooklm/test/provision.test.js"
+  ],
+  "applied_at": "2026-12-08T04:35:31.648470+00:00",
+  "checks": [
+    {
+      "command": [
+        "node",
+        "mcp/notebooklm/test/core.test.js"
+      ],
+      "exit_code": 0,
+      "stdout": "\u2714 uvx selection keeps override and fallback (0.386959ms)\n\u2714 runtime uses local wheel offline and preserves passthrough boundaries (0.369292ms)\n\u2714 reviewed upstream identity is immutable and digest-specific (0.167042ms)\n\u2714 missing-tool guidance has no unversioned installation path (0.491375ms)\n\u2714 wheel verification rejects absent, altered, symlink and directory artifacts (4.126375ms)\n\u2714 operator commands quote literal paths for POSIX and PowerShell (0.057291ms)\n\u2139 tests 6\n\u2139 suites 0\n\u2139 pass 6\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 8.003083\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "node",
+        "mcp/notebooklm/test/installer.test.js"
+      ],
+      "exit_code": 0,
+      "stdout": "\u2714 POSIX installer is config-only, repeatable and prints explicit preparation (34.817166ms)\n\u2714 both installer hints and README remove unversioned invocations (0.350209ms)\n\ufe63 PowerShell installer config-only fixture (1.327ms) # pwsh unavailable; native Windows validation remains an explicit QC limitation\n\u2139 tests 3\n\u2139 suites 0\n\u2139 pass 2\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 1\n\u2139 todo 0\n\u2139 duration_ms 38.374916\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "node",
+        "mcp/notebooklm/test/launcher.test.js"
+      ],
+      "exit_code": 0,
+      "stdout": "\u2714 CLI cold cache fails with preparation instruction before launching uvx (36.108625ms)\n\u2714 verified launch forwards stdio, literal args and child outcomes (3.059334ms)\n\u2139 tests 2\n\u2139 suites 0\n\u2139 pass 2\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 41.225375\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "node",
+        "mcp/notebooklm/test/provision.test.js"
+      ],
+      "exit_code": 1,
+      "stdout": "\u2714 download accepts bounded HTTPS bytes and same-host redirect (15.905708ms)\n\u2714 download rejects HTTP errors, untrusted redirects, overflow and interrupted body (1.055833ms)\n\u2714 download deadline includes reading the body (21.418ms)\n\u2714 provision checks bytes before spawn, publishes atomically and uses the shared local wheel (3.259334ms)\n\u2714 hash mismatch and acquisition failure preserve an existing artifact and never spawn (1.895584ms)\n\u2714 dependency preparation failure propagates code without success/login guidance (1.456ms)\n\u2716 real uv: prepare, launch offline, evict cache, fail closed, then recover (95.855292ms)\n\u2139 tests 7\n\u2139 suites 0\n\u2139 pass 6\n\u2139 fail 1\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 142.845875\n\n\u2716 failing tests:\n\ntest at mcp/notebooklm/test/provision.test.js:82:1\n\u2716 real uv: prepare, launch offline, evict cache, fail closed, then recover (95.855292ms)\n  Error: listen EPERM: operation not permitted 127.0.0.1\n      at Server.setupListenHandle [as _listen2] (node:net:2145:21)\n      at listenInCluster (node:net:2224:12)\n      at node:net:2448:7\n      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {\n    code: 'EPERM',\n    errno: -1,\n    syscall: 'listen',\n    address: '127.0.0.1'\n  }\n",
+      "stderr": ""
+    }
+  ]
+}

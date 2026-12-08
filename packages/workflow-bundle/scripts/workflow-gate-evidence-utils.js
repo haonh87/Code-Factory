@@ -578,38 +578,124 @@ function getSectionScalarValue(sectionContent, fieldName) {
   return match && match[1] ? match[1].trim() : "";
 }
 
-function countYamlListItemsInSection(sectionContent, key) {
-  if (!sectionContent) {
-    return 0;
+// This counter supports scalar flow sequences and direct block items, not full YAML.
+// Reject incomplete/empty evidence instead of counting syntactic list markers.
+function hasYamlListScalar(raw) {
+  const value = raw.trim();
+  if (value.startsWith('"')) {
+    const match = value.match(/^"(?:[^"\\\r\n]|\\.)*"/);
+    if (!match || !/^\s*(?:#.*)?$/.test(value.slice(match[0].length))) return false;
+    try { return JSON.parse(match[0]).trim().length > 0; } catch (_) { return false; }
   }
+  if (value.startsWith("'")) {
+    const match = value.match(/^'(?:[^']|'')*'/);
+    return Boolean(match && match[0].slice(1, -1).replace(/''/g, "'").trim() &&
+      /^\s*(?:#.*)?$/.test(value.slice(match[0].length)));
+  }
+  const plain = value.replace(/\s+#.*$/, "").trim();
+  return Boolean(plain && !/^(?:null|~)$/i.test(plain) &&
+    !/^[\[\]{},#&*!|>'"%@`]/.test(plain) && !/^[-?:](?:\s|$)/.test(plain) && !/:\s|:$/.test(plain));
+}
 
-  const lines = sectionContent.split(/\r?\n/);
-  let foundKey = false;
+function countInlineYamlListItems(value) {
+  let item = "";
+  let quote = "";
   let count = 0;
-
-  for (const rawLine of lines) {
-    const line = rawLine.trim();
-    if (!line || line === "```" || line.startsWith("```")) {
-      continue;
-    }
-
-    if (!foundKey) {
-      if (line === `${key}:`) {
-        foundKey = true;
+  for (let index = 1; index < value.length; index += 1) {
+    const character = value[index];
+    if (quote) {
+      item += character;
+      if (quote === '"' && character === "\\") {
+        if (++index >= value.length) return 0;
+        item += value[index];
+      } else if (character === quote) {
+        if (quote === "'" && value[index + 1] === "'") item += value[++index];
+        else quote = "";
       }
       continue;
     }
-
-    if (/^-\s+/.test(line)) {
+    if ((character === '"' || character === "'") && !item.trim()) {
+      quote = character;
+      item += character;
+    } else if (character === ",") {
+      if (!hasYamlListScalar(item)) return 0;
       count += 1;
+      item = "";
+    } else if (character === "]") {
+      if (!/^\s*(?:#.*)?$/.test(value.slice(index + 1))) return 0;
+      if (item.trim()) {
+        if (!hasYamlListScalar(item)) return 0;
+        count += 1;
+      }
+      return count;
+    } else if ("[{}".includes(character) ||
+      (character === "#" && (!item || /\s$/.test(item)))) {
+      return 0;
+    } else {
+      item += character;
+    }
+  }
+  return 0;
+}
+
+// Historical block lists contain flow-style option/baseline mappings. Count
+// one balanced, nonempty mapping, without treating nested lists as more items.
+// This is a structural counter, not a general YAML parser or schema validator.
+function hasBlockFlowMapping(raw) {
+  const value = raw.trim();
+  if (!/^\{\s*(?:"(?:[^"\\]|\\.)+"|'(?:[^']|'')+'|[A-Za-z0-9_-]+)\s*:\s*[^\s},]/.test(value)) return false;
+  const stack = [];
+  let quote = "";
+  for (let index = 0; index < value.length; index += 1) {
+    const character = value[index];
+    if (quote) {
+      if (quote === '"' && character === "\\") index += 1;
+      else if (character === quote) {
+        if (quote === "'" && value[index + 1] === "'") index += 1;
+        else quote = "";
+      }
       continue;
     }
+    if (character === '"' || character === "'") quote = character;
+    else if (character === "{" || character === "[") stack.push(character);
+    else if (character === "}" || character === "]") {
+      if (stack.pop() !== (character === "}" ? "{" : "[")) return false;
+      if (!stack.length) return /^\s*(?:#.*)?$/.test(value.slice(index + 1));
+    } else if (character === "#" && /\s/.test(value[index - 1] || "")) return false;
+  }
+  return false;
+}
 
-    if (/^[A-Za-z0-9_]+:\s*/.test(line)) {
+function countYamlListItemsInSection(sectionContent, key) {
+  if (!sectionContent) return 0;
+  const lines = sectionContent.split(/\r?\n/);
+  const escapedKey = key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const keyPattern = new RegExp(`^( *)${escapedKey}:\\s*(.*)$`);
+  const keyIndex = lines.findIndex(line => keyPattern.test(line));
+  if (keyIndex < 0) return 0;
+  const [, keyIndent, value] = lines[keyIndex].match(keyPattern);
+  if (value.startsWith("[")) return countInlineYamlListItems(value);
+  if (value && !value.startsWith("#")) return 0;
+
+  let itemIndent = null;
+  let count = 0;
+  for (const rawLine of lines.slice(keyIndex + 1)) {
+    const line = rawLine.trim();
+    if (!line || line.startsWith("#")) continue;
+    if (line.startsWith("```")) break;
+    const indent = rawLine.length - rawLine.trimStart().length;
+    if (line === "-" && indent >= keyIndent.length && (itemIndent === null || indent === itemIndent)) return 0;
+    const item = rawLine.match(/^( *)-\s+(.*)$/);
+    if (item && indent >= keyIndent.length && (itemIndent === null || indent === itemIndent)) {
+      itemIndent = indent;
+      const payload = item[2];
+      // Block option/task mappings remain supported; nested children are not extra items.
+      if (!/^[A-Za-z0-9_]+:\s*\S/.test(payload) && !hasYamlListScalar(payload) && !hasBlockFlowMapping(payload)) return 0;
+      count += 1;
+    } else if (itemIndent === null || indent <= itemIndent) {
       break;
     }
   }
-
   return count;
 }
 
@@ -1131,6 +1217,7 @@ function getProtocolStepGateErrors({ projectRoot, workflowRoot, workItemSlug, to
   }
 
   if (["VERIFIED", "DONE", "ARCHIVED"].includes(toStatus)) {
+    errors.push(...require("./workflow-execution-evidence").validateWorkflowEvidence({projectRoot, workflowRoot, workItemSlug}));
     const s08Path = getWorkflowStepNotePath(workflowRoot, workItemSlug, "s08");
     if (!fs.existsSync(s08Path)) {
       errors.push(`Missing required workflow step note: ${s08Path}`);

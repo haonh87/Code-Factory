@@ -128,7 +128,7 @@ test("parseGitLabRemote parses scp style ssh remotes", () => {
   assert.equal(parsed.hostMatchesExpected, true);
 });
 
-test("inspectRepository reports upstream and gitlab remote metadata", async (t) => {
+test("inspectRepository reports upstream and separate fetch/push policy", async (t) => {
   const rootDir = await mkdtemp(path.join(os.tmpdir(), "gitlab-mcp-"));
   const previousAllowedRoot = process.env.GITLAB_ALLOWED_ROOT;
   const previousHost = process.env.GITLAB_HOST;
@@ -147,7 +147,9 @@ test("inspectRepository reports upstream and gitlab remote metadata", async (t) 
   assert.equal(inspected.branch, "main");
   assert.equal(inspected.upstream.remoteName, "origin");
   assert.equal(inspected.upstream.branch, "main");
-  assert.equal(inspected.gitLabRemote.hostMatchesExpected, true);
+  assert.equal(inspected.gitLabRemote.hostMatchesExpected, false);
+  assert.equal(inspected.gitLabRemote.directions.fetch.hostMatchesExpected, false);
+  assert.equal(inspected.gitLabRemote.directions.push.hostMatchesExpected, true);
 });
 
 test("pullCurrentBranch rejects dirty working tree", async (t) => {
@@ -171,7 +173,7 @@ test("pullCurrentBranch rejects dirty working tree", async (t) => {
   );
 });
 
-test("pullCurrentBranch rejects diverged branch when ff-only is impossible", async (t) => {
+test("pullCurrentBranch rejects local fetch despite allowed push and divergent history", async (t) => {
   const rootDir = await mkdtemp(path.join(os.tmpdir(), "gitlab-mcp-"));
   const previousAllowedRoot = process.env.GITLAB_ALLOWED_ROOT;
   const previousHost = process.env.GITLAB_HOST;
@@ -196,7 +198,7 @@ test("pullCurrentBranch rejects diverged branch when ff-only is impossible", asy
 
   await assert.rejects(
     () => pullCurrentBranch(localClonePath),
-    /fast-forward/i,
+    /disallowed fetch endpoint/i,
   );
 });
 
