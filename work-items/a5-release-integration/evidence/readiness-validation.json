@@ -1,0 +1,32 @@
+{
+  "purpose": "Synthetic reviewed-state validation in a temporary mirror only; no approval or trusted receipt.",
+  "checks": [
+    {
+      "command": [
+        "node",
+        "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/a5-release-candidate/packages/workflow-bundle/scripts/validate-workflow.js",
+        "--project-root",
+        "/private/var/folders/w2/l4tbcf3d0_196pvyvzsdm81h0000gn/T/a5-release-readiness-preflight-ggy9oxy3",
+        "--workflow-root",
+        "/private/var/folders/w2/l4tbcf3d0_196pvyvzsdm81h0000gn/T/a5-release-readiness-preflight-ggy9oxy3/work-items/a5-release-integration"
+      ],
+      "exit_code": 0,
+      "stdout": "OK: validated workflow naming (8 files) and governance (8 notes) under /private/var/folders/w2/l4tbcf3d0_196pvyvzsdm81h0000gn/T/a5-release-readiness-preflight-ggy9oxy3/work-items/a5-release-integration\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "node",
+        "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/a5-release-candidate/packages/workflow-bundle/scripts/validate-workflow-planning.js",
+        "--project-root",
+        "/private/var/folders/w2/l4tbcf3d0_196pvyvzsdm81h0000gn/T/a5-release-readiness-preflight-ggy9oxy3",
+        "--workflow-root",
+        "/private/var/folders/w2/l4tbcf3d0_196pvyvzsdm81h0000gn/T/a5-release-readiness-preflight-ggy9oxy3/work-items/a5-release-integration"
+      ],
+      "exit_code": 0,
+      "stdout": "OK: validated planning track for 8 workflow note files under /private/var/folders/w2/l4tbcf3d0_196pvyvzsdm81h0000gn/T/a5-release-readiness-preflight-ggy9oxy3/work-items/a5-release-integration\n",
+      "stderr": ""
+    }
+  ],
+  "status": "PASS"
+}

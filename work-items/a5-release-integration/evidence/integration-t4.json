@@ -1,0 +1,30 @@
+{
+  "source": "f69d40d75cf172f66d73b4504ff212f47f71807b",
+  "paths": [
+    "mcp/gitlab/README.md",
+    "mcp/gitlab/src/core.js",
+    "mcp/gitlab/test/core.test.js",
+    "mcp/gitlab/test/remote-policy.test.js"
+  ],
+  "applied_at": "2026-12-08T04:37:58.637128+00:00",
+  "checks": [
+    {
+      "command": [
+        "node",
+        "mcp/gitlab/test/core.test.js"
+      ],
+      "exit_code": 0,
+      "stdout": "\u2714 resolveRepoPath rejects a sibling of an existing root (1.351083ms)\n\u2714 parseGitLabRemote parses scp style ssh remotes (0.303916ms)\n\u2714 inspectRepository reports upstream and separate fetch/push policy (281.910666ms)\n\u2714 pullCurrentBranch rejects dirty working tree (244.194375ms)\n\u2714 pullCurrentBranch rejects local fetch despite allowed push and divergent history (383.637125ms)\n\u2714 pushCurrentBranch rejects missing upstream (86.2445ms)\n\u2139 tests 6\n\u2139 suites 0\n\u2139 pass 6\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 1000.931541\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "node",
+        "mcp/gitlab/test/remote-policy.test.js"
+      ],
+      "exit_code": 0,
+      "stdout": "\u2714 pull cannot borrow push authorization (125.033375ms)\n\u2714 push cannot borrow fetch authorization (108.492167ms)\n\u2714 earlier denied push is not overwritten (120.520292ms)\n\u2714 later denied push rejects whole operation (112.154208ms)\n\u2714 fallback includes every remote URL (115.506625ms)\n\u2714 fallback checks later remote URL (114.292375ms)\n\u2714 pushInsteadOf rewrite changes authority (113.205209ms)\n\u2714 insteadOf fetch rewrite cannot borrow push (111.804583ms)\n\u2714 failed URL resolution rejects (105.424625ms)\n\u2714 local fetch cannot borrow allowed push (207.570375ms)\n\u2714 leading whitespace is not silently trimmed (98.296292ms)\n\u2714 newline inside one push URL is not a second target (96.930417ms)\n\u2714 rewrite base whitespace is not silently trimmed (110.888917ms)\n\u2714 dry run rejects mixed push targets before transfer (120.191292ms)\n\u2714 pull uses first fetch only (115.503583ms)\n\u2714 push ignores disallowed opposite direction (105.885041ms)\n\u2714 push accepts every allowed explicit URL (113.952458ms)\n\u2714 push uses remote URL fallback (104.766875ms)\n\u2714 explicit pushurl ignores pushInsteadOf (110.052458ms)\n\u2714 insteadOf resolves alias before validation (107.188ms)\n\u2714 inspection reports both directions without authorizing from either alone (127.464958ms)\n\u2714 inspection can report failed endpoint resolution without transfer (109.145416ms)\n\u2714 option-like remote is passed after argument delimiter (105.806959ms)\n\u2714 pull rejects missing upstream (73.293292ms)\n\u2714 push rejects missing upstream (71.14925ms)\n\u2714 dirty pull remains rejected (84.219459ms)\n\u2714 ff-only failure retains actionable branch error (98.04225ms)\n\u2714 push auth context names push without appending opposite credential URL (111.098542ms)\n\u2714 URL parser accepts exact HTTPS and SSH hosts (0.351167ms)\n\u2714 URL parser rejects ambiguous or unsupported transports and host aliases (0.086458ms)\n\u2139 tests 30\n\u2139 suites 0\n\u2139 pass 30\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 3102.566666\n",
+      "stderr": ""
+    }
+  ]
+}

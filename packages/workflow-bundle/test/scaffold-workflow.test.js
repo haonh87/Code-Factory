@@ -5,6 +5,17 @@ const { scaffoldWorkflowNotes, ensureLazyWorkflowNote } = require("../scripts/sc
 const { SDD_LIGHT_BUDGET, SDD_LIGHT_PROFILE } = require("../scripts/workflow-sdd-definitions");
 const { validateWorkflowExecution } = require("../scripts/validate-workflow-execution");
 
+// A3/A4 opt-in blocks are available to authoring, never injected by default.
+{
+  const check = require('node:assert/strict');
+  const definitions = require('../scripts/workflow-step-definitions');
+  check.equal(typeof definitions.getVerificationContractSections, 'function');
+  check.deepEqual(definitions.getVerificationContractSections('s07'), []);
+  check.equal(definitions.getVerificationContractSections('s07', 1).length, 2);
+  check.equal(definitions.getVerificationContractSections('s08', 1).length, 1);
+  check.throws(() => definitions.getVerificationContractSections('s07', 2), /version/i);
+}
+
 let failures = 0;
 
 function assert(condition, message) {

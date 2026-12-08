@@ -44,6 +44,7 @@ async function runCommand(command, args, options = {}) {
     cwd,
     env,
     allowedExitCodes = [0],
+    trimStdout = true,
   } = options;
 
   return await new Promise((resolve, reject) => {
@@ -75,7 +76,7 @@ async function runCommand(command, args, options = {}) {
     child.on("close", (code) => {
       const result = {
         code: code ?? -1,
-        stdout: stdout.trim(),
+        stdout: trimStdout ? stdout.trim() : stdout,
         stderr: stderr.trim(),
       };
 
@@ -180,7 +181,7 @@ export function parseGitRemotes(output) {
     .split(/\r?\n/)
     .filter(Boolean);
 
-  const remotes = {};
+  const remotes = Object.create(null);
 
   for (const line of lines) {
     const match = line.match(/^(\S+)\s+(\S+)\s+\((fetch|push)\)$/);
@@ -199,46 +200,34 @@ export function parseGitRemotes(output) {
 }
 
 export function parseGitLabRemote(remoteUrl, expectedHost = getExpectedGitLabHost()) {
-  if (!remoteUrl) {
-    return null;
-  }
-
+  if (!remoteUrl) return null;
   const normalizedExpectedHost = String(expectedHost).trim().toLowerCase();
-  const scpMatch = remoteUrl.match(/^(?<user>[^@]+)@(?<host>[^:]+):(?<ownerPath>.+)$/);
-
-  if (scpMatch?.groups) {
-    const host = scpMatch.groups.host.toLowerCase();
-
-    return {
-      url: remoteUrl,
-      protocol: "ssh-scp",
-      host,
-      ownerPath: scpMatch.groups.ownerPath,
-      hostMatchesExpected: host === normalizedExpectedHost,
-    };
-  }
-
+  const rejected = { url: remoteUrl, protocol: "unknown", host: "", ownerPath: "", hostMatchesExpected: false };
+  // URL parsers can silently remove controls or normalize backslashes. Reject
+  // those inputs before parsing, and never interpret a URL scheme as an SCP user.
+  if (typeof remoteUrl !== "string" || /[\s\u0000-\u001f\u007f\\]/u.test(remoteUrl)) return rejected;
   try {
-    const parsed = new URL(remoteUrl);
-    const protocol = parsed.protocol.replace(/:$/, "") || "unknown";
-    const host = parsed.hostname.toLowerCase();
-    const ownerPath = parsed.pathname.replace(/^\/+/, "");
-
-    return {
-      url: remoteUrl,
-      protocol,
-      host,
-      ownerPath,
-      hostMatchesExpected: host === normalizedExpectedHost,
-    };
+    let protocol, host, ownerPath;
+    if (remoteUrl.includes("://")) {
+      const parsed = new URL(remoteUrl);
+      if (!["https:", "ssh:"].includes(parsed.protocol)) return rejected;
+      const authority = remoteUrl.split("://")[1].split(/[/?#]/)[0];
+      const hostPort = authority.slice(authority.lastIndexOf("@") + 1);
+      if (authority.endsWith(":") || hostPort.includes("%")) return rejected;
+      protocol = parsed.protocol.slice(0, -1);
+      host = parsed.hostname.toLowerCase();
+      ownerPath = parsed.pathname.replace(/^\/+/, "");
+    } else {
+      const match = remoteUrl.match(/^(?:[^\s/:@]+@)?(?<host>\[[0-9a-f:]+\]|[a-z0-9.-]+):(?!:)(?<ownerPath>.+)$/i);
+      if (!match?.groups) return rejected;
+      protocol = "ssh-scp";
+      host = match.groups.host.toLowerCase();
+      ownerPath = match.groups.ownerPath.replace(/^\/+/, "");
+    }
+    return { url: remoteUrl, protocol, host, ownerPath,
+      hostMatchesExpected: Boolean(host && ownerPath && normalizedExpectedHost && host === normalizedExpectedHost) };
   } catch {
-    return {
-      url: remoteUrl,
-      protocol: "unknown",
-      host: "",
-      ownerPath: "",
-      hostMatchesExpected: false,
-    };
+    return rejected;
   }
 }
 
@@ -277,40 +266,72 @@ async function getUpstreamInfo(repoPath, branch) {
   };
 }
 
-function selectRemoteDetails(remotes, remoteName, expectedHost = getExpectedGitLabHost()) {
-  const remote = remotes[remoteName];
+async function readNullConfig(repoPath, args) {
+  const result = await runGit(["config", "--null", ...args], repoPath,
+    { allowedExitCodes: [0, 1], trimStdout: false });
+  if (result.code === 1) return [];
+  if (!result.stdout.endsWith("\0")) throw new Error("Cannot resolve unambiguous endpoint configuration.");
+  return result.stdout.slice(0, -1).split("\0");
+}
 
-  if (!remote) {
-    return null;
+async function ensureUnambiguousEndpointConfig(repoPath, remoteName, direction) {
+  // get-url is line-delimited, so a newline inside one configured URL must not
+  // masquerade as two URLs. Read source values with NUL framing before resolving.
+  let urls = direction === "push"
+    ? await readNullConfig(repoPath, ["--get-all", `remote.${remoteName}.pushurl`]) : [];
+  if (urls.length === 0) urls = await readNullConfig(repoPath, ["--get-all", `remote.${remoteName}.url`]);
+  const selected = direction === "fetch" ? urls.slice(0, 1) : urls;
+  const ambiguous = /[\s\u0000-\u001f\u007f]/u;
+  if (selected.some(url => ambiguous.test(url))) throw new Error("Ambiguous endpoint configuration.");
+  // A rewrite base can introduce the same ambiguity. Git emits key\nvalue\0;
+  // reject malformed records rather than trying to reconstruct a rewritten URL.
+  const rewrites = await readNullConfig(repoPath, ["--get-regexp", "^url\\..*\\.(insteadof|pushinsteadof)$"]);
+  for (const record of rewrites) {
+    const parts = record.split("\n");
+    if (parts.length !== 2 || parts.some(part => ambiguous.test(part))) throw new Error("Ambiguous URL rewrite configuration.");
   }
+}
 
-  const candidates = [
-    ["push", remote.push],
-    ["fetch", remote.fetch],
-  ]
-    .filter(([, url]) => Boolean(url))
-    .map(([direction, url]) => ({
-      direction,
-      ...parseGitLabRemote(url, expectedHost),
-    }));
-
-  const matchingCandidate = candidates.find((candidate) => candidate.hostMatchesExpected) ?? candidates[0] ?? null;
-
-  if (!matchingCandidate) {
-    return null;
-  }
-
+async function resolveRemoteDetails(repoPath, remotes, remoteName, direction) {
+  const args = ["remote", "get-url"];
+  if (direction === "push") args.push("--push", "--all");
+  args.push("--", remoteName);
+  let effectiveUrls = [], resolved = false;
+  try {
+    await ensureUnambiguousEndpointConfig(repoPath, remoteName, direction);
+    // Git owns insteadOf/pushInsteadOf and fallback semantics. remote -v remains
+    // display data only; it must never authorize an operation.
+    const result = await runGit(args, repoPath, { trimStdout: false });
+    // Remove only Git's final line terminator, never URL whitespace.
+    const output = result.stdout.replace(/\r?\n$/, "");
+    effectiveUrls = output ? output.split(/\r?\n/) : [];
+    resolved = effectiveUrls.length > 0 && (direction === "push" || effectiveUrls.length === 1);
+  } catch { /* Inspection can report unresolved endpoints; transfers fail closed. */ }
+  const endpoints = effectiveUrls.map(url => parseGitLabRemote(url));
+  const first = endpoints[0];
   return {
     remoteName,
-    fetchUrl: remote.fetch ?? "",
-    pushUrl: remote.push ?? "",
-    selectedDirection: matchingCandidate.direction,
-    selectedUrl: matchingCandidate.url,
-    protocol: matchingCandidate.protocol,
-    host: matchingCandidate.host,
-    ownerPath: matchingCandidate.ownerPath,
-    hostMatchesExpected: matchingCandidate.hostMatchesExpected,
+    fetchUrl: direction === "fetch" ? (effectiveUrls[0] ?? "") : (remotes[remoteName]?.fetch ?? ""),
+    pushUrl: direction === "push" ? (effectiveUrls[0] ?? "") : (remotes[remoteName]?.push ?? ""),
+    selectedDirection: direction,
+    selectedUrl: effectiveUrls[0] ?? "",
+    effectiveUrls,
+    resolved,
+    protocol: first?.protocol ?? "unknown",
+    host: first?.host ?? "",
+    ownerPath: first?.ownerPath ?? "",
+    hostMatchesExpected: resolved && endpoints.every(endpoint => endpoint?.hostMatchesExpected === true),
   };
+}
+
+async function inspectRemoteDetails(repository) {
+  if (!repository.upstream) return null;
+  const { repoPath, remotes, upstream } = repository;
+  const fetch = await resolveRemoteDetails(repoPath, remotes, upstream.remoteName, "fetch");
+  const push = await resolveRemoteDetails(repoPath, remotes, upstream.remoteName, "push");
+  return { ...fetch, pushUrl: push.pushUrl,
+    hostMatchesExpected: fetch.hostMatchesExpected && push.hostMatchesExpected,
+    directions: { fetch, push } };
 }
 
 function formatAuthOrHostError(message, remoteDetails) {
@@ -323,9 +344,9 @@ function formatAuthOrHostError(message, remoteDetails) {
   }
 
   return [
-    `GitLab authentication or reachability failed for remote '${remoteDetails.remoteName}'.`,
+    `GitLab ${remoteDetails.selectedDirection} authentication or reachability failed for remote '${remoteDetails.remoteName}'.`,
     `Expected host: ${getExpectedGitLabHost()}.`,
-    `Remote URL used by Git: ${remoteDetails.fetchUrl || remoteDetails.pushUrl || remoteDetails.selectedUrl}.`,
+    `Validated ${remoteDetails.effectiveUrls.length} ${remoteDetails.selectedDirection} endpoint(s).`,
     `Original error: ${message}`,
   ].join(" ");
 }
@@ -337,7 +358,7 @@ function ensureGitLabRemote(remoteDetails) {
 
   if (!remoteDetails.hostMatchesExpected) {
     throw new Error(
-      `Tracked remote '${remoteDetails.remoteName}' does not match expected GitLab host '${getExpectedGitLabHost()}'.`,
+      `Tracked remote '${remoteDetails.remoteName}' has an unresolved or disallowed ${remoteDetails.selectedDirection} endpoint; every selected HTTPS/SSH URL must match expected GitLab host '${getExpectedGitLabHost()}'.`,
     );
   }
 }
@@ -353,22 +374,19 @@ async function loadRepositoryState(repoPath) {
   const branch = status.branch || await getCurrentBranch(resolvedRepoPath);
   const upstream = branch ? await getUpstreamInfo(resolvedRepoPath, branch) : null;
   const remotes = parseGitRemotes(remotesResult.stdout);
-  const gitLabRemote = upstream
-    ? selectRemoteDetails(remotes, upstream.remoteName)
-    : null;
 
   return {
     repoPath: resolvedRepoPath,
     branch,
     upstream,
     remotes,
-    gitLabRemote,
     ...status,
   };
 }
 
 export async function inspectRepository(repoPath) {
   const repository = await loadRepositoryState(repoPath);
+  const gitLabRemote = await inspectRemoteDetails(repository);
 
   return {
     allowedRoot: getAllowedRoot(),
@@ -382,7 +400,7 @@ export async function inspectRepository(repoPath) {
     clean: repository.clean,
     remotes: repository.remotes,
     upstream: repository.upstream,
-    gitLabRemote: repository.gitLabRemote,
+    gitLabRemote,
   };
 }
 
@@ -397,11 +415,12 @@ export async function pullCurrentBranch(repoPath) {
     throw new Error(`Current branch '${repository.branch}' does not have an upstream configured.`);
   }
 
-  ensureGitLabRemote(repository.gitLabRemote);
+  const gitLabRemote = await resolveRemoteDetails(repository.repoPath, repository.remotes, repository.upstream.remoteName, "fetch");
+  ensureGitLabRemote(gitLabRemote);
 
   try {
     const result = await runGit(
-      ["pull", "--ff-only", repository.upstream.remoteName, repository.upstream.branch],
+      ["pull", "--ff-only", "--", repository.upstream.remoteName, repository.upstream.branch],
       repository.repoPath,
       {
         env: {
@@ -414,12 +433,12 @@ export async function pullCurrentBranch(repoPath) {
       repoPath: repository.repoPath,
       branch: repository.branch,
       upstream: repository.upstream,
-      gitLabRemote: repository.gitLabRemote,
+      gitLabRemote,
       output: result.stdout || result.stderr || "Pull completed.",
     };
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
-    const authError = formatAuthOrHostError(message, repository.gitLabRemote);
+    const authError = formatAuthOrHostError(message, gitLabRemote);
 
     if (authError) {
       throw new Error(authError);
@@ -445,7 +464,8 @@ export async function pushCurrentBranch(repoPath, options = {}) {
     throw new Error(`Current branch '${repository.branch}' does not have an upstream configured.`);
   }
 
-  ensureGitLabRemote(repository.gitLabRemote);
+  const gitLabRemote = await resolveRemoteDetails(repository.repoPath, repository.remotes, repository.upstream.remoteName, "push");
+  ensureGitLabRemote(gitLabRemote);
 
   try {
     const args = ["push"];
@@ -454,7 +474,7 @@ export async function pushCurrentBranch(repoPath, options = {}) {
       args.push("--dry-run");
     }
 
-    args.push(repository.upstream.remoteName, `HEAD:${repository.upstream.branch}`);
+    args.push("--", repository.upstream.remoteName, `HEAD:${repository.upstream.branch}`);
 
     const result = await runGit(args, repository.repoPath, {
       env: {
@@ -466,13 +486,13 @@ export async function pushCurrentBranch(repoPath, options = {}) {
       repoPath: repository.repoPath,
       branch: repository.branch,
       upstream: repository.upstream,
-      gitLabRemote: repository.gitLabRemote,
+      gitLabRemote,
       dryRun,
       output: result.stdout || result.stderr || "Push completed.",
     };
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
-    const authError = formatAuthOrHostError(message, repository.gitLabRemote);
+    const authError = formatAuthOrHostError(message, gitLabRemote);
 
     if (authError) {
       throw new Error(authError);

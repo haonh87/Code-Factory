@@ -1,5 +1,6 @@
 const fs = require("fs");
 const path = require("path");
+const { resolveContainedReferenceFile } = require("./workflow-reference-path");
 const {
   collectFilesRecursive,
   formatErrors,
@@ -255,9 +256,11 @@ function validateWorkflowChange(options) {
     }
 
     specDeltaRefs.forEach((specDeltaRef) => {
-      const resolved = path.resolve(projectRoot, specDeltaRef);
-      if (!resolved.startsWith(projectRoot) || !fs.existsSync(resolved)) {
+      const result = resolveContainedReferenceFile(projectRoot, specDeltaRef);
+      if (!result.ok && result.reason === "missing") {
         errors.push(`Missing spec_delta_ref '${specDeltaRef}' in ${filePath}`);
+      } else if (!result.ok) {
+        errors.push(`Invalid spec_delta_ref: must resolve to a regular file within project root in ${filePath}`);
       }
     });
 

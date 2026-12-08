@@ -1,0 +1,36 @@
+{
+  "checks": [
+    {
+      "command": [
+        "node",
+        "packages/workflow-bundle/test/workflow-gate-evidence-utils.test.js"
+      ],
+      "exit_code": 0,
+      "stdout": "Running artifact reference resolver tests...\n\nOK: workflow-gate-evidence-utils.test.js passed\nOK: 19 versioned reader and legacy compatibility cases passed\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "node",
+        "packages/workflow-bundle/test/validate-workflow-governance.test.js"
+      ],
+      "exit_code": 0,
+      "stdout": "Running validate-workflow-governance (light gate guard) tests...\n\n  PASS: artifactGovernance layer roots default + custom config\n  PASS: artifact placement rejects unplaced/empty exemption and echoes stated reason\n  PASS: custom artifactGovernance roots accept an adopter layout\n  PASS: five F9 duplication rules name their owners; deduplicated equivalent passes\n  PASS: light + foundation=required errors (no silent skip)\n  PASS: light + contract=required errors (no silent skip)\n  PASS: light without foundation/contract still passes\n  PASS: finalized semantic evidence negative/control fixtures\n  PASS: strict/regulated finalized notes route through semantic validator\n  PASS: adaptive applicability requires reasoned selected roles/gates\n\nAll validate-workflow-governance (light gate guard) tests passed.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "node",
+        "packages/workflow-bundle/bin/wfc.js",
+        "--project-root",
+        ".",
+        "--workflow-root",
+        "work-items"
+      ],
+      "exit_code": 0,
+      "stdout": "OK: validated workflow naming (409 files) and governance (405 notes) under /Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/a5-release-candidate/work-items\n",
+      "stderr": ""
+    }
+  ],
+  "test_sha256": "b5f616dd4e04d6ec64f2eb9db924cb8d971c10d92f97b41063c151f4baeb6619"
+}

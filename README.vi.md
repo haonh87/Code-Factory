@@ -4,6 +4,8 @@ language: vi
 
 # AI Agent Ops
 
+> Candidate mã nguồn **v2.11.0**, chưa phát hành: tích hợp evidence A3–A4, sửa lỗi A5 và các bản sửa SEC-003–006. Đang kiểm định và chờ duyệt Release; bản đã công bố vẫn là v2.10.2. Xem [hồ sơ candidate](docs/releases/workflow-bundle-v2.11.0.md).
+
 > Tiếng Anh / English: README.md
 
 Repository này lưu trữ policy, workflow, skill và adapter cho các tác vụ AI agent. Phiên bản đã phát hành mới nhất là `workflow-bundle v2.10.2`: workflow bundle cài được cho Codex và Claude Code, có định tuyến request thích ứng, chỉ gọi những role/gate thực sự áp dụng, hỗ trợ approval bundle có transaction journal, telemetry cục bộ với giới hạn riêng tư rõ ràng, state disposition theo ID chính xác và terminal archive guard. Quyền phê duyệt của con người không đổi: mỗi gate áp dụng vẫn phải có đúng reviewer có thẩm quyền và một trusted receipt độc lập. Bản phát hành đã được công bố; kết quả kiểm chứng được ghi trong release record.

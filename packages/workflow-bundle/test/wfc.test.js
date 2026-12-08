@@ -150,6 +150,77 @@ function testTelemetryPurgeRunsThroughWfc() {
   }
 }
 
+// A5 ENV-002: an explicit root must be selected before looking for configuration.
+function testProjectRootConfigBoundary() {
+  const root = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), "wfc-config-boundary-")));
+  const project = path.join(root, "project");
+  const nested = path.join(project, "nested");
+  const other = path.join(root, "other");
+  const cli = path.join(__dirname, "..", "bin", "wfc.js");
+  const legacy = "workflow-contracts.config.json";
+  const current = "workflow-bundle.config.json";
+  for (const dir of [nested, other, path.join(project, "work-items"), path.join(other, "work-items")]) {
+    fs.mkdirSync(dir, { recursive: true });
+  }
+  function run(cwd, args = [], preload = []) {
+    try {
+      return { status: 0, text: execFileSync(process.execPath, [...preload, cli, "naming", ...args],
+        { cwd, encoding: "utf8", stdio: ["pipe", "pipe", "pipe"] }) };
+    } catch (error) {
+      return { status: error.status, text: `${error.stdout || ""}${error.stderr || ""}` };
+    }
+  }
+  function succeeds(result, label) {
+    assert(result.status === 0 && /validated/.test(result.text), `${label}: ${result.text.trim()}`);
+  }
+  try {
+    fs.writeFileSync(path.join(root, legacy), "malformed ancestor");
+    succeeds(run(nested, ["--project-root", project]), "explicit root ignores malformed ancestor");
+    succeeds(run(other, ["--project-root", "../project"]), "relative explicit root is resolved from cwd");
+    fs.writeFileSync(path.join(other, current), "malformed unrelated cwd config");
+    succeeds(run(other, ["--project-root", project]), "explicit root ignores unrelated cwd config");
+    succeeds(run(other, ["--project-root", other, "--project-root", project]), "last root option wins before config discovery");
+
+    // Deny even the existence probe, independently of OS permissions or test user privileges.
+    const deny = path.join(root, "deny-ancestor.cjs");
+    fs.writeFileSync(deny, `const fs=require('fs'), path=require('path');
+const denied=${JSON.stringify([path.join(root, current), path.join(root, legacy)])};
+const exists=fs.existsSync; fs.existsSync=function(p){
+ if(denied.includes(path.resolve(String(p)))) { const e=new Error('denied ancestor config probe'); e.code='EPERM'; throw e; }
+ return exists.apply(this,arguments);
+};`);
+    succeeds(run(nested, ["--project-root", project], ["--require", deny]), "explicit root never probes denied ancestor");
+    const implicitDenied = run(nested, [], ["--require", deny]);
+    assert(implicitDenied.status !== 0 && /denied ancestor config probe/.test(implicitDenied.text),
+      "denied-parent fixture actually detects implicit ancestor discovery");
+
+    fs.writeFileSync(path.join(project, legacy), "malformed local");
+    const invalidLocal = run(other, ["--project-root", project]);
+    assert(invalidLocal.status !== 0 && invalidLocal.text.includes(path.join(project, legacy)),
+      "explicit root still rejects its own malformed config");
+    fs.writeFileSync(path.join(project, current), '{"projectRoot":"."}');
+    succeeds(run(other, ["--project-root", project]), "root-local current config takes precedence over malformed legacy");
+    succeeds(run(nested), "implicit root discovers nearest local current config");
+    fs.writeFileSync(path.join(project, current), '{"projectRoot":".."}');
+    assert(/must live at the declared project root/.test(run(nested, ["--project-root", project]).text),
+      "explicit root preserves local declared-root consistency checks");
+    fs.rmSync(path.join(project, current));
+    fs.writeFileSync(path.join(project, legacy), '{"projectRoot":".","workflowRoot":"custom-notes"}');
+    fs.mkdirSync(path.join(project, "custom-notes"));
+    const implicit = run(nested);
+    succeeds(implicit, "implicit nearest legacy config remains supported");
+    assert(implicit.text.includes(path.join(project, "custom-notes")), "implicit config workflowRoot still applies");
+    succeeds(run(other, ["--project-root", project]), "explicit root reads local legacy config");
+    for (const args of [["--project-root"], ["--project-root", ""], ["--project-root", project, "--project-root"]]) {
+      const missing = run(project, args);
+      assert(missing.status !== 0 && /--project-root requires a path/.test(missing.text),
+        `missing root value is diagnosed before reading config: ${JSON.stringify(args)}`);
+    }
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+}
+
 console.log("Running wfc CLI help tests...");
 testFinalizeStepIsDocumented();
 testFinalizeStepPrecedesSealing();
@@ -158,6 +229,7 @@ testVerifyStepFollowsActivate();
 testApprovalRuleStillDocumented();
 testTelemetryPrivacyAndPurgeAreDocumented();
 testTelemetryPurgeRunsThroughWfc();
+testProjectRootConfigBoundary();
 
 if (failures > 0) {
   console.error(`\n${failures} assertion(s) failed in wfc.test.js`);

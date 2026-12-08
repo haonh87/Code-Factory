@@ -1,0 +1,8 @@
+{
+  "source_sha": "ab288588a7f8f1dbd47608bd90ae5a5800c8490d",
+  "export_root": "/private/tmp/a5-release-source-7slhvmnw/source",
+  "files_compared": 1546,
+  "byte_mismatches": [],
+  "reason": "Normal Git archive file modes; source capabilities remain unchanged.",
+  "test_git_index": "Initialized local temporary Git index from exact original tracked path list because protocol regression enumerates git ls-files; no code byte changes."
+}

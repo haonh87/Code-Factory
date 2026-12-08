@@ -115,3 +115,31 @@ If this skill's output is saved as a `.md` note in the workflow chain:
 - `review_mode`, `review_order` and `review_batches` are clear.
 - `required_checks` and `finding_policy` are enough for review to operate.
 - `handoff_to_verify` lets `s08` receive the correct context.
+
+## Versioned evidence and review
+
+When approved s06 selects `verification_contract_version: 1`, use the shared
+[execution evidence contract](../../orchestration/codex-workflow-chain/references/spec-driven-development.md#opt-in-execution-evidence-and-review-version-1).
+Capture only the approved task command under ACTIVE scope. Include source, tests,
+config and lockfiles affecting execution. Inspect RED as an expected assertion,
+then record GREEN with unchanged test bytes and fresh subject/log hashes. Keep
+s07 Spec then Code Quality review distinct from final s08 review; reconcile early
+findings and inspect intended AC behavior, not only trace IDs. Missing/extra
+behavior and wrong expectations are Spec findings. Technical PASS cannot approve
+DoD; any exception uses existing human governance authority. Legacy notes remain
+unchanged, and live-agent pilots/release are separate work.
+
+## Incomplete reviews and finalization
+
+Each review record must identify the actual reviewed scope, evidence, findings
+and verdict. Finish Spec review before Code Quality review; a heading, intended
+review or successful test run is not a completed review. If interrupted, retain
+the partial record and its missing checks. Do not reconstruct a review as though
+it occurred before the interruption or change a retained measured outcome.
+
+Reconcile these s07 records in the final s08 technical review. Keep s08 draft
+until an authorized human has reviewed the concrete completion packet; record
+human reviewer metadata only from that actual decision. Follow
+[the testing finalization sequence](../testing/SKILL.md#technical-verification-and-human-finalization)
+before signing and protocol closure. A technical reviewer does not approve a
+human gate by changing the note status.

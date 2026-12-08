@@ -1,0 +1,80 @@
+{
+  "synthetic_finalized_host_is_not_approval": true,
+  "commands": [
+    {
+      "command": [
+        "python3",
+        "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/a5-release-candidate/work-items/a5-release-integration/evidence/sign-release.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout": "PASS: protected source/evidence, draft or accepted host, branch and immutable archive; no approval executed\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "node",
+        "packages/workflow-bundle/bin/wfc.js",
+        "--project-root",
+        ".",
+        "--workflow-root",
+        "/var/folders/w2/l4tbcf3d0_196pvyvzsdm81h0000gn/T/a5-final-host-preflight-pojezi0k/work-items/a5-release-integration"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "ERROR: Artifact is under no declared artifact-governance layer root: /var/folders/w2/l4tbcf3d0_196pvyvzsdm81h0000gn/T/a5-final-host-preflight-pojezi0k/work-items/a5-release-integration/a5-release-integration.s01.restate.md\nERROR: Artifact is under no declared artifact-governance layer root: /var/folders/w2/l4tbcf3d0_196pvyvzsdm81h0000gn/T/a5-final-host-preflight-pojezi0k/work-items/a5-release-integration/a5-release-integration.s02.business-goal.md\nERROR: Artifact is under no declared artifact-governance layer root: /var/folders/w2/l4tbcf3d0_196pvyvzsdm81h0000gn/T/a5-final-host-preflight-pojezi0k/work-items/a5-release-integration/a5-release-integration.s03.open-questions.md\nERROR: Artifact is under no declared artifact-governance layer root: /var/folders/w2/l4tbcf3d0_196pvyvzsdm81h0000gn/T/a5-final-host-preflight-pojezi0k/work-items/a5-release-integration/a5-release-integration.s04.acceptance-criteria.md\nERROR: Artifact is under no declared artifact-governance layer root: /var/folders/w2/l4tbcf3d0_196pvyvzsdm81h0000gn/T/a5-final-host-preflight-pojezi0k/work-items/a5-release-integration/a5-release-integration.s05.technical-approach.md\nERROR: Artifact is under no declared artifact-governance layer root: /var/folders/w2/l4tbcf3d0_196pvyvzsdm81h0000gn/T/a5-final-host-preflight-pojezi0k/work-items/a5-release-integration/a5-release-integration.s06.task-breakdown.md\nERROR: Artifact is under no declared artifact-governance layer root: /var/folders/w2/l4tbcf3d0_196pvyvzsdm81h0000gn/T/a5-final-host-preflight-pojezi0k/work-items/a5-release-integration/a5-release-integration.s07.implementation.md\nERROR: Execution evidence: Approved task-plan receipt points to another host\nERROR: Artifact is under no declared artifact-governance layer root: /var/folders/w2/l4tbcf3d0_196pvyvzsdm81h0000gn/T/a5-final-host-preflight-pojezi0k/work-items/a5-release-integration/a5-release-integration.s08.verification.md\nERROR: Execution evidence: Approved task-plan receipt points to another host\n"
+    },
+    {
+      "command": [
+        "node",
+        "packages/workflow-bundle/bin/wfc.js",
+        "--project-root",
+        ".",
+        "--workflow-root",
+        "work-items"
+      ],
+      "exit_code": 0,
+      "stdout": "OK: validated workflow naming (409 files) and governance (405 notes) under /Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/a5-release-candidate/work-items\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "node",
+        "packages/workflow-bundle/bin/wfc.js",
+        "plan",
+        "--project-root",
+        ".",
+        "--workflow-root",
+        "work-items"
+      ],
+      "exit_code": 0,
+      "stdout": "OK: validated planning track for 405 workflow note files under /Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/a5-release-candidate/work-items\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "synthetic_retry": {
+    "command": [
+      "node",
+      "packages/workflow-bundle/bin/wfc.js",
+      "--project-root",
+      "/var/folders/w2/l4tbcf3d0_196pvyvzsdm81h0000gn/T/a5-final-project-preflight-27eyqrl1",
+      "--workflow-root",
+      "/var/folders/w2/l4tbcf3d0_196pvyvzsdm81h0000gn/T/a5-final-project-preflight-27eyqrl1/work-items/a5-release-integration"
+    ],
+    "exit_code": 0,
+    "stdout": "OK: validated workflow naming (8 files) and governance (8 notes) under /var/folders/w2/l4tbcf3d0_196pvyvzsdm81h0000gn/T/a5-final-project-preflight-27eyqrl1/work-items/a5-release-integration\n",
+    "stderr": "",
+    "note": "First preflight correctly refused hosts outside the declared project root. This retry uses a complete separate project export and does not write or create trusted approvals."
+  },
+  "status": "PASS"
+}

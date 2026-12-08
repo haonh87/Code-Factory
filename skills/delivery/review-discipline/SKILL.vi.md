@@ -115,3 +115,31 @@ Nếu output của skill này được lưu thành note `.md` trong workflow cha
 - Có `review_mode`, `review_order` và `review_batches` rõ ràng.
 - Có `required_checks` và `finding_policy` đủ để review vận hành được.
 - Có `handoff_to_verify` để `s08` nhận đúng context.
+
+
+## Bằng chứng và review có version
+
+Khi s06 đã duyệt chọn `verification_contract_version: 1`, dùng
+[contract bằng chứng chung](../../orchestration/codex-workflow-chain/references/spec-driven-development.vi.md).
+Chỉ capture command của task đã duyệt trong scope ACTIVE. Bao gồm source, test,
+config và lockfile ảnh hưởng thực thi. Xác nhận RED là assertion mong đợi rồi ghi
+GREEN với bytes test không đổi và hash subject/log còn mới. Tách Spec → Code Quality
+ở s07 khỏi review cuối s08; đối chiếu finding sớm và kiểm tra behavior AC thực tế,
+không chỉ ID trace. Thiếu/thừa behavior và expectation sai là finding Spec.
+Technical PASS không duyệt DoD; exception theo authority human governance hiện có.
+Giữ nguyên note legacy; live-agent pilot và release là công việc riêng.
+
+## Review chưa hoàn tất và finalize
+
+Mỗi bản ghi review phải xác định phạm vi thực sự đã xem, bằng chứng, finding và
+kết luận. Hoàn thành Spec trước Code Quality; tiêu đề, dự định review hoặc test
+đạt không phải review đã hoàn thành. Nếu bị gián đoạn, giữ bản ghi một phần và
+các kiểm tra còn thiếu. Không dựng lại review như thể đã xảy ra trước lúc gián
+đoạn hoặc đổi kết quả đo đã lưu.
+
+Đối chiếu các bản ghi s07 trong review kỹ thuật cuối ở s08. Giữ s08 ở draft đến
+khi người có thẩm quyền đã review hồ sơ hoàn tất cụ thể; chỉ ghi metadata người
+duyệt từ quyết định thực tế đó. Làm theo
+[thứ tự finalize của testing](../testing/SKILL.vi.md#kiểm-chứng-kỹ-thuật-và-hoàn-tất-duyệt-của-con-người)
+trước khi ký và đóng protocol. Reviewer kỹ thuật không duyệt gate của con người
+bằng cách đổi trạng thái note.

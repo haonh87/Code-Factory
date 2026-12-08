@@ -464,6 +464,38 @@ function testAdaptiveApplicabilityReasonsAreValidated() {
   }
 }
 
+function testA5EvidenceListFormats() {
+  const projectRoot = buildProject();
+  const slug = 'a5-list-fixture';
+  const workflowRoot = path.join(projectRoot, 'work-items', slug);
+  try {
+    scaffoldWorkflowNotes({args: {'work-item': slug, 'project-root': projectRoot,
+      'workflow-root': workflowRoot, 'planning-track': 'full', 'delivery-context': 'brownfield', steps: 's07'}});
+    const file = path.join(workflowRoot, `${slug}.s07.implementation.md`);
+    fs.chmodSync(file, 0o644);
+    const template = fs.readFileSync(file, 'utf8').replace('status: draft', 'status: reviewed');
+    const fields = ['behavior_change: YES', 'tdd_status: DONE', 'change_risk_profile: QUICK_FIX',
+      'worktree_status: NOT_REQUIRED', 'review_status: COMPLETED', 'spec_compliance_status: PASS',
+      'code_quality_status: PASS', 'delegation_mode: agentic', 'independence_status: NOT_APPLICABLE'];
+    function check(testRefs, reviewRefs) {
+      const section = '## Delivery Rule Evidence\n```yaml\n' + fields.join('\n') +
+        `\ntdd_test_refs: ${testRefs}\nreview_refs: ${reviewRefs}\n\`\`\`\n\n`;
+      writeFile(file, template.replace(/## Delivery Rule Evidence\n[\s\S]*?(?=\n## |$)/, section));
+      return validateWorkflowGovernance({projectRoot, workflowRoot});
+    }
+    for (const [tests, reviews] of [['["test/a,b.js"]', '["#Spec Review", "#Code Quality Review"]'],
+      ['\n  - "test/a,b.js"', '\n  - "#Spec Review"\n  - "#Code Quality Review"']]) {
+      const result = check(tests, reviews);
+      assert(result.ok, `A5 equivalent inline/block evidence passes actual s07 governance: ${result.errors.join('; ')}`);
+    }
+    for (const invalid of ['[]', '[" "]', '["broken]', 'not-a-list', '\n  - ""']) {
+      const result = check(invalid, '[]');
+      assert(result.errors.some(e => /non-empty tdd_test_refs/.test(e)), `A5 invalid test refs reject: ${invalid}`);
+      assert(result.errors.some(e => /non-empty review_refs/.test(e)), 'A5 missing review evidence remains rejected');
+    }
+  } finally { rmrf(projectRoot); }
+}
+
 console.log("Running validate-workflow-governance (light gate guard) tests...\n");
 testArtifactGovernanceLayerRoots();
 testArtifactPlacementAndExemption();
@@ -475,6 +507,7 @@ testLightWithoutFoundationContractPasses();
 testFinalizedSemanticEvidenceFixtures();
 testStrictFinalizedNoteUsesSemanticValidator();
 testAdaptiveApplicabilityReasonsAreValidated();
+testA5EvidenceListFormats();
 
 if (failures > 0) {
   console.error(`\n${failures} assertion(s) failed in validate-workflow-governance.test.js`);

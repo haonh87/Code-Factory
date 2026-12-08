@@ -1,150 +1,123 @@
 # NotebookLM MCP
 
-This MCP is a thin launcher in the repo so Codex can call the upstream `notebooklm-mcp` via `uvx`, instead of the repo re-implementing the full NotebookLM tool surface.
-In this repo, the main purpose of the integration is to use NotebookLM as a document corpus storage and context query/search layer when the workflow needs it, especially for brainstorming, requirement framing, spec, design exploration and research-heavy handoff.
-In this repo's product development workflow, `BRD` and `SRS` are the rollout/source-of-truth output; NotebookLM only supports storing and retrieving documents during execution, and the conclusion must then be normalized back into the main artifact.
+This thin Node launcher forwards stdio to the upstream `notebooklm-mcp` server.
+NotebookLM remains an auxiliary document/research tool; workflow notes and approved
+specifications remain the source of truth for project decisions. Upstream tools
+can change notebooks, sources and sharing; use those operations only when requested.
 
-The upstream package bundles both the `nlm` CLI and the `notebooklm-mcp` MCP server in one package `notebooklm-mcp-cli`. Per the upstream README public on `2026-04-09`, this package provides an MCP server with 35 tools, and upstream recommends using `uvx --from notebooklm-mcp-cli notebooklm-mcp` for a flow that does not need a global install.
+## Requirements and reviewed dependency
 
-## Capability
+- Node.js >=20, `uv`/`uvx` (verified with uv 0.11.32), and an existing local Python >=3.11.
+- `uvx` in PATH or `NOTEBOOKLM_MCP_UVX_BIN` set to its executable path.
+- Network access for explicit preparation and for actual NotebookLM service calls.
+- Authentication through the upstream CLI when you choose to use an account.
 
-- Register the NotebookLM MCP into Codex with a repo-managed config.
-- Keep the server implementation in the repo as a thin launcher, while the full tool contract and behavior come from the upstream `notebooklm-mcp-cli`.
-- Let Codex use NotebookLM for listing notebooks, creating notebooks, adding sources, querying notebooks, research and other upstream MCP capabilities.
-- For this repo's workflow, the priority subset is `notebook_list`, `notebook_create`, `source_add`, `notebook_query`, `research_start` and the operations related to corpus retrieval.
+The reviewed top-level wheel is `notebooklm-mcp-cli==0.11.5`, from
+[PyPI 0.11.5](https://pypi.org/project/notebooklm-mcp-cli/0.11.5/).
+Its immutable URL, filename and SHA-256 are defined together in [src/core.js](src/core.js):
 
-## Guardrail
-
-- This repo does not mirror the 35 upstream tools into a separate wrapper; the launcher only forwards stdio to the upstream `notebooklm-mcp`.
-- The upstream MCP has a wide and side-effectful surface: it can create notebooks, add sources, start research, create studio artifacts and share notebooks. Only enable it when you really need NotebookLM, to avoid wasting context and unwanted tool side effects.
-- For the current AI KIT workflow, prefer NotebookLM as an auxiliary document store and a knowledge retrieval layer; do not use it as the source of truth in place of the `.md` workflow note.
-- Do not use a notebook or query result as the final rollout output for a requirement; if the content affects scope, rules or acceptance criteria, record it in `BRD`, `SRS` or the main workflow note.
-- The upstream media/studio/share/download flows are not a default priority for this repo; only use them when the user clearly requests it.
-- The upstream README also notes that this integration relies on NotebookLM internal APIs and auth via cookie/browser session. Treat it as a research/tooling integration, not a source of truth for workflow notes in the repo.
-
-## Requirement
-
-- Node.js `>=20`
-- `uvx` available in PATH, or set `NOTEBOOKLM_MCP_UVX_BIN`
-- NotebookLM auth prepared via the upstream CLI
-
-This repo does not install `uv` or `uvx` for you. Check first:
-
-```bash
-uvx --version
+```text
+9d541cf718ef402cee7ff0e169294090bf5ae1d778163aeda913341e756444c9
 ```
 
-## Authentication
+This pins and verifies the top-level wheel only. Transitive Python dependencies
+retain upstream version ranges and resolve during preparation; this is **not** a
+fully locked dependency graph or a security certification of upstream code.
+The local filesystem, `uvx`, Python and uv's prepared environment are trusted.
+Pinning does not guarantee compatibility with NotebookLM's internal APIs.
 
-Authenticate with the upstream CLI:
+## Register and prepare
 
-```bash
-uvx --from notebooklm-mcp-cli nlm login
-```
+No npm dependencies are required. Registration is configuration-only: it checks
+Node/uvx and renders [codex-config.toml.template](codex-config.toml.template),
+preserving unrelated config. It never downloads packages, prepares Python or logs in.
 
-Check whether auth is still valid:
-
-```bash
-uvx --from notebooklm-mcp-cli nlm login --check
-```
-
-To keep multiple profiles or switch a saved account:
-
-```bash
-uvx --from notebooklm-mcp-cli nlm login --profile work
-uvx --from notebooklm-mcp-cli nlm login switch work
-uvx --from notebooklm-mcp-cli nlm login profile list
-```
-
-When you need diagnostics:
-
-```bash
-uvx --from notebooklm-mcp-cli nlm doctor
-```
-
-Notes:
-
-- The upstream README describes an auth flow based on browser login and cookie extraction.
-- Per the upstream CLI as of `2026-04-09`, auth lives under `nlm login ...`, no longer under `nlm auth ...`.
-- In the normal flow, you only need to log in once and then reuse the saved profile; only log in again when the session expires or when you change account.
-- If you only install the MCP without logging in, the server will start but the NotebookLM tools may fail at runtime.
-
-## Install
-
-No external `npm install` dependency is needed because the launcher only uses Node built-ins.
-
-Register the MCP into the Codex config:
+From the repository root, register using one of:
 
 ```bash
 bash adapters/mcp/install-notebooklm.sh
+# Optional: --repo-root PATH --codex-home PATH --uvx-bin PATH
 ```
-
-On Windows:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File adapters/mcp/install-notebooklm.ps1
+# Optional: -RepoRoot PATH -CodexHome PATH -UvxBin PATH
 ```
 
-This adapter will:
-
-- check `node` and `uvx`
-- render the [`codex-config.toml.template`](codex-config.toml.template) into `~/.codex/config.toml`
-- pin the `uvx` path into the `NOTEBOOKLM_MCP_UVX_BIN` env so the runtime does not depend on PATH changes
-
-If `uvx` is at a path different from auto-detection, you can override it:
+Then explicitly prepare the reviewed artifact and Python dependencies:
 
 ```bash
-bash adapters/mcp/install-notebooklm.sh --uvx-bin /custom/path/uvx
+node mcp/notebooklm/src/provision.js
 ```
 
-## Run
+The same Node command works in PowerShell. If you passed a custom uvx path to the
+installer, set `NOTEBOOKLM_MCP_UVX_BIN` to that path in this terminal as well.
+Preparation downloads only the exact wheel URL, limits the download to 8 MiB and
+30 seconds, and allows at most three HTTPS redirects on `files.pythonhosted.org`.
+It verifies SHA-256 before atomic cache publication or execution. A failed download
+or digest mismatch leaves a previous valid artifact intact. It then runs the local
+wheel's `notebooklm-mcp --help` through isolated uvx to acquire dependencies explicitly.
+This executes upstream code; no login, private notebook operation or global tool
+installation is performed. Python downloads are disabled; install Python separately.
+
+The wheel lives at:
+
+```text
+<cache-base>/0.11.5/<sha256>/notebooklm_mcp_cli-0.11.5-py3-none-any.whl
+```
+
+The default cache base is `~/.cache/code-factory/notebooklm`; override with
+`NOTEBOOKLM_MCP_CACHE_DIR`. Use the same override and uv cache settings in the MCP
+host and preparation terminal. An override in your terminal is not automatically
+added to the generated MCP config.
+
+## Run and authenticate
 
 ```bash
-cd mcp/notebooklm
-node src/index.js
+node mcp/notebooklm/src/index.js
 ```
 
-The launcher will spawn:
+The launcher checks that the cached wheel is a regular, non-symlink file with the
+reviewed hash, then executes this argv (the local path is one argument):
+
+```text
+uvx --offline --no-config --isolated --no-python-downloads --from <verified-local-wheel> notebooklm-mcp
+```
+
+Passthrough arguments, stdio, uvx override, child exit codes and signal diagnostics
+are preserved. No shell interprets arguments. Missing/corrupt wheel or evicted uv
+cache causes a nonzero exit with the explicit preparation command; there is no
+online fallback. Re-run preparation after fixing tools/network or losing caches.
+`--offline` controls uv package resolution, **not** NotebookLM service traffic.
+
+Preparation prints a pinned local-wheel `nlm login` command. Run it yourself if
+authentication is needed. Using the same printed command prefix, replace the final
+`nlm login` with `nlm login --check` or `nlm doctor` for upstream diagnostics. These
+are explicit upstream operations and may use the network. Do not use `nlm --version`
+as a network-free smoke check: this upstream release checks for updates there.
+Never put account cookies or tokens in the repository or test fixtures.
+
+## Upgrade and rollback
+
+To upgrade, review a specific wheel/version from PyPI, inspect its metadata and
+compatibility, obtain its exact SHA-256, then update the single identity in
+`src/core.js` through review. Run the regression suite and explicitly prepare that
+identity before restarting MCP. Do not replace the pin with `latest` or an
+unversioned package requirement.
+
+Rollback restores a **previously reviewed** source identity and matching wheel,
+then explicitly prepares that version. Retain previous reviewed artifacts as
+needed. Returning to the legacy unpinned launcher is not a safe dependency rollback.
+These operations do not migrate or rewrite your saved NotebookLM credentials.
+
+## Verification
 
 ```bash
-uvx --from notebooklm-mcp-cli notebooklm-mcp
+npm --prefix mcp/notebooklm run check
+node --check mcp/notebooklm/src/provision.js
+bash -n adapters/mcp/install-notebooklm.sh
 ```
 
-## Codex Config Template
-
-The template is committed at [`codex-config.toml.template`](codex-config.toml.template). The installer renders the machine-local placeholders and writes this block into `~/.codex/config.toml`.
-
-```toml
-[mcp_servers.{{SERVER_NAME}}]
-command = "node"
-args = ["{{ENTRY_POINT}}"]
-cwd = "{{MCP_ROOT}}"
-env = { NOTEBOOKLM_MCP_UVX_BIN = "{{UVX_BIN}}" }
-```
-
-## Tool Surface
-
-This repo does not redefine the schema of each NotebookLM tool. The tool surface is kept as the upstream `notebooklm-mcp`.
-
-The main capability groups upstream currently announces include:
-
-- notebook list/create/query
-- source add/sync from URL, text, Drive or file
-- studio create, slides revise, artifact download
-- research, batch, cross-notebook query, pipeline, tag
-- notebook share and the setup or doctor flows via the CLI
-
-In this repo, the tool groups should be prioritized in this order:
-
-1. notebook create/list/query
-2. source add or sync to materialize the corpus
-3. research when you need to gather sources outside the codebase
-4. other capabilities only when the task really requires them
-
-## Suggested Flow
-
-1. Install `uv`/`uvx` and make sure `uvx --version` runs.
-2. Run `uvx --from notebooklm-mcp-cli nlm login`.
-3. Run the installer `adapters/mcp/install-notebooklm.sh` or `.ps1`.
-4. Use `uvx --from notebooklm-mcp-cli nlm login --check` to confirm auth before enabling the MCP in the workflow.
-5. Open a new Codex session and only enable this MCP when you really need NotebookLM.
+Fixtures use temporary caches/config and synthetic wheels without authentication.
+PowerShell installer fixtures run when `pwsh` is available and report a skip
+otherwise; a POSIX pass does not establish native Windows compatibility.

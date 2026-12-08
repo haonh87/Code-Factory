@@ -1,43 +1,17 @@
-import { spawn } from "node:child_process";
+import { pathToFileURL } from "node:url";
+import { buildLaunchSpec, buildProvisionMessage, PIN, resolveWheelPath, runUpstream, verifyWheel } from "./core.js";
 
-import { buildLaunchSpec, buildMissingUvxMessage } from "./core.js";
-
-async function launchUpstreamServer() {
-  const spec = buildLaunchSpec(process.env, process.argv.slice(2));
-
-  await new Promise((resolve, reject) => {
-    const child = spawn(spec.command, spec.args, {
-      stdio: "inherit",
-      env: process.env,
-      shell: false,
-      windowsHide: true,
-    });
-
-    child.on("error", (error) => {
-      if (error && "code" in error && error.code === "ENOENT") {
-        reject(new Error(buildMissingUvxMessage(spec.command)));
-        return;
-      }
-
-      reject(error);
-    });
-
-    child.on("close", (code, signal) => {
-      if (signal) {
-        reject(new Error(`NotebookLM MCP upstream process exited from signal ${signal}`));
-        return;
-      }
-
-      resolve(code ?? 0);
-    });
-  }).then((code) => {
-    process.exitCode = code;
-  });
+export async function launchUpstreamServer({ env = process.env, args = [], artifact = PIN, spawnImpl } = {}) {
+  await verifyWheel(resolveWheelPath(env, artifact), artifact);
+  return runUpstream(buildLaunchSpec(env, args, { artifact }), env, spawnImpl);
 }
 
-try {
-  await launchUpstreamServer();
-} catch (error) {
-  process.stderr.write(`${error instanceof Error ? error.message : String(error)}\n`);
-  process.exitCode = 1;
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  try {
+    process.exitCode = await launchUpstreamServer({ args: process.argv.slice(2) });
+    if (process.exitCode !== 0) process.stderr.write(`${buildProvisionMessage()}\n`);
+  } catch (error) {
+    process.stderr.write(`${error instanceof Error ? error.message : String(error)}\n`);
+    process.exitCode = 1;
+  }
 }

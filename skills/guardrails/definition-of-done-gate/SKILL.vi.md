@@ -86,3 +86,16 @@ Nếu output của skill này được lưu thành note `.md` trong workflow cha
 - Có đánh giá đề xuất `DONE|PARTIAL|BLOCKED` rõ ràng và handoff để human quyết định. Hoàn tất đánh giá không có nghĩa work item đã hoàn tất.
 - Có `gaps` và `next_action` nếu chưa DONE.
 - Có `follow_up_items` khi còn việc ngoài phạm vi hiện tại.
+
+
+## Bằng chứng và review có version
+
+Khi s06 đã duyệt chọn `verification_contract_version: 1`, dùng
+[contract bằng chứng chung](../../orchestration/codex-workflow-chain/references/spec-driven-development.vi.md).
+Chỉ capture command của task đã duyệt trong scope ACTIVE. Bao gồm source, test,
+config và lockfile ảnh hưởng thực thi. Xác nhận RED là assertion mong đợi rồi ghi
+GREEN với bytes test không đổi và hash subject/log còn mới. Tách Spec → Code Quality
+ở s07 khỏi review cuối s08; đối chiếu finding sớm và kiểm tra behavior AC thực tế,
+không chỉ ID trace. Thiếu/thừa behavior và expectation sai là finding Spec.
+Technical PASS không duyệt DoD; exception theo authority human governance hiện có.
+Giữ nguyên note legacy; live-agent pilot và release là công việc riêng.

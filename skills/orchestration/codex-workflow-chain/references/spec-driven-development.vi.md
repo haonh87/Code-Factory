@@ -266,3 +266,64 @@ Dùng hai owner JSON của skill, không sao chép task/AC sang YAML hoặc bloc
 SDD Traceability legacy. Spec Card/SRS vẫn sở hữu hành vi và ID AC; plan sở hữu
 mapping AC thay đổi tới task. Cấu trúc hợp lệ không chứng minh độ phủ ngữ nghĩa,
 test đã pass hoặc quyền thực thi.
+
+
+## Bằng chứng thực thi và review tùy chọn (version 1)
+
+Chọn số nguyên `verification_contract_version: 1` trên s06 trước khi human duyệt;
+s07/s08 lặp lại cùng version. Version này độc lập với `task_contract_version`,
+hỗ trợ full/Light. Không có version thì giữ cách đọc legacy; không sửa hồi tố note
+đã ký. Đổi hoặc xóa version làm mất hiệu lực digest của plan đã duyệt. Scaffold mặc
+định giữ nguyên; helper nội bộ `getVerificationContractSections(stepId, 1)` cung cấp
+block rỗng để authoring.
+
+s07 có đúng một owner JSON `Execution Evidence` (`runs`, `tdd_pairs`) và một owner
+`Targeted Review` (`reviews`). s08 có một owner `Review Findings` (`reviews`,
+`coverage`). Key JSON trùng sau giải mã, owner mơ hồ, version lạ hoặc lệch giữa các
+host đều bị từ chối, không fallback sang legacy.
+
+Gọi recorder nội bộ tường minh bằng
+`node packages/workflow-bundle/scripts/capture-workflow-execution.js request.json`.
+Request gồm `projectRoot`, `executionRoot`, `workItemSlug`, `taskId`, `runId`,
+`subjects` với `path` tương đối chính xác và `kind` source/test/config/lockfile.
+Chỉ source mới trong plan được dùng `allow_absent: true`. Recorder yêu cầu ACTIVE
+s07, receipt authoring/work-item/change còn hiệu lực và execution root được cấp
+quyền. Nó lấy `verification.cwd/argv` đã duyệt của task, không nhận command override.
+Hỗ trợ task YAML legacy có cấu trúc và task JSON v1. Reviewer phải kiểm tra tập
+input đầy đủ, gồm import/config/lockfile ảnh hưởng kết quả; hash không tự phát hiện
+input bị bỏ sót.
+
+Kết quả nằm tại `work-items/<slug>/evidence/<runId>.json` và `.log`, không ghi đè.
+Recorder ghi exit/signal thực, thời gian UTC, fingerprint platform/arch/Node,
+hash subject trước/sau và digest log. Timeout mặc định 120 giây, tối đa 600; tổng
+output tối đa 10 MiB. Signal, timeout, tràn output, spawn lỗi hoặc subject đổi trong
+run không được dùng làm bằng chứng hoàn tất. Dùng shell=false, không tự retry.
+Đây không phải sandbox: executable giữ quyền OS. Chỉ dùng dữ liệu tổng hợp không
+nhạy cảm, kiểm tra log trước handoff; không serialize biến môi trường bí mật.
+
+`tdd_pairs` gồm `task_id`, `red_run_id`, `green_run_id`, `assertion`, `qc`
+(`reviewer`, `classification: expected_assertion_failure`, `log_excerpt`) và
+fingerprint `source_before/source_after`. Fingerprint là SHA-256 của JSON array
+`{path,kind,sha256}` sắp xếp từ điển theo path. RED phải trước GREEN, cùng command,
+cùng bytes test và khác trạng thái source. QC xác nhận assertion mong đợi trong
+log RED; exit khác 0 chưa đủ. Test thay đổi phải chạy cặp mới. Không so source RED
+lịch sử với source hiện tại. GREEN/log phải còn khớp; file ngoài input closure
+không làm mất hiệu lực bằng chứng.
+
+Review gồm `id`, `stage` early/final, `lane` spec/code_quality,
+`predecessor_spec_id` (null cho spec), `reviewer` (`role`, `name`), `timestamp`,
+`task_ids`, `ac_ids`, `run_ids`, `subject_digest`, `verdict`, `findings`.
+Finding gồm `id`, `severity`, `blocking`, `location`, `rationale`,
+`resolution_evidence`. Code Quality theo sau Spec thành công cho cùng scope/subject.
+Exception phải được duyệt qua authority governance hiện có rồi ghi bằng chứng ở
+review Spec tiếp theo; không dùng cờ inline để tự duyệt. Review cuối tham chiếu
+`early_review_ids` và `finding_dispositions` chính xác (`finding_id`, `rationale`,
+`evidence_refs`). Coverage có một dòng cho mỗi AC đã duyệt: `ac_id`, `verdict`,
+`rationale`, `run_ids`, `test_refs`. QC kiểm tra thiếu/thừa behavior và expectation
+sai; kiểm tra cấu trúc không tự kết luận đúng nghiệp vụ.
+
+Validator chỉ đọc local: JSON 1 MiB, 200 runs, 2.000 subjects/run, log 10 MiB/run.
+Governance, SDD và protocol verify/close dùng chung reader. Bằng chứng dựa trên
+filesystem đáng tin, không phải remote attestation chống người sửa cả log và
+manifest. Technical PASS không duyệt DoD. A5 live pilot và A6 release/install vẫn
+là scope riêng.

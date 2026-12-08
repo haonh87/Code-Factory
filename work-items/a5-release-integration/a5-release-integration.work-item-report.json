@@ -1,0 +1,408 @@
+{
+  "materialization_status": "READY",
+  "protocol_status": "VERIFIED",
+  "decision_owner": "agent",
+  "protocol_owner": "maintainer",
+  "raw_request_summary": "Integrate A5 qualified source and completed security corrections into one immutable candidate with compatibility verification and archive qualification.",
+  "request_source": "user",
+  "candidate_count": 1,
+  "split_decision": "single",
+  "dedup_result": "no_conflict",
+  "work_items": [
+    {
+      "work_item_slug": "a5-release-integration",
+      "work_item_title": "A5 Release Integration",
+      "work_item_type": "CHANGE",
+      "scope_summary": "Integrate A5 qualified source and completed security corrections into one immutable candidate with compatibility verification and archive qualification.",
+      "primary_outcome": "Integrate A5 qualified source and completed security corrections into one immutable candidate with compatibility verification and archive qualification.",
+      "in_scope": [],
+      "out_of_scope": [],
+      "planning_track": "full",
+      "delivery_context": "brownfield",
+      "sdd_mode": "none",
+      "selected_profile": "strict",
+      "sdd_reasons": [
+        "planning-track-not-quick",
+        "governance-profile-not-default",
+        "risk-not-low-or-medium"
+      ],
+      "sdd_preset": "auto",
+      "sdd_light_profile": "preview",
+      "governance_profile": "strict",
+      "execution_mode": "agentic",
+      "existing_refs": [
+        "work-items/integrate-design-checklists-into-sa-ta",
+        "work-items/closeout-bundle-legacy-dod-compatibility",
+        "work-items/fix-update-source-resolution"
+      ],
+      "collision_notes": [
+        "integrate-design-checklists-into-sa-ta (score=2)",
+        "closeout-bundle-legacy-dod-compatibility (score=1)",
+        "fix-update-source-resolution (score=1)"
+      ],
+      "change_strategy": "none",
+      "change_id": "",
+      "change_reason": "Scope chưa cần change layer riêng.",
+      "change_refs": [],
+      "scaffold_actions": [
+        "npm run scaffold:workflow -- --work-item a5-release-integration --planning-track full --delivery-context brownfield --governance-profile strict",
+        "npm run validate:workflow -- --workflow-root work-items/a5-release-integration --project-root /Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/a5-release-candidate"
+      ],
+      "blockers": [
+        {
+          "id": "se:e6c9ed5e512f94c86944bd912bad0313b7c5dea0f10d51d5f3b28713ff187fc7",
+          "kind": "delivery_blocker",
+          "text": "Có work item gần nghĩa cần review: integrate-design-checklists-into-sa-ta, closeout-bundle-legacy-dod-compatibility, fix-update-source-resolution"
+        }
+      ]
+    }
+  ],
+  "decision_log": [
+    "split_decision=single",
+    "work_item_type=CHANGE",
+    "delivery_context=brownfield",
+    "dedup_result=needs_review",
+    "change_strategy=none",
+    "planning_track=full",
+    "governance_profile=strict",
+    "sdd_preset=auto",
+    "selected_profile=strict",
+    "sdd_mode=none",
+    "sdd_escalation_reasons=planning-track-not-quick|governance-profile-not-default|risk-not-low-or-medium"
+  ],
+  "work_item_slug": "a5-release-integration",
+  "work_item_type": "CHANGE",
+  "delivery_context": "brownfield",
+  "workflow_root": "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/a5-release-candidate/work-items/a5-release-integration",
+  "current_step": "s08",
+  "granted_write_paths": [
+    ".github/workflows/workflow-guardrails.yml",
+    "README.md",
+    "README.vi.md",
+    "adapters/mcp/README.md",
+    "adapters/mcp/install-github-push.ps1",
+    "adapters/mcp/install-github-push.sh",
+    "adapters/mcp/install-gitlab.ps1",
+    "adapters/mcp/install-gitlab.sh",
+    "adapters/mcp/install-notebooklm.ps1",
+    "adapters/mcp/install-notebooklm.sh",
+    "adapters/mcp/install-session-search.ps1",
+    "adapters/mcp/install-session-search.sh",
+    "adapters/mcp/lib/config-toml.cjs",
+    "adapters/mcp/lib/vendor/README.md",
+    "adapters/mcp/lib/vendor/smol-toml.LICENSE",
+    "adapters/mcp/lib/vendor/smol-toml.cjs",
+    "adapters/mcp/test/config-toml.test.cjs",
+    "adapters/mcp/test/installers.test.cjs",
+    "docs/publish-surface.md",
+    "docs/release/community-pack-readme.md",
+    "docs/release/community-pack-readme.vi.md",
+    "docs/releases/workflow-bundle-v2.11.0.md",
+    "docs/workflow-bundle-quickstart.md",
+    "mcp/gitlab/README.md",
+    "mcp/gitlab/src/core.js",
+    "mcp/gitlab/test/core.test.js",
+    "mcp/gitlab/test/remote-policy.test.js",
+    "mcp/notebooklm/README.md",
+    "mcp/notebooklm/src/core.js",
+    "mcp/notebooklm/src/index.js",
+    "mcp/notebooklm/src/provision.js",
+    "mcp/notebooklm/test/core.test.js",
+    "mcp/notebooklm/test/installer.test.js",
+    "mcp/notebooklm/test/launcher.test.js",
+    "mcp/notebooklm/test/provision.test.js",
+    "packages/workflow-bundle/README.md",
+    "packages/workflow-bundle/bin/wfc.js",
+    "packages/workflow-bundle/package.json",
+    "packages/workflow-bundle/runtime/claude/skills/delivery/implementation/SKILL.md",
+    "packages/workflow-bundle/runtime/claude/skills/delivery/implementation/SKILL.vi.md",
+    "packages/workflow-bundle/runtime/claude/skills/delivery/review-discipline/SKILL.md",
+    "packages/workflow-bundle/runtime/claude/skills/delivery/review-discipline/SKILL.vi.md",
+    "packages/workflow-bundle/runtime/claude/skills/delivery/testing/SKILL.md",
+    "packages/workflow-bundle/runtime/claude/skills/delivery/testing/SKILL.vi.md",
+    "packages/workflow-bundle/runtime/claude/skills/guardrails/definition-of-done-gate/SKILL.md",
+    "packages/workflow-bundle/runtime/claude/skills/guardrails/definition-of-done-gate/SKILL.vi.md",
+    "packages/workflow-bundle/runtime/claude/skills/orchestration/codex-workflow-chain/references/spec-driven-development.md",
+    "packages/workflow-bundle/runtime/claude/skills/orchestration/codex-workflow-chain/references/spec-driven-development.vi.md",
+    "packages/workflow-bundle/runtime/codex/skills/delivery/implementation/SKILL.md",
+    "packages/workflow-bundle/runtime/codex/skills/delivery/implementation/SKILL.vi.md",
+    "packages/workflow-bundle/runtime/codex/skills/delivery/review-discipline/SKILL.md",
+    "packages/workflow-bundle/runtime/codex/skills/delivery/review-discipline/SKILL.vi.md",
+    "packages/workflow-bundle/runtime/codex/skills/delivery/testing/SKILL.md",
+    "packages/workflow-bundle/runtime/codex/skills/delivery/testing/SKILL.vi.md",
+    "packages/workflow-bundle/runtime/codex/skills/guardrails/definition-of-done-gate/SKILL.md",
+    "packages/workflow-bundle/runtime/codex/skills/guardrails/definition-of-done-gate/SKILL.vi.md",
+    "packages/workflow-bundle/runtime/codex/skills/orchestration/codex-workflow-chain/references/spec-driven-development.md",
+    "packages/workflow-bundle/runtime/codex/skills/orchestration/codex-workflow-chain/references/spec-driven-development.vi.md",
+    "packages/workflow-bundle/scripts/capture-workflow-execution.js",
+    "packages/workflow-bundle/scripts/validate-workflow-change.js",
+    "packages/workflow-bundle/scripts/validate-workflow-governance.js",
+    "packages/workflow-bundle/scripts/validate-workflow-sdd.js",
+    "packages/workflow-bundle/scripts/workflow-execution-evidence.js",
+    "packages/workflow-bundle/scripts/workflow-gate-evidence-utils.js",
+    "packages/workflow-bundle/scripts/workflow-reference-path.js",
+    "packages/workflow-bundle/scripts/workflow-step-definitions.js",
+    "packages/workflow-bundle/test/capture-workflow-execution.test.js",
+    "packages/workflow-bundle/test/release-candidate-artifact-smoke.test.js",
+    "packages/workflow-bundle/test/release-install-all-smoke.test.js",
+    "packages/workflow-bundle/test/release-rollback-smoke.test.js",
+    "packages/workflow-bundle/test/release-surface.test.js",
+    "packages/workflow-bundle/test/scaffold-workflow.test.js",
+    "packages/workflow-bundle/test/validate-workflow-governance.test.js",
+    "packages/workflow-bundle/test/validator-reference-containment.test.js",
+    "packages/workflow-bundle/test/wfc.test.js",
+    "packages/workflow-bundle/test/workflow-execution-evidence.test.js",
+    "packages/workflow-bundle/test/workflow-gate-evidence-utils.test.js",
+    "packages/workflow-bundle/workflow-bundle.manifest.json",
+    "skills/delivery/implementation/SKILL.md",
+    "skills/delivery/implementation/SKILL.vi.md",
+    "skills/delivery/review-discipline/SKILL.md",
+    "skills/delivery/review-discipline/SKILL.vi.md",
+    "skills/delivery/testing/SKILL.md",
+    "skills/delivery/testing/SKILL.vi.md",
+    "skills/guardrails/definition-of-done-gate/SKILL.md",
+    "skills/guardrails/definition-of-done-gate/SKILL.vi.md",
+    "skills/orchestration/codex-workflow-chain/references/spec-driven-development.md",
+    "skills/orchestration/codex-workflow-chain/references/spec-driven-development.vi.md",
+    "work-items/a5-release-integration/a5-release-integration.s07.implementation.md",
+    "work-items/a5-release-integration/a5-release-integration.s08.verification.md",
+    "work-items/a5-release-integration/evidence/artifact-qualification.json",
+    "work-items/a5-release-integration/evidence/upgrade-rollback.json",
+    "workflow-bundle.manifest.json",
+    "packages/workflow-bundle/runtime",
+    "work-items/a5-release-integration/evidence"
+  ],
+  "change_strategy": "none",
+  "change_id": "",
+  "handoff_target": "protocol-close",
+  "required_actions": [
+    {
+      "id": "se:7ff9803d472887ffd040a0dc215c07a71161dcd62169b1630fe72ad9c37fa9c0",
+      "kind": "workflow_followup",
+      "text": "Collect DoD evidence and close the work item when ready."
+    },
+    {
+      "id": "se:b8105993482c3538513737ffc576d78902490f5977f31a42bc267b33bb575649",
+      "kind": "work_item_close",
+      "text": "wfc work-item close --work-item a5-release-integration"
+    }
+  ],
+  "blockers": [],
+  "refs": [
+    "work-items/integrate-design-checklists-into-sa-ta",
+    "work-items/closeout-bundle-legacy-dod-compatibility",
+    "work-items/fix-update-source-resolution",
+    "work-items/a5-release-integration"
+  ],
+  "audit_events": [
+    "REQUEST_CAPTURED",
+    "CANDIDATE_PROPOSED",
+    "SLUG_LOCKED",
+    "DEDUP_CONFIRMED",
+    "WORKFLOW_SCAFFOLDED",
+    "STEP_OPENED",
+    "WORK_ITEM_APPROVED",
+    "READINESS_BUNDLE_APPROVED",
+    "WORK_ITEM_ACTIVATED",
+    "VERIFICATION_CONFIRMED",
+    "CLOSEOUT_BUNDLE_APPROVED"
+  ],
+  "review_required": true,
+  "approval_status": "APPROVED",
+  "reviewed_by": "maintainer",
+  "reviewed_at": "2026-12-08T03:53:57.481Z",
+  "review_notes": [
+    "Human accepted A5 integrated candidate Card, three admission dispositions, seven ACs and T1-T10; final publication remains gated."
+  ],
+  "bootstrap_gate_status": "NOT_REQUIRED",
+  "bootstrap_gate_ref": "",
+  "bootstrap_reviewed_by": "",
+  "bootstrap_reviewed_at": "",
+  "protocol_events": [
+    {
+      "timestamp": "2026-12-08T02:29:39.376Z",
+      "action": "propose",
+      "actor": "agent",
+      "from_status": "INTAKE",
+      "to_status": "PROPOSED",
+      "note": "Initial work item materialization decision."
+    },
+    {
+      "timestamp": "2026-12-08T03:53:57.131Z",
+      "action": "materialize-ready",
+      "actor": "agent",
+      "from_status": "PROPOSED",
+      "to_status": "READY_TO_MATERIALIZE",
+      "note": "Signed admission concerns resolved."
+    },
+    {
+      "timestamp": "2026-12-08T03:53:57.131Z",
+      "action": "materialize",
+      "actor": "agent",
+      "from_status": "READY_TO_MATERIALIZE",
+      "to_status": "MATERIALIZED",
+      "note": "Resumed proposal operation 4fe455fb-cc27-4709-8865-2a3bf83f1476."
+    },
+    {
+      "timestamp": "2026-12-08T03:53:57.481Z",
+      "action": "approve",
+      "actor": "maintainer",
+      "from_status": "MATERIALIZED",
+      "to_status": "MATERIALIZED",
+      "note": "Human accepted A5 integrated candidate Card, three admission dispositions, seven ACs and T1-T10; final publication remains gated."
+    },
+    {
+      "timestamp": "2026-12-08T03:53:46.220171+00:00",
+      "action": "approve-readiness-bundle",
+      "actor": "human-review-bundle",
+      "from_status": "MATERIALIZED",
+      "to_status": "MATERIALIZED",
+      "note": "APPROVED readiness gates: spec, dor, approach, task_plan",
+      "transaction_id": "160446d8-db60-468d-a49d-0ba908556843"
+    },
+    {
+      "timestamp": "2026-12-08T03:54:49.760Z",
+      "action": "activate",
+      "actor": "coordinator",
+      "from_status": "MATERIALIZED",
+      "to_status": "ACTIVE",
+      "note": "Work item moved into active workflow execution."
+    },
+    {
+      "timestamp": "2026-12-08T13:54:59.648Z",
+      "action": "verify",
+      "actor": "qc",
+      "from_status": "ACTIVE",
+      "to_status": "VERIFIED",
+      "note": "Technical verification completed."
+    },
+    {
+      "timestamp": "2026-12-08T14:20:56.389408+00:00",
+      "action": "approve-closeout-bundle",
+      "actor": "human-review-bundle",
+      "from_status": "VERIFIED",
+      "to_status": "VERIFIED",
+      "note": "APPROVED closeout gates: dod, release",
+      "transaction_id": "8ce7a8d3-ce39-46f5-9baf-760a7033b2ed"
+    }
+  ],
+  "resolved_state_history": [
+    {
+      "operation_id": "3b62bec7-b5ad-4cfd-a4a2-a71a28c0d5e6",
+      "source_collection": "blockers",
+      "source_entry_id": "di:f1e30cf52a7289712f959b2b04d512e79f201f4a21f93a11f06f81d4157dd1f3",
+      "original_entry": {
+        "id": "se:e6c9ed5e512f94c86944bd912bad0313b7c5dea0f10d51d5f3b28713ff187fc7",
+        "kind": "delivery_blocker",
+        "text": "Có work item gần nghĩa cần review: integrate-design-checklists-into-sa-ta, closeout-bundle-legacy-dod-compatibility, fix-update-source-resolution"
+      },
+      "original_text": "Có work item gần nghĩa cần review: integrate-design-checklists-into-sa-ta, closeout-bundle-legacy-dod-compatibility, fix-update-source-resolution",
+      "actor": "maintainer",
+      "reason": "One integrated candidate outcome, Card AC001-007 and s06 T1-T10. The named checklist and legacy-closeout work items are already DONE/ARCHIVED; completed update-source-resolution is preserved in baseline and regression-tested. No duplicate implementation or reopening.",
+      "resolved_at": "2026-12-08T03:53:46.401Z",
+      "authorization": {
+        "intent": {
+          "schema_version": 1,
+          "purpose": "state_disposition",
+          "work_item_slug": "a5-release-integration",
+          "operation_id": "3b62bec7-b5ad-4cfd-a4a2-a71a28c0d5e6",
+          "state_id": "di:f1e30cf52a7289712f959b2b04d512e79f201f4a21f93a11f06f81d4157dd1f3",
+          "source_collection": "blockers",
+          "original_entry": {
+            "id": "se:e6c9ed5e512f94c86944bd912bad0313b7c5dea0f10d51d5f3b28713ff187fc7",
+            "kind": "delivery_blocker",
+            "text": "Có work item gần nghĩa cần review: integrate-design-checklists-into-sa-ta, closeout-bundle-legacy-dod-compatibility, fix-update-source-resolution"
+          },
+          "original_text": "Có work item gần nghĩa cần review: integrate-design-checklists-into-sa-ta, closeout-bundle-legacy-dod-compatibility, fix-update-source-resolution",
+          "actor": "maintainer",
+          "reason": "One integrated candidate outcome, Card AC001-007 and s06 T1-T10. The named checklist and legacy-closeout work items are already DONE/ARCHIVED; completed update-source-resolution is preserved in baseline and regression-tested. No duplicate implementation or reopening.",
+          "resolved_at": "2026-12-08T03:53:46.401Z",
+          "authorization_mode": "tty"
+        },
+        "signature": "/MyxB52fMvk0zhrAzYX2BNdeS9Yb/CJMrhMV5Da9RWv5hf6PA4qWAfVr8Y/N4fN9EOKWk+ivR1hdydLeGLwWCQ=="
+      }
+    },
+    {
+      "operation_id": "489d4113-8150-47cb-b215-0c7a2460c4b4",
+      "source_collection": "required_actions",
+      "source_entry_id": "di:5d313e662ed40c89e8baef503bc3edcc5ca980d02757f366ac83dfefc8ba709b",
+      "original_entry": {
+        "id": "se:d5a15f685a707db29516b6f9cb72ffba0b3028f7427a1897578f6a7bfd64b5be",
+        "kind": "workflow_followup",
+        "text": "Làm rõ scope để chốt single hay split."
+      },
+      "original_text": "Làm rõ scope để chốt single hay split.",
+      "actor": "maintainer",
+      "reason": "One integrated candidate outcome, Card AC001-007 and s06 T1-T10. The named checklist and legacy-closeout work items are already DONE/ARCHIVED; completed update-source-resolution is preserved in baseline and regression-tested. No duplicate implementation or reopening.",
+      "resolved_at": "2026-12-08T03:53:49.146Z",
+      "authorization": {
+        "intent": {
+          "schema_version": 1,
+          "purpose": "state_disposition",
+          "work_item_slug": "a5-release-integration",
+          "operation_id": "489d4113-8150-47cb-b215-0c7a2460c4b4",
+          "state_id": "di:5d313e662ed40c89e8baef503bc3edcc5ca980d02757f366ac83dfefc8ba709b",
+          "source_collection": "required_actions",
+          "original_entry": {
+            "id": "se:d5a15f685a707db29516b6f9cb72ffba0b3028f7427a1897578f6a7bfd64b5be",
+            "kind": "workflow_followup",
+            "text": "Làm rõ scope để chốt single hay split."
+          },
+          "original_text": "Làm rõ scope để chốt single hay split.",
+          "actor": "maintainer",
+          "reason": "One integrated candidate outcome, Card AC001-007 and s06 T1-T10. The named checklist and legacy-closeout work items are already DONE/ARCHIVED; completed update-source-resolution is preserved in baseline and regression-tested. No duplicate implementation or reopening.",
+          "resolved_at": "2026-12-08T03:53:49.146Z",
+          "authorization_mode": "tty"
+        },
+        "signature": "DJRD7YOT6SEhh9to8/hEzYUFEZmxISXfBn4HyVoZKjQqInLER5VMC7LMYroGKVleEjmSNRmoV4lUhuCSVblCAw=="
+      }
+    },
+    {
+      "operation_id": "62bf4e06-b9f4-4eaf-a0de-bff59cc4535f",
+      "source_collection": "required_actions",
+      "source_entry_id": "di:ae298973179ce8938595c9fe49be5d4645e0a5607f538b1ff80d71975cfd0117",
+      "original_entry": {
+        "id": "se:a48de631afaef68f5dffdbfe4c6293f6b0a78fd6e478bfdb66be7bc1bb4362b5",
+        "kind": "workflow_followup",
+        "text": "Review existing work-items/changes trước khi scaffold."
+      },
+      "original_text": "Review existing work-items/changes trước khi scaffold.",
+      "actor": "maintainer",
+      "reason": "One integrated candidate outcome, Card AC001-007 and s06 T1-T10. The named checklist and legacy-closeout work items are already DONE/ARCHIVED; completed update-source-resolution is preserved in baseline and regression-tested. No duplicate implementation or reopening.",
+      "resolved_at": "2026-12-08T03:53:53.842Z",
+      "authorization": {
+        "intent": {
+          "schema_version": 1,
+          "purpose": "state_disposition",
+          "work_item_slug": "a5-release-integration",
+          "operation_id": "62bf4e06-b9f4-4eaf-a0de-bff59cc4535f",
+          "state_id": "di:ae298973179ce8938595c9fe49be5d4645e0a5607f538b1ff80d71975cfd0117",
+          "source_collection": "required_actions",
+          "original_entry": {
+            "id": "se:a48de631afaef68f5dffdbfe4c6293f6b0a78fd6e478bfdb66be7bc1bb4362b5",
+            "kind": "workflow_followup",
+            "text": "Review existing work-items/changes trước khi scaffold."
+          },
+          "original_text": "Review existing work-items/changes trước khi scaffold.",
+          "actor": "maintainer",
+          "reason": "One integrated candidate outcome, Card AC001-007 and s06 T1-T10. The named checklist and legacy-closeout work items are already DONE/ARCHIVED; completed update-source-resolution is preserved in baseline and regression-tested. No duplicate implementation or reopening.",
+          "resolved_at": "2026-12-08T03:53:53.842Z",
+          "authorization_mode": "tty"
+        },
+        "signature": "1c/QS6rwUq2hvI1uov4RilFcSR3twqhqTQpW8QGOhYClcbLy6/7eL8uWEEQ/+w5wsrOYm9Jyu7sAW7HcIvsHCQ=="
+      }
+    }
+  ],
+  "materialization_recovery": {
+    "schema_version": 1,
+    "operation_id": "4fe455fb-cc27-4709-8865-2a3bf83f1476",
+    "source_report_sha256": "bdb3845384527f804f86fcf43923b8e9000722b9059e1718fa6477fccb323980",
+    "resulting_status": "MATERIALIZED",
+    "disposition_operation_ids": [
+      "3b62bec7-b5ad-4cfd-a4a2-a71a28c0d5e6",
+      "489d4113-8150-47cb-b215-0c7a2460c4b4",
+      "62bf4e06-b9f4-4eaf-a0de-bff59cc4535f"
+    ],
+    "completed_at": "2026-12-08T03:53:57.131Z"
+  }
+}

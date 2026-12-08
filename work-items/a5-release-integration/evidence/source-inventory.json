@@ -1,0 +1,108 @@
+{
+  "baseline": "0ba639fd5717e9c77139160df7e6b8e37d29d1ef",
+  "release_tag": "v2.10.2",
+  "release_commit": "8475d058259d4b745f484b7bc0e71c90d38b2508",
+  "published_archive_sha256": "b846fa659cd8d1526631efe4cd0fb1dc9e29e45582b9ea294d28c437084cd2d0",
+  "sources": [
+    {
+      "commit": "d83a17e85cd0e70471e244f24960b0e1bb5e5ec0",
+      "source_paths": [
+        "packages/workflow-bundle/scripts/capture-workflow-execution.js",
+        "packages/workflow-bundle/scripts/validate-workflow-governance.js",
+        "packages/workflow-bundle/scripts/validate-workflow-sdd.js",
+        "packages/workflow-bundle/scripts/workflow-execution-evidence.js",
+        "packages/workflow-bundle/scripts/workflow-gate-evidence-utils.js",
+        "packages/workflow-bundle/scripts/workflow-step-definitions.js",
+        "packages/workflow-bundle/test/capture-workflow-execution.test.js",
+        "packages/workflow-bundle/test/scaffold-workflow.test.js",
+        "packages/workflow-bundle/test/workflow-execution-evidence.test.js",
+        "skills/delivery/implementation/SKILL.md",
+        "skills/delivery/implementation/SKILL.vi.md",
+        "skills/delivery/review-discipline/SKILL.md",
+        "skills/delivery/review-discipline/SKILL.vi.md",
+        "skills/delivery/testing/SKILL.md",
+        "skills/delivery/testing/SKILL.vi.md",
+        "skills/guardrails/definition-of-done-gate/SKILL.md",
+        "skills/guardrails/definition-of-done-gate/SKILL.vi.md",
+        "skills/orchestration/codex-workflow-chain/references/spec-driven-development.md",
+        "skills/orchestration/codex-workflow-chain/references/spec-driven-development.vi.md"
+      ],
+      "already_in_baseline": false
+    },
+    {
+      "commit": "dfa3d9027cc49f4d2a7e3eb6793bc2deb967f6c7",
+      "source_paths": [
+        "adapters/mcp/install-notebooklm.ps1",
+        "adapters/mcp/install-notebooklm.sh",
+        "mcp/notebooklm/README.md",
+        "mcp/notebooklm/src/core.js",
+        "mcp/notebooklm/src/index.js",
+        "mcp/notebooklm/src/provision.js",
+        "mcp/notebooklm/test/core.test.js",
+        "mcp/notebooklm/test/installer.test.js",
+        "mcp/notebooklm/test/launcher.test.js",
+        "mcp/notebooklm/test/provision.test.js"
+      ],
+      "already_in_baseline": false
+    },
+    {
+      "commit": "3786a3aa1b47cf1a5285ebc876f48c1e1e1cabed",
+      "source_paths": [
+        "adapters/mcp/README.md",
+        "adapters/mcp/install-github-push.ps1",
+        "adapters/mcp/install-github-push.sh",
+        "adapters/mcp/install-gitlab.ps1",
+        "adapters/mcp/install-gitlab.sh",
+        "adapters/mcp/install-notebooklm.ps1",
+        "adapters/mcp/install-notebooklm.sh",
+        "adapters/mcp/install-session-search.ps1",
+        "adapters/mcp/install-session-search.sh",
+        "adapters/mcp/lib/config-toml.cjs",
+        "adapters/mcp/lib/vendor/README.md",
+        "adapters/mcp/lib/vendor/smol-toml.LICENSE",
+        "adapters/mcp/lib/vendor/smol-toml.cjs",
+        "adapters/mcp/test/config-toml.test.cjs",
+        "adapters/mcp/test/installers.test.cjs"
+      ],
+      "already_in_baseline": false
+    },
+    {
+      "commit": "f69d40d75cf172f66d73b4504ff212f47f71807b",
+      "source_paths": [
+        "mcp/gitlab/README.md",
+        "mcp/gitlab/src/core.js",
+        "mcp/gitlab/test/core.test.js",
+        "mcp/gitlab/test/remote-policy.test.js"
+      ],
+      "already_in_baseline": false
+    },
+    {
+      "commit": "f82098b7ecdec33109db59afbacd8c500e5050e5",
+      "source_paths": [
+        "packages/workflow-bundle/README.md",
+        "packages/workflow-bundle/scripts/validate-workflow-change.js",
+        "packages/workflow-bundle/scripts/validate-workflow-sdd.js",
+        "packages/workflow-bundle/scripts/workflow-reference-path.js",
+        "packages/workflow-bundle/test/validator-reference-containment.test.js"
+      ],
+      "already_in_baseline": false
+    },
+    {
+      "commit": "d62caba7f393f18b07f845ae6108069d6460eb73",
+      "source_paths": [
+        "packages/workflow-bundle/bin/wfc.js",
+        "packages/workflow-bundle/scripts/workflow-gate-evidence-utils.js",
+        "packages/workflow-bundle/test/validate-workflow-governance.test.js",
+        "packages/workflow-bundle/test/wfc.test.js",
+        "packages/workflow-bundle/test/workflow-gate-evidence-utils.test.js",
+        "skills/delivery/review-discipline/SKILL.md",
+        "skills/delivery/review-discipline/SKILL.vi.md",
+        "skills/delivery/testing/SKILL.md",
+        "skills/delivery/testing/SKILL.vi.md"
+      ],
+      "already_in_baseline": false
+    }
+  ],
+  "candidate_version": "2.11.0",
+  "remote_observation": "2026-12-08; git ls-remote origin and gh release view; candidate not built"
+}

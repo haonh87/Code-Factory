@@ -4,6 +4,8 @@ language: en
 
 # AI Agent Ops
 
+> Source candidate: **v2.11.0**, unpublished. It integrates A3–A4 execution evidence, A5 tooling corrections and SEC-003–006 source fixes. Qualification and human Release approval are pending; v2.10.2 remains the published release. See [candidate record](docs/releases/workflow-bundle-v2.11.0.md).
+
 > Vietnamese: README.vi.md
 
 This repository stores the policy, workflow, skills, and adapters for AI agent tasks. The latest published release is [`workflow-bundle v2.10.2`](https://github.com/haonh87/Code-Factory/releases/tag/v2.10.2): an installable workflow bundle for Codex and Claude Code with adaptive request routing, applicable-only roles and gates, journaled approval bundles, privacy-bounded local telemetry, exact ID-based state disposition and terminal archive guards. Human authority is unchanged: every applicable gate still needs its authorized reviewer and independent trusted receipt. This release includes native instructions, project context and durable handoff recovery, harness integration, and Vietnamese user communication by default. Publication status and verification are recorded in the versioned release record.

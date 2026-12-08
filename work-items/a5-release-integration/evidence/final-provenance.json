@@ -1,0 +1,83 @@
+{
+  "checked_at": "2026-12-08T13:54:59.335Z",
+  "status": "PASS",
+  "checks": [
+    {
+      "slug": "sdd-evidence-review-contract",
+      "gate": "dod",
+      "valid": true,
+      "host_matches": true,
+      "unchanged": true
+    },
+    {
+      "slug": "a5-tooling-corrections",
+      "gate": "dod",
+      "valid": true,
+      "host_matches": true,
+      "unchanged": true
+    },
+    {
+      "slug": "pin-notebooklm-launcher-dependency",
+      "gate": "dod",
+      "valid": true,
+      "host_matches": true,
+      "unchanged": true
+    },
+    {
+      "slug": "mcp-installer-toml-encoding",
+      "gate": "dod",
+      "valid": true,
+      "host_matches": true,
+      "unchanged": true
+    },
+    {
+      "slug": "gitlab-directional-remote-validation",
+      "gate": "dod",
+      "valid": true,
+      "host_matches": true,
+      "unchanged": true
+    },
+    {
+      "slug": "validator-spec-reference-containment",
+      "gate": "dod",
+      "valid": true,
+      "host_matches": true,
+      "unchanged": true
+    },
+    {
+      "slug": "sdd-a5-delivery-pilot",
+      "gate": "dod",
+      "valid": true,
+      "host_matches": true,
+      "unchanged": true
+    },
+    {
+      "slug": "a5-release-integration",
+      "gate": "spec",
+      "valid": true,
+      "host_matches": true,
+      "role_matches": true
+    },
+    {
+      "slug": "a5-release-integration",
+      "gate": "dor",
+      "valid": true,
+      "host_matches": true,
+      "role_matches": true
+    },
+    {
+      "slug": "a5-release-integration",
+      "gate": "approach",
+      "valid": true,
+      "host_matches": true,
+      "role_matches": true
+    },
+    {
+      "slug": "a5-release-integration",
+      "gate": "task_plan",
+      "valid": true,
+      "host_matches": true,
+      "role_matches": true
+    }
+  ]
+}

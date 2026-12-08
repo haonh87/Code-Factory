@@ -6,18 +6,18 @@ param(
 
 $ErrorActionPreference = "Stop"
 
-$resolvedRepoRoot = (Resolve-Path -LiteralPath $RepoRoot).Path
+$resolvedRepoRoot = [IO.Path]::GetFullPath($RepoRoot)
 $mcpRoot = Join-Path $resolvedRepoRoot "mcp\notebooklm"
 $packageJson = Join-Path $mcpRoot "package.json"
 $templatePath = Join-Path $mcpRoot "codex-config.toml.template"
 $configPath = Join-Path $CodexHome "config.toml"
 $mcpServerName = "notebooklm"
 
-if (-not (Test-Path -LiteralPath $packageJson)) {
+if (-not ([IO.File]::Exists($packageJson))) {
   throw "Missing package.json: $packageJson"
 }
 
-if (-not (Test-Path -LiteralPath $templatePath)) {
+if (-not ([IO.File]::Exists($templatePath))) {
   throw "Missing template: $templatePath"
 }
 
@@ -34,121 +34,42 @@ if (-not $UvxBin) {
   $UvxBin = $uvxCommand.Source
 }
 
-if (-not (Test-Path -LiteralPath $UvxBin)) {
+if (-not ([IO.File]::Exists($UvxBin))) {
   throw "uvx binary not found: $UvxBin"
 }
 
-$normalizedMcpRoot = $mcpRoot -replace "\\", "/"
-$normalizedEntryPoint = (Join-Path $mcpRoot "src\index.js") -replace "\\", "/"
-$normalizedUvxBin = ((Resolve-Path -LiteralPath $UvxBin).Path) -replace "\\", "/"
+$normalizedMcpRoot = $mcpRoot
+$normalizedEntryPoint = (Join-Path $mcpRoot "src\index.js")
+$normalizedUvxBin = [IO.Path]::GetFullPath($UvxBin)
 
-function Remove-McpServerBlock {
-  param(
-    [string[]]$Lines,
-    [string]$ServerName
-  )
-
-  $targetHeader = "mcp_servers.$ServerName"
-  $targetPrefix = "$targetHeader."
-  $result = New-Object "System.Collections.Generic.List[string]"
-  $skipping = $false
-
-  foreach ($line in $Lines) {
-    if ($line -match "^\[(?<header>[^\]]+)\]\s*$") {
-      $header = $matches["header"]
-      $isTargetHeader = $header -eq $targetHeader -or $header.StartsWith($targetPrefix)
-
-      if ($isTargetHeader) {
-        $skipping = $true
-        continue
-      }
-
-      if ($skipping) {
-        $skipping = $false
-      }
-    }
-
-    if (-not $skipping) {
-      $result.Add($line)
-    }
+# Process environment avoids native argument re-quoting and legacy stdin encoding.
+$installerValues = @{
+  CF_MCP_INSTALL_CONFIG_PATH = $configPath
+  CF_MCP_INSTALL_TEMPLATE_PATH = $templatePath
+  CF_MCP_INSTALL_SERVER_NAME = $mcpServerName
+  CF_MCP_INSTALL_ENTRY_POINT = $normalizedEntryPoint
+  CF_MCP_INSTALL_MCP_ROOT = $normalizedMcpRoot
+  CF_MCP_INSTALL_UVX_BIN = $normalizedUvxBin
+}
+$previousValues = @{}
+try {
+  foreach ($key in $installerValues.Keys) {
+    $previousValues[$key] = [Environment]::GetEnvironmentVariable($key, "Process")
+    [Environment]::SetEnvironmentVariable($key, $installerValues[$key], "Process")
   }
-
-  return $result
+  $configHelper = Join-Path $PSScriptRoot "lib/config-toml.cjs"
+  & node $configHelper
+  if ($LASTEXITCODE -ne 0) { throw "MCP config update failed; original configuration retained." }
 }
-
-function Trim-TrailingBlankLines {
-  param(
-    [System.Collections.Generic.List[string]]$Lines
-  )
-
-  while ($Lines.Count -gt 0 -and [string]::IsNullOrWhiteSpace($Lines[$Lines.Count - 1])) {
-    $Lines.RemoveAt($Lines.Count - 1)
+finally {
+  foreach ($key in $previousValues.Keys) {
+    [Environment]::SetEnvironmentVariable($key, $previousValues[$key], "Process")
   }
-
-  return $Lines
 }
 
-function Render-McpTemplate {
-  param(
-    [string[]]$Lines,
-    [hashtable]$Values
-  )
-
-  $rendered = New-Object "System.Collections.Generic.List[string]"
-
-  foreach ($line in $Lines) {
-    $renderedLine = $line
-    foreach ($key in $Values.Keys) {
-      $renderedLine = $renderedLine.Replace("{{$key}}", $Values[$key])
-    }
-    $rendered.Add($renderedLine)
-  }
-
-  return $rendered
-}
-
-New-Item -ItemType Directory -Force -Path $CodexHome | Out-Null
-
-if (Test-Path -LiteralPath $configPath) {
-  $configLines = Get-Content -LiteralPath $configPath
-}
-else {
-  $configLines = @()
-}
-
-$managedComment = "# Managed by adapters/mcp/install-notebooklm"
-$legacyManagedComments = @(
-  $managedComment
-  "# Managed by adapters/mcp/install-notebooklm.sh"
-  "# Managed by adapters/mcp/install-notebooklm.ps1"
-)
-$filteredLines = @(Remove-McpServerBlock -Lines $configLines -ServerName $mcpServerName | Where-Object { $legacyManagedComments -notcontains $_ })
-$updatedLines = New-Object "System.Collections.Generic.List[string]"
-foreach ($line in $filteredLines) {
-  $updatedLines.Add($line)
-}
-Trim-TrailingBlankLines -Lines $updatedLines | Out-Null
-$templateLines = Get-Content -LiteralPath $templatePath
-$managedBlock = @(
-  $managedComment
-)
-$managedBlock += Render-McpTemplate -Lines $templateLines -Values @{
-  SERVER_NAME = $mcpServerName
-  ENTRY_POINT = $normalizedEntryPoint
-  MCP_ROOT = $normalizedMcpRoot
-  UVX_BIN = $normalizedUvxBin
-}
-
-if ($updatedLines.Count -gt 0) {
-  $updatedLines.Add("")
-}
-
-foreach ($line in $managedBlock) {
-  $updatedLines.Add($line)
-}
-
-Set-Content -LiteralPath $configPath -Value $updatedLines -Encoding utf8
 
 Write-Host "Updated Codex MCP config in: $configPath"
 Write-Host "Registered MCP server '$mcpServerName' with uvx binary: $normalizedUvxBin"
-Write-Host "Next step: run 'uvx --from notebooklm-mcp-cli nlm login' if NotebookLM auth is not set up yet."
+$provisionPath = (Join-Path $mcpRoot "src/provision.js").Replace("'", "''")
+Write-Host "Next step: prepare the reviewed package explicitly: node '$provisionPath'"
+Write-Host "Use NOTEBOOKLM_MCP_UVX_BIN=$normalizedUvxBin for preparation too. The preparation output includes the pinned login command."

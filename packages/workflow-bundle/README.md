@@ -4,6 +4,8 @@ language: en
 
 # workflow-bundle
 
+> Source candidate **v2.11.0** is unpublished and under qualification. The published release remains v2.10.2. Candidate changes include opt-in execution evidence, explicit-root config selection, inline/block evidence lists and spec-reference containment. MCP installer/server fixes ship as repository source, not inside this tarball. See [candidate record](../../docs/releases/workflow-bundle-v2.11.0.md).
+
 > Vietnamese: README.vi.md
 
 `workflow-bundle` is the CLI package for `v2.10.2`. It installs the workflow bundle for Codex or Claude Code, routes requests into an applicable governance lane, scaffolds or validates delivery workflows, supports journaled human approval bundles, and provides exact workflow-state disposition. Applicable gates still require their authorized human reviewers and independent trusted receipts. Publication status and exact artifacts are recorded in the v2.10.2 release record.
@@ -410,3 +412,32 @@ Claude SessionStart now delivers the briefing through `hookSpecificOutput.additi
 ## Known briefing limit
 
 Large Claude briefings can still hit the 10,000-character cap. See [limitations and evidence](../../docs/releases/workflow-bundle-v2.10.2.md#known-limitations).
+
+## Spec-reference file boundary
+
+SDD `spec_refs.card`, `spec_refs.brd`, `spec_refs.srs` and change
+`spec_delta_refs` must resolve to existing regular files inside the project.
+Both validators check path-component containment and canonical filesystem
+containment before consuming referenced content. Sibling prefixes such as
+`project-extra`, parent escapes, external symlink destinations, dangling links,
+directories and malformed references are rejected with validation errors.
+
+Project-relative and absolute contained references, relative project roots,
+project-root symlink aliases and internal file symlinks remain supported.
+Absolute references may use the supplied root alias or its canonical physical
+root; arbitrary outside aliases pointing back inside are not accepted. Dot
+segments retain the existing `path.resolve` normalization. Ordinary missing-file
+diagnostics remain available. Validators never create or modify referenced files.
+
+This boundary assumes trusted filesystem writers. Canonicalization and file-type
+checks require metadata access; rejected target contents are not read. It is not
+an atomic sandbox against concurrent filesystem replacement and does not establish
+hard-link provenance. Other reference surfaces and change-package discovery are
+unchanged. Native Windows/junction behavior requires native execution evidence;
+POSIX symlink tests alone do not certify it.
+
+The synthetic regression is
+`node packages/workflow-bundle/test/validator-reference-containment.test.js`
+from the repository root. It calls both public validators, checks contained
+positive controls, spies on denied content reads and filesystem writes, and
+compares fixture trees before and after validation.

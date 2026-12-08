@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "evidence": "exact-archive-matrix.json",
+  "candidate_sha256": "3ecf6accad18179d1ec1bfecf396aaff45bba836c9d10a09075b733cf973206e",
+  "baseline_sha256": "b846fa659cd8d1526631efe4cd0fb1dc9e29e45582b9ea294d28c437084cd2d0",
+  "node_versions": [
+    "18.20.8",
+    "22.23.2"
+  ],
+  "harnesses": [
+    "codex",
+    "claude"
+  ],
+  "scopes": [
+    "global",
+    "project"
+  ],
+  "combinations": 8,
+  "checks": [
+    "Exact baseline install",
+    "Candidate CLI update preserves selected skills",
+    "Repeated update byte-idempotent",
+    "Candidate installation metadata and 48-skill inventory",
+    "Restore prior project integration bytes",
+    "Published baseline reinstall",
+    "Unmanaged file bytes and modes unchanged"
+  ],
+  "real_user_installs": 0
+}

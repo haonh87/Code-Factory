@@ -86,3 +86,17 @@ If this skill's output is saved as a `.md` note in the workflow chain:
 - A clear advisory `DONE|PARTIAL|BLOCKED` assessment and handoff for the human decision. Finishing this assessment does not finish the work item.
 - `gaps` and `next_action` when not DONE.
 - `follow_up_items` when there is work outside the current scope.
+
+
+## Versioned evidence and review
+
+When approved s06 selects `verification_contract_version: 1`, use the shared
+[execution evidence contract](../../orchestration/codex-workflow-chain/references/spec-driven-development.md#opt-in-execution-evidence-and-review-version-1).
+Capture only the approved task command under ACTIVE scope. Include source, tests,
+config and lockfiles affecting execution. Inspect RED as an expected assertion,
+then record GREEN with unchanged test bytes and fresh subject/log hashes. Keep
+s07 Spec then Code Quality review distinct from final s08 review; reconcile early
+findings and inspect intended AC behavior, not only trace IDs. Missing/extra
+behavior and wrong expectations are Spec findings. Technical PASS cannot approve
+DoD; any exception uses existing human governance authority. Legacy notes remain
+unchanged, and live-agent pilots/release are separate work.

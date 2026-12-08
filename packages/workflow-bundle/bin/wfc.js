@@ -141,7 +141,7 @@ const aliasTable = {
   step: "scaffold-step"
 };
 
-function findConfigFile(startDir) {
+function findConfigFile(startDir, rootOnly = false) {
   let currentDir = path.resolve(startDir);
 
   while (true) {
@@ -155,6 +155,10 @@ function findConfigFile(startDir) {
       return legacyCandidate;
     }
 
+    if (rootOnly) {
+      return null;
+    }
+
     const parentDir = path.dirname(currentDir);
     if (parentDir === currentDir) {
       return null;
@@ -164,9 +168,16 @@ function findConfigFile(startDir) {
   }
 }
 
-function loadConfig() {
-  const configPath = findConfigFile(process.cwd());
-  const baseDir = configPath ? path.dirname(configPath) : process.cwd();
+function loadConfig(args) {
+  const explicitRoot = getLastOptionValue(args, "project-root");
+  if (explicitRoot !== null && (typeof explicitRoot !== "string" || !explicitRoot.trim())) {
+    console.error("ERROR: --project-root requires a path.");
+    process.exit(1);
+  }
+  // Explicit project identity bounds discovery itself, not just forwarded defaults.
+  const searchRoot = explicitRoot === null ? process.cwd() : path.resolve(process.cwd(), explicitRoot);
+  const configPath = findConfigFile(searchRoot, explicitRoot !== null);
+  const baseDir = configPath ? path.dirname(configPath) : searchRoot;
 
   if (!configPath) {
     return { baseDir, configPath: "", values: {} };
@@ -312,7 +323,7 @@ function printHelp() {
       "  version bump    Bump bundle version across all files",
       "  help            Show this help",
       "",
-      "Public v2.10.2 Flow:",
+      "Public v2.11.0 Flow:",
       "  1. wfc install --mode codex --scope global",
       "  2. wfc init",
       "  3. choose one:",
@@ -421,7 +432,7 @@ function run() {
     process.exit(1);
   }
 
-  const config = loadConfig();
+  const config = loadConfig(resolved.args);
   const scriptArgs = applyDefaultArgs(command, resolved.args, config);
   const scriptPath = path.join(packageRoot, "scripts", command.script);
 

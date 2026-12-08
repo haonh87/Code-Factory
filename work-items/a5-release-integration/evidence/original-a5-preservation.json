@@ -1,0 +1,10 @@
+{
+  "checked_at": "2026-12-08T13:22:07.732194+00:00",
+  "status": "PASS",
+  "sealed_inputs": 10046,
+  "retired_hashes": 5,
+  "attempts": 12,
+  "raw_files": 72,
+  "archived_files": 292,
+  "model_calls": 0
+}

@@ -898,6 +898,20 @@ function getAllStepIds() {
   return STEP_DEFINITIONS.map((definition) => definition.stepId);
 }
 
+// Internal authoring helper. Selection belongs on the approved s06 host;
+// existing full/Light scaffolds deliberately do not select a version.
+function getVerificationContractSections(stepId, version) {
+  if (version === undefined) return [];
+  if (version !== 1) throw new Error('Unsupported verification contract version');
+  const block = (heading, value) => ({ heading, language: 'json', lines: JSON.stringify(value, null, 2).split('\n') });
+  if (stepId === 's07') return [
+    block('## Execution Evidence', {runs: [], tdd_pairs: []}),
+    block('## Targeted Review', {reviews: []})
+  ];
+  if (stepId === 's08') return [block('## Review Findings', {reviews: [], coverage: []})];
+  return [];
+}
+
 function renderStepBody(definition, context) {
   let sections = definition.buildSections(context);
 
@@ -954,6 +968,7 @@ module.exports = {
   SECONDARY_ARTIFACTS,
   STEP_DEFINITIONS,
   LIGHT_INITIAL_STEPS,
+  getVerificationContractSections,
   getAllStepIds,
   getAllowedArtifactEntries,
   getPrimaryArtifactEntries,

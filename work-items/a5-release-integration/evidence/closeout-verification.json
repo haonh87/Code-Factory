@@ -1,0 +1,34 @@
+{
+  "checked_at": "2026-12-08T14:21:44.594Z",
+  "status": "PASS",
+  "checks": [
+    {
+      "gate": "dod",
+      "valid": true,
+      "role_matches": true,
+      "host_matches": true,
+      "artifact_sha256": "e7c8fbee1d49442c9baba9f2d1f51f720843d027d93b6295718a2a3fab1c6f9d",
+      "reviewed_at": "2026-12-08T14:20:56.389408+00:00",
+      "note": "Human accepted exact A5 2.11.0 artifact 3ecf6accad18179d1ec1bfecf396aaff45bba836c9d10a09075b733cf973206e; authorize PR26 merge and immutable GitHub publication only after valid QC/Release receipts and final/main CI; public download verification required."
+    },
+    {
+      "gate": "release",
+      "valid": true,
+      "role_matches": true,
+      "host_matches": true,
+      "artifact_sha256": "e7c8fbee1d49442c9baba9f2d1f51f720843d027d93b6295718a2a3fab1c6f9d",
+      "reviewed_at": "2026-12-08T14:20:56.389408+00:00",
+      "note": "Human accepted exact A5 2.11.0 artifact 3ecf6accad18179d1ec1bfecf396aaff45bba836c9d10a09075b733cf973206e; authorize PR26 merge and immutable GitHub publication only after valid QC/Release receipts and final/main CI; public download verification required."
+    }
+  ],
+  "accepted_at": "2026-12-08T14:20:56.389408+00:00",
+  "promotion_scope": [
+    "QC DoD and DevOps Release for retained2.11.0 archive",
+    "Merge PR26 after valid signatures and green final PR checks",
+    "Wait for merge/main checks and verify unchanged payload",
+    "Create immutable v2.11.0 tag on verified merge commit",
+    "Publish retained archive plus SHA256SUMS to GitHub Releases",
+    "Download assets, compare exact bytes and smoke before protocol closure",
+    "No npm publication or real user installation"
+  ]
+}
