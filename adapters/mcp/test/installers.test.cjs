@@ -10,7 +10,9 @@ const servers = ['github-push', 'gitlab', 'notebooklm', 'session-search'];
 const envKey = { 'github-push': 'GITHUB_PUSH_ALLOWED_ROOT', gitlab: 'GITLAB_ALLOWED_ROOT', notebooklm: 'NOTEBOOKLM_MCP_UVX_BIN', 'session-search': 'SESSION_SEARCH_ALLOWED_ROOT' };
 const hasPwsh = !spawnSync('pwsh', ['-NoProfile', '-Command', 'exit 0']).error;
 function fixture(t, name = 'repo') {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'sec004 có '));
+  // Windows TEMP can use an 8.3 alias; PowerShell resolves existing paths to
+  // their long spelling. Build all literal expectations from the same root.
+  const root = fs.realpathSync.native(fs.mkdtempSync(path.join(os.tmpdir(), 'sec004 có ')));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   const source = path.join(root, name), home = path.join(root, 'config'), bin = path.join(root, 'bin');
   for (const p of [source, home, bin]) fs.mkdirSync(p);
