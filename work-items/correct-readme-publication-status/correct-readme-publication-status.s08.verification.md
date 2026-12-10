@@ -10,7 +10,7 @@ delivery_context: brownfield
 artifact_role: primary
 artifact_kind: primary-note
 source_of_truth: true
-status: draft
+status: approved
 governance_ref: "project-context/project-context.md"
 governance_profile: default
 governance_status: ALIGNED
@@ -70,8 +70,8 @@ role_signoffs:
 gate_reviews:
   task_plan_reviewed_by: []
   task_plan_reviewed_at: ""
-  dod_reviewed_by: []
-  dod_reviewed_at: ""
+  dod_reviewed_by: ["qc"]
+  dod_reviewed_at: "2026-12-10T04:33:06.924559+00:00"
 content_skills:
   - "codex-workflow-chain"
   - "definition-of-done-gate"
@@ -89,7 +89,7 @@ verification_owner: "qc"
 
 # Verify — README publication correction
 
-Technical verification PASS. Human QC DoD is pending; this recommendation does not close the work item.
+Technical verification PASS. Human QC accepted the exact delivery; trusted DoD signing and protocol closure remain required.
 
 ## Main Artifact
 
@@ -150,6 +150,6 @@ test_refs: []
 
 ## Session Handoff
 
-All four criteria technically verified; source delivery will be locally committed before
-DoD sealing. Worktree is retained. Human QC has not yet approved DoD. Preserve this host
+All four criteria technically verified; source delivery is locally committed before
+DoD sealing. Worktree is retained. Human QC accepted this exact host at 2026-12-10T04:33:06.924559+00:00. Preserve this host
 once signed; record subsequent protocol closure in the report and mutable s07 evidence.
