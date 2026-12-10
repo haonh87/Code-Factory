@@ -1,6 +1,6 @@
 {
   "materialization_status": "READY",
-  "protocol_status": "VERIFIED",
+  "protocol_status": "DONE",
   "decision_owner": "agent",
   "protocol_owner": "maintainer",
   "raw_request_summary": "Correct stale publication facts in the English and Vietnamese root README for the already published v2.11.0. Documentation-only outcome with exact publication evidence.",
@@ -80,12 +80,12 @@
   ],
   "change_strategy": "none",
   "change_id": "",
-  "handoff_target": "definition-of-done",
+  "handoff_target": "archive-lifecycle",
   "required_actions": [
     {
-      "id": "se:f21c2ae0eba44ea1aa908941d6d00df209024f35257759af0cbecc6045a801da",
+      "id": "se:af91816649586c950dc8fbcdf7cfccd527a21a4ec546a1d2c39b2c402a23e796",
       "kind": "workflow_followup",
-      "text": "Collect DoD evidence and close the work item when ready."
+      "text": "Archive the work item when all downstream lifecycle actions are complete."
     }
   ],
   "blockers": [],
@@ -104,7 +104,8 @@
     "STEP_OPENED",
     "WORK_ITEM_APPROVED",
     "WORK_ITEM_ACTIVATED",
-    "VERIFICATION_CONFIRMED"
+    "VERIFICATION_CONFIRMED",
+    "DONE_CONFIRMED"
   ],
   "review_required": true,
   "approval_status": "APPROVED",
@@ -165,6 +166,14 @@
       "from_status": "ACTIVE",
       "to_status": "VERIFIED",
       "note": "Technical verification completed."
+    },
+    {
+      "timestamp": "2026-12-10T04:33:36.894Z",
+      "action": "close",
+      "actor": "coordinator",
+      "from_status": "VERIFIED",
+      "to_status": "DONE",
+      "note": "Four documentation criteria verified; native QC DoD signature and host digest independently validated; clean scoped local commits; no delivery waiver."
     }
   ],
   "resolved_state_history": [
