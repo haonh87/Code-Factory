@@ -1,0 +1,150 @@
+--- a/README.md
++++ b/README.md
+@@ -4,13 +4,13 @@
+ 
+ # AI Agent Ops
+ 
+-> Source candidate: **v2.11.0**, unpublished. It integrates A3–A4 execution evidence, A5 tooling corrections and SEC-003–006 source fixes. Qualification and human Release approval are pending; v2.10.2 remains the published release. See [candidate record](docs/releases/workflow-bundle-v2.11.0.md).
++> Published **v2.11.0** on 2026-12-08. It integrates A3–A4 execution evidence, A5 tooling corrections and SEC-003–006 source fixes. See the [release record](docs/releases/workflow-bundle-v2.11.0.md) for approval, verification and publication evidence.
+ 
+ > Vietnamese: README.vi.md
+ 
+-This repository stores the policy, workflow, skills, and adapters for AI agent tasks. The latest published release is [`workflow-bundle v2.10.2`](https://github.com/haonh87/Code-Factory/releases/tag/v2.10.2): an installable workflow bundle for Codex and Claude Code with adaptive request routing, applicable-only roles and gates, journaled approval bundles, privacy-bounded local telemetry, exact ID-based state disposition and terminal archive guards. Human authority is unchanged: every applicable gate still needs its authorized reviewer and independent trusted receipt. This release includes native instructions, project context and durable handoff recovery, harness integration, and Vietnamese user communication by default. Publication status and verification are recorded in the versioned release record.
+-
+-The release artifact is `workflow-bundle-2.10.2.tgz` with `SHA256SUMS` on GitHub Releases. Verify its checksum before installation. The immutable `v2.9.0/48` release is the workflow-package rollback baseline. See [the release record](docs/releases/workflow-bundle-v2.10.2.md) for the publication outcome and verification.
++This repository stores the policy, workflow, skills, and adapters for AI agent tasks. The latest published release is [`workflow-bundle v2.11.0`](https://github.com/haonh87/Code-Factory/releases/tag/v2.11.0): an installable workflow bundle for Codex and Claude Code with adaptive request routing, applicable-only roles and gates, journaled approval bundles, privacy-bounded local telemetry, exact ID-based state disposition and terminal archive guards. Human authority is unchanged: every applicable gate still needs its authorized reviewer and independent trusted receipt. This release includes native instructions, project context and durable handoff recovery, harness integration, and Vietnamese user communication by default. Publication status and verification are recorded in the versioned release record.
++
++The release artifact is `workflow-bundle-2.11.0.tgz` with `SHA256SUMS` on GitHub Releases. Verify its checksum before installation. The immutable `v2.10.2/48` release is the workflow-package rollback baseline. See [the release record](docs/releases/workflow-bundle-v2.11.0.md) for the publication outcome and verification.
+ 
+ > Looking for the community-facing English overview? See [`docs/release/community-pack-readme.md`](docs/release/community-pack-readme.md) (Vietnamese: [`docs/release/community-pack-readme.vi.md`](docs/release/community-pack-readme.vi.md)).
+ 
+@@ -24,7 +24,7 @@
+ 
+ ## Start Here
+ 
+-If you are approaching the repo for the first time and want to use the `v2.10.2` release:
++If you are approaching the repo for the first time and want to use the `v2.11.0` release:
+ 
+ 1. [`docs/publish-surface.md`](docs/publish-surface.md)
+ 2. [`docs/workflow-docs-map.md`](docs/workflow-docs-map.md)
+@@ -42,7 +42,7 @@
+ 
+ ## Quick Workflow Commands
+ 
+-The public command surface of `v2.10.2` uses `wfc`.
++The public command surface of `v2.11.0` uses `wfc`.
+ 
+ Install and manage the workflow bundle:
+ 
+@@ -107,7 +107,7 @@
+ - The first approval in a trusted approval root creates an approver keypair and requires the human to enter an approval passphrase directly in that TTY.
+ - The implementation path is locked at the filesystem level until the work item reaches `ACTIVE` at `s07` and is granted a `write-root`.
+ - `work-items/` is the canonical artifact root for the repo's workflow artifacts.
+-- The approval model of `v2.10.2` is `agent proposes, human approves`; `ACTIVE` opens only when the approval gate, trusted signed receipts, and the required step-gate evidence are present.
++- The approval model of `v2.11.0` is `agent proposes, human approves`; `ACTIVE` opens only when the approval gate, trusted signed receipts, and the required step-gate evidence are present.
+ 
+ ## Adaptive Governance Contract
+ 
+@@ -130,7 +130,7 @@
+ ### By Purpose
+ 
+ - Public docs for newcomers to the workflow: [`docs/workflow-docs-map.md`](docs/workflow-docs-map.md)
+-- Public publish surface for `v2.10.2`: [`docs/publish-surface.md`](docs/publish-surface.md)
++- Public publish surface for `v2.11.0`: [`docs/publish-surface.md`](docs/publish-surface.md)
+ - Quickstart for `wfc`: [`docs/workflow-bundle-quickstart.md`](docs/workflow-bundle-quickstart.md)
+ - Package README for installation or publishing: [`packages/workflow-bundle/README.md`](packages/workflow-bundle/README.md)
+ 
+@@ -323,7 +323,7 @@
+ Once the package is published, install directly:
+ 
+ ```bash
+-npm install -g /absolute/path/to/workflow-bundle-2.10.2.tgz
++npm install -g /absolute/path/to/workflow-bundle-2.11.0.tgz
+ wfc install --mode codex --scope global
+ ```
+ 
+@@ -475,7 +475,7 @@
+ `diagram-design-presentation-adapter` from earlier releases, plus CF-023 validation.
+ SEC-01 and SEC-02 remain in tagged source; direct installers and MCP servers are
+ outside the workflow tarball. Optional PNG dependencies are provisioned separately.
+-See the v2.10.2 release record for checksum, verification, limits and rollback.
++For the current release checksum, verification, limits and rollback, see the [v2.11.0 release record](docs/releases/workflow-bundle-v2.11.0.md).
+ npm registry publication is separate.
+ 
+ ## SessionStart behavior inherited from 2.10.1
+--- a/README.vi.md
++++ b/README.vi.md
+@@ -4,13 +4,13 @@
+ 
+ # AI Agent Ops
+ 
+-> Candidate mã nguồn **v2.11.0**, chưa phát hành: tích hợp evidence A3–A4, sửa lỗi A5 và các bản sửa SEC-003–006. Đang kiểm định và chờ duyệt Release; bản đã công bố vẫn là v2.10.2. Xem [hồ sơ candidate](docs/releases/workflow-bundle-v2.11.0.md).
++> **v2.11.0 đã phát hành** ngày 08/12/2026, tích hợp evidence A3–A4, sửa lỗi A5 và các bản sửa SEC-003–006 trong source. Xem [hồ sơ phát hành](docs/releases/workflow-bundle-v2.11.0.md) để biết bằng chứng phê duyệt, kiểm chứng và công bố.
+ 
+ > Tiếng Anh / English: README.md
+ 
+-Repository này lưu trữ policy, workflow, skill và adapter cho các tác vụ AI agent. Phiên bản đã phát hành mới nhất là `workflow-bundle v2.10.2`: workflow bundle cài được cho Codex và Claude Code, có định tuyến request thích ứng, chỉ gọi những role/gate thực sự áp dụng, hỗ trợ approval bundle có transaction journal, telemetry cục bộ với giới hạn riêng tư rõ ràng, state disposition theo ID chính xác và terminal archive guard. Quyền phê duyệt của con người không đổi: mỗi gate áp dụng vẫn phải có đúng reviewer có thẩm quyền và một trusted receipt độc lập. Bản phát hành đã được công bố; kết quả kiểm chứng được ghi trong release record.
+-
+-Artifact phát hành là `workflow-bundle-2.10.2.tgz` cùng `SHA256SUMS` trên GitHub Releases. Xác minh checksum trước khi cài. Baseline rollback workflow là `v2.9.0/48` bất biến; xem `docs/releases/workflow-bundle-v2.10.2.md` để biết kết quả publication và kiểm chứng.
++Repository này lưu trữ policy, workflow, skill và adapter cho các tác vụ AI agent. Phiên bản đã phát hành mới nhất là `workflow-bundle v2.11.0`: workflow bundle cài được cho Codex và Claude Code, có định tuyến request thích ứng, chỉ gọi những role/gate thực sự áp dụng, hỗ trợ approval bundle có transaction journal, telemetry cục bộ với giới hạn riêng tư rõ ràng, state disposition theo ID chính xác và terminal archive guard. Quyền phê duyệt của con người không đổi: mỗi gate áp dụng vẫn phải có đúng reviewer có thẩm quyền và một trusted receipt độc lập. Bản phát hành đã được công bố; kết quả kiểm chứng được ghi trong release record.
++
++Artifact phát hành là `workflow-bundle-2.11.0.tgz` cùng `SHA256SUMS` trên GitHub Releases. Xác minh checksum trước khi cài. Baseline rollback workflow là `v2.10.2/48` bất biến; xem `docs/releases/workflow-bundle-v2.11.0.md` để biết kết quả publication và kiểm chứng.
+ 
+ ## Requirements
+ 
+@@ -22,7 +22,7 @@
+ 
+ ## Bắt Đầu Ở Đây
+ 
+-Nếu đang tiếp cận repo lần đầu và muốn sử dụng bản phát hành [`v2.10.2`](https://github.com/haonh87/Code-Factory/releases/tag/v2.10.2):
++Nếu đang tiếp cận repo lần đầu và muốn sử dụng bản phát hành [`v2.11.0`](https://github.com/haonh87/Code-Factory/releases/tag/v2.11.0):
+ 
+ 1. [`docs/publish-surface.md`](docs/publish-surface.md)
+ 2. [`docs/workflow-docs-map.md`](docs/workflow-docs-map.md)
+@@ -40,7 +40,7 @@
+ 
+ ## Workflow Commands Nhanh
+ 
+-Command surface public của `v2.10.2` dùng `wfc`.
++Command surface public của `v2.11.0` dùng `wfc`.
+ 
+ Install và quản lý workflow bundle:
+ 
+@@ -105,7 +105,7 @@
+ - lần approve đầu tiên trong một trusted approval root sẽ tạo keypair approver và yêu cầu human nhập approval passphrase trực tiếp trên TTY đó.
+ - implementation path bị khóa ở mức filesystem cho tới khi work item vào `ACTIVE` ở `s07` và được cấp `write-root`.
+ - `work-items/` là canonical artifact root cho workflow artifacts của repo.
+-- Approval model của `v2.10.2` là `agent proposes, human approves`; `ACTIVE` chỉ mở khi approval gate, trusted signed receipts và step-gate evidence bắt buộc đã có.
++- Approval model của `v2.11.0` là `agent proposes, human approves`; `ACTIVE` chỉ mở khi approval gate, trusted signed receipts và step-gate evidence bắt buộc đã có.
+ 
+ ## Contract Adaptive Governance
+ 
+@@ -128,7 +128,7 @@
+ ### Theo Mục Đích
+ 
+ - Public docs cho người mới dùng workflow: [`docs/workflow-docs-map.md`](docs/workflow-docs-map.md)
+-- Public publish surface cho `v2.10.2`: [`docs/publish-surface.md`](docs/publish-surface.md)
++- Public publish surface cho `v2.11.0`: [`docs/publish-surface.md`](docs/publish-surface.md)
+ - Quickstart cho `wfc`: [`docs/workflow-bundle-quickstart.md`](docs/workflow-bundle-quickstart.md)
+ - Package README cho cài đặt hoặc publish: [`packages/workflow-bundle/README.md`](packages/workflow-bundle/README.md)
+ 
+@@ -321,7 +321,7 @@
+ Khi package đã được publish, cài trực tiếp:
+ 
+ ```bash
+-npm install -g /absolute/path/to/workflow-bundle-2.10.2.tgz
++npm install -g /absolute/path/to/workflow-bundle-2.11.0.tgz
+ wfc install --mode codex --scope global
+ ```
+ 
+@@ -470,8 +470,8 @@
+ Giữ 48 skill cho mỗi runtime, năm skill bảo trì, presentation adapter và CF-023.
+ SEC-01/SEC-02 nằm trong source Git; MCP và installer trực tiếp ngoài tarball workflow.
+ Tải tarball cùng SHA256SUMS trên GitHub Release; npm registry là kênh riêng.
+-Xem `docs/releases/workflow-bundle-v2.10.2.md` để biết bằng chứng và trạng thái phát hành.
+-Rollback dùng đúng gói 2.9.0/48 đã phát hành. Giữ nguyên artifact v1 và receipt đã ký.
++Xem [hồ sơ v2.11.0](docs/releases/workflow-bundle-v2.11.0.md) để biết bằng chứng và trạng thái bản phát hành hiện tại.
++Rollback bản hiện tại dùng đúng gói 2.10.2/48 đã phát hành. Giữ nguyên artifact v1 và receipt đã ký.
+ Không dùng installer cũ ghi đè instructions đã tùy chỉnh. Bản 2.8.0
+ không hỗ trợ contract này. Không tự chuyển đổi hoặc ký lại artifact khi hạ cấp.
+ 

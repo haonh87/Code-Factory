@@ -1,0 +1,26 @@
+{
+  "checked_at": "2026-12-10T02:55:47.459671+00:00",
+  "mode": "draft-preview-only",
+  "checks": [
+    {
+      "file": "README.md",
+      "base_unchanged": true,
+      "preview_sha256": "73236f3433342ec45b86994e23c59b33327249991492692183624f1f2aa9b82f",
+      "utf8": true,
+      "local_links": true,
+      "whitespace": true
+    },
+    {
+      "file": "README.vi.md",
+      "base_unchanged": true,
+      "preview_sha256": "f85668e78c9081f189925cc0d1ce53ce70389e8bc21321a207e9d5136ed75c12",
+      "utf8": true,
+      "local_links": true,
+      "whitespace": true
+    }
+  ],
+  "patch_apply_check": "PASS",
+  "release_record": "docs/releases/workflow-bundle-v2.11.0.md",
+  "release_record_sha256": "a25547342ad4164c621efeb8ebfdf4c7ecf19f3faddf184fbad6745e0e5a3824",
+  "review": "EN/VI current publication, archive and rollback facts agree; historical 2.9.0 and SessionStart sections retained except explicit current-release pointers."
+}
