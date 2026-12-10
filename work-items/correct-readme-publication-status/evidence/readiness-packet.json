@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "work_item_slug": "correct-readme-publication-status",
+  "base_sha": "fea9604496852ab4c9acf789604316ea21c55f4a",
+  "request_lane": "documentation",
+  "created_at": "2026-12-10T02:50:36Z",
+  "source_files": {
+    "README.md": {
+      "base_sha256": "a13cfe313f9a96362a9ca7e02eaba1093bf6dcb59ba04c207f3f46c2ac834818",
+      "proposed_sha256": "73236f3433342ec45b86994e23c59b33327249991492692183624f1f2aa9b82f",
+      "preview": "work-items/correct-readme-publication-status/evidence/README.md.preview"
+    },
+    "README.vi.md": {
+      "base_sha256": "5689fa1f460c3fafe901c7c1e1ebd7003c1282860e49dfbfba020e739d40a6e7",
+      "proposed_sha256": "f85668e78c9081f189925cc0d1ce53ce70389e8bc21321a207e9d5136ed75c12",
+      "preview": "work-items/correct-readme-publication-status/evidence/README.vi.md.preview"
+    }
+  },
+  "patch": "work-items/correct-readme-publication-status/evidence/readme.patch",
+  "patch_sha256": "7392dde67f917c3632fb9a993f318e7ee6851423aad560e75318990cffe6e1e2",
+  "card": "product-specs/cards/correct-readme-publication-status.md",
+  "hosts": {
+    "work-items/correct-readme-publication-status/correct-readme-publication-status.s06.task-breakdown.md": "bf2ead2668fc017ef7def8cbbb27760ad58cd80883831320ad98cdaeb9cee643",
+    "work-items/correct-readme-publication-status/correct-readme-publication-status.s01.restate.md": "c51cd61ed1a01c4743852024d24b46127845bf5aa0ba663fea9e4932c4ed9de2",
+    "work-items/correct-readme-publication-status/correct-readme-publication-status.s04.acceptance-criteria.md": "850b6bfca22e0aae686942c6db56add03bca47a38b25d85ece8a824d9c9abff0"
+  },
+  "card_sha256": "f44bd7a40613e48b8dbefbbb391fcb40b91dedb886d32506825530ce8f79aaa9",
+  "admission_reasons": {
+    "blockers: Có work item gần nghĩa cần review: correct-light-router-vietnamese-guidance, correct-workflow-authority-guidance, mcp-physical-root-containment": "Reviewed existing owners: completed router/authority guidance and cancelled physical-containment intake are distinct from the two-README publication-fact correction. Preserve their terminal history; no duplicate or inherited authority.",
+    "required_actions: Làm rõ scope để chốt single hay split.": "One bounded documentation outcome: current publication facts agree across README.md and README.vi.md. Runtime changes, other language remediation, publication and installation are excluded.",
+    "required_actions: Review existing work-items/changes trước khi scaffold.": "Reviewed current main fea9604496852ab4c9acf789604316ea21c55f4a, completed a5-release-integration and its signed v2.11.0 publication record. Existing near matches do not own this README correction; use an independent documentation child."
+  },
+  "required_readiness_gates": [
+    "task_plan"
+  ],
+  "later_gate": "dod",
+  "source_grants": [
+    "README.md",
+    "README.vi.md"
+  ],
+  "excluded": [
+    "publish",
+    "install",
+    "merge",
+    "push",
+    "tag",
+    "signed-host edits"
+  ],
+  "node": "/opt/homebrew/bin/node",
+  "project_root": "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/correct-readme-publication-status",
+  "protected": {
+    "docs/releases/workflow-bundle-v2.11.0.md": "a25547342ad4164c621efeb8ebfdf4c7ecf19f3faddf184fbad6745e0e5a3824"
+  }
+}
