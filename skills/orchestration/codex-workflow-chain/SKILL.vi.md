@@ -24,7 +24,8 @@ Tuân thủ workflow delivery 8 bước cho các tác vụ coding.
 ## Quy Tắc Ngôn Ngữ Và Mã Hóa
 
 - Mặc định trao đổi với người dùng bằng tiếng Việt có dấu, trừ khi người dùng yêu cầu rõ ngôn ngữ khác. Áp dụng cho câu hỏi, giải thích, cập nhật tiến độ và phản hồi cuối.
-- Mặc định nội dung tài liệu và báo cáo bằng tiếng Việt, trừ khi có yêu cầu khác.
+- Quy tắc này áp dụng cả câu hỏi xác nhận, xin phép và bàn giao trong chat. Tài liệu nguồn hoặc yêu cầu tạo tài liệu tiếng Anh không đổi ngôn ngữ trao đổi. Giữ nguyên mã nguồn, lệnh, định danh và trích dẫn; tuân theo mục `Language And Encoding Policy` trong `policies/codex/AGENTS.global.md`.
+- Mặc định nội dung tài liệu và báo cáo lưu thành file bằng tiếng Anh, trừ khi người dùng yêu cầu khác.
 - Khi sửa tài liệu văn bản, lưu UTF-8 và kiểm tra lỗi mã hóa trước khi bàn giao.
 
 ## Quy Tắc Artifact Obsidian

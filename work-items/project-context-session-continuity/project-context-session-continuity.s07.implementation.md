@@ -146,6 +146,18 @@ verify_path:
 
 Source is ready for final review. Candidate core SHA-256: `aa0b87b9c80f621fd073dfa602925a1894b46cf36b6e88661491fac6aaa8ae6b`; companion: `20d4384baae1784a54c0eb4b98e8c0945e0e75f37ab71b663c11f23deb70d51f`. Assets are retained in the implementation worktree `.release-candidate/v2.10.0/`. The pilot's real cass index is stale and was not rebuilt; synthetic history used an isolated index with user-home and network access denied. Pilot application handoff remains owned by its active worker; do not overwrite its concurrent edits. Next: finalize s08 review packet, source commit/CI, human DoD/UAT/Release/Business Acceptance, then publish the exact tested bytes. No release or terminal approval is claimed.
 
+### Communication clarification integration — 2026-12-11
+
+The maintainer accepted the concrete language clarification and then explicitly requested integration onto the current development branch, verification, commit and PR. The isolated worktree `.claude/worktrees/vietnamese-communication-guard` uses branch `fix/vietnamese-communication-guard`, based on `origin/main` at `bd963a7`. That baseline already contains `ad43f1f`; only the additional clarification and regression are included. The original checkout and installed 2.11.0 bundle are not integration targets.
+
+Scope: the canonical language policy, EN/VI workflow backbone language sections, `packages/workflow-bundle/test/communication-language.test.js`, and this handoff. Chat confirmations, permission requests and handoffs remain Vietnamese; an English artifact request does not change conversation language. Original code, commands, identifiers, quotations and tool output are preserved. The VI saved-document default now agrees with the canonical English policy.
+
+Verification: the seven-case regression first reported two expected failures (permission scope and the VI saved-document default), then passed unchanged after the instruction edits. It also covers canonical skill consistency and Codex/Claude global/project installation with an actual policy update, user edits outside the managed block, and repeat-update preservation. `npm run validate:workflow:unit` passed all 57 test files on Node 26.5.0, including runtime parity for 48 skills per harness. `npm run validate:workflow:pack-audit` passed. Existing CI discovers the new test automatically; Node 18/22 checks are delegated to the PR workflow.
+
+Review order: Spec compliance PASS against the accepted language scope, then Code Quality PASS for isolated temporary installation roots, cleanup, strict UTF-8 decoding and no writes to real harness homes. Mechanical and semantic pack review PASS: no role, schema, gate or step mapping changed. These checks cover configuration consistency and preservation, not model behavior in a fresh conversation.
+
+Next: commit the five-file scope and open a PR against `main`; keep the branch/worktree open for review. This follow-up does not reopen the completed protocol item, approve a human gate, merge the PR or publish a release.
+
 ## Vietnamese Communication Amendment
 
 The maintainer explicitly requested Vietnamese as the default communication language after the initial closeout review. The native global/project instruction bridges, canonical policy, workflow backbone and conflicting skill language rules now default questions, explanations, progress updates and final responses to Vietnamese unless the user explicitly asks for another language. Documentation language remains governed separately.
