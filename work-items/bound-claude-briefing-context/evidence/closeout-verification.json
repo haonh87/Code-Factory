@@ -1,0 +1,11 @@
+{
+  "observed_at": "2026-12-15T13:16:01.929312+00:00",
+  "source_commit": "7ec4688",
+  "protocol_status": "DONE",
+  "human_qc_accepted_at": "2026-12-15T13:10:53.970241+00:00",
+  "dod_signature_valid": true,
+  "dod_digest_match": true,
+  "s08_sha256": "494702cfdb5896e530a288f7ea616e0ceda38c493c9adf94225bff8b35ad9e77",
+  "waiver_used": false,
+  "source_installation_performed": false
+}

@@ -147,7 +147,7 @@ test_refs: ["packages/workflow-bundle/test/project-context-lifecycle.test.js"]
 
 ## Work Item Protocol
 ```yaml
-protocol_status: VERIFIED
+protocol_status: DONE
 approval_status: APPROVED
 review_required: true
 work_item_slug: "bound-claude-briefing-context"
@@ -169,11 +169,11 @@ decision_owner: "agent"
 protocol_owner: "maintainer"
 reviewed_by: "maintainer"
 reviewed_at: "2026-12-15T07:32:09.953Z"
-handoff_target: "definition-of-done"
-last_transition_action: "verify"
-last_transition_at: "2026-12-15T13:02:35.401Z"
+handoff_target: "archive-lifecycle"
+last_transition_action: "close"
+last_transition_at: "2026-12-15T13:14:21.571Z"
 required_actions:
-  - {"id":"se:0e9b7b2491f7dcd8f37b0b7e8cc4b83b91bab42a4f20d9078c839d66d86c8260","kind":"workflow_followup","text":"Collect DoD evidence and close the work item when ready."}
+  - {"id":"se:f485833a045abd1e0c9db5fb66b19e0da0f4815a6dbb48b51b347f40130c7ac0","kind":"workflow_followup","text":"Archive the work item when all downstream lifecycle actions are complete."}
 blockers: []
 review_notes:
   - "Human accepted bounded character-cap successor, exact five criteria and T1-T4; no release/install/merge."
@@ -193,6 +193,7 @@ audit_events:
   - "READINESS_BUNDLE_APPROVED"
   - "WORK_ITEM_ACTIVATED"
   - "VERIFICATION_CONFIRMED"
+  - "DONE_CONFIRMED"
 ```
 
 ### Human content decision

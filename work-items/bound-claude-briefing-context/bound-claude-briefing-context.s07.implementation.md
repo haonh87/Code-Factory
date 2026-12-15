@@ -169,3 +169,14 @@ only the exact draft modes were repaired before human readiness signing. Signed 
 remain unchanged. T1-T3 and technical T4 evidence are prepared; s08 remains draft for QC.
 Next: validate the five notes, transition technical verification, and present the concrete
 DoD packet. No release, installation, merge, cleanup or human completion is inferred.
+
+### Native completion — 2026-12-15T13:16:01.929312+00:00
+
+The human QC decision was recorded at 2026-12-15T13:10:53.970241+00:00.
+The initial signing attempt stopped at the native committed-delivery guard; source and
+accepted artifacts were then committed as 7ec4688. The existing human decision was
+reused without changing its timestamp. The independent DoD receipt was signed and its
+signature/current digest verified before native VERIFIED -> DONE. No waiver was used.
+The signed s08 SHA-256 is 494702cfdb5896e530a288f7ea616e0ceda38c493c9adf94225bff8b35ad9e77.
+Preserve this host. All five ACs and T1-T4 are complete. Retain this branch/worktree;
+integration, release, installation and cleanup remain separate. Parent M10 is still PARTIAL.

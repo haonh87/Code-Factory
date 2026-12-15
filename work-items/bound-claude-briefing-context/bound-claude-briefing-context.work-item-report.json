@@ -1,6 +1,6 @@
 {
   "materialization_status": "READY",
-  "protocol_status": "VERIFIED",
+  "protocol_status": "DONE",
   "decision_owner": "agent",
   "protocol_owner": "maintainer",
   "raw_request_summary": "Fix Claude SessionStart briefing over 10000 characters while preserving selected work item state blockers next actions and handoff. Keep direct CLI and silent checkpoints compatible; source repair with regression and native verification.",
@@ -77,12 +77,12 @@
   ],
   "change_strategy": "none",
   "change_id": "",
-  "handoff_target": "definition-of-done",
+  "handoff_target": "archive-lifecycle",
   "required_actions": [
     {
-      "id": "se:0e9b7b2491f7dcd8f37b0b7e8cc4b83b91bab42a4f20d9078c839d66d86c8260",
+      "id": "se:f485833a045abd1e0c9db5fb66b19e0da0f4815a6dbb48b51b347f40130c7ac0",
       "kind": "workflow_followup",
-      "text": "Collect DoD evidence and close the work item when ready."
+      "text": "Archive the work item when all downstream lifecycle actions are complete."
     }
   ],
   "blockers": [],
@@ -102,7 +102,8 @@
     "WORK_ITEM_APPROVED",
     "READINESS_BUNDLE_APPROVED",
     "WORK_ITEM_ACTIVATED",
-    "VERIFICATION_CONFIRMED"
+    "VERIFICATION_CONFIRMED",
+    "DONE_CONFIRMED"
   ],
   "review_required": true,
   "approval_status": "APPROVED",
@@ -172,6 +173,14 @@
       "from_status": "ACTIVE",
       "to_status": "VERIFIED",
       "note": "Five frozen ACs technically verified; 37 lifecycle tests and pack audit pass. Human QC DoD remains pending."
+    },
+    {
+      "timestamp": "2026-12-15T13:14:21.571Z",
+      "action": "close",
+      "actor": "coordinator",
+      "from_status": "VERIFIED",
+      "to_status": "DONE",
+      "note": "Human QC DoD signature and exact host digest verified; source committed at 7ec4688. Five ACs and 37 lifecycle tests pass; no release/install/merge."
     }
   ],
   "resolved_state_history": [
