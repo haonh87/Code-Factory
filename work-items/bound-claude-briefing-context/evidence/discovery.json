@@ -1,0 +1,1680 @@
+{
+  "observed_at": "2026-12-14T02:50:13.158023+00:00",
+  "scope": "Read-only installed discovery, project instruction composition and deterministic hook transport; no live model session or install.",
+  "roots": {
+    "checkout": "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory",
+    "audit_owner": "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.claude/worktrees/code-factory-holistic-audit-remediation",
+    "source_reference": "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/correct-readme-publication-status"
+  },
+  "preservation_baseline": [
+    {
+      "path": "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.claude/worktrees/code-factory-holistic-audit-remediation/docs/audits/code-factory-holistic-coverage-matrix.md",
+      "exists": true,
+      "bytes": 64364,
+      "sha256": "0146a7b47d161d9f9fa4b02e87347c34d3a6256515310df86d49922b754eaca3"
+    },
+    {
+      "path": "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.claude/worktrees/code-factory-holistic-audit-remediation/docs/audits/code-factory-holistic-finding-disposition.md",
+      "exists": true,
+      "bytes": 147242,
+      "sha256": "e9ab759bbec1ed783cef23dd550184872f33ebae246282ad421f9b3b4d906248"
+    },
+    {
+      "path": "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.claude/worktrees/code-factory-holistic-audit-remediation/docs/audits/code-factory-holistic-inventory.json",
+      "exists": true,
+      "bytes": 425035,
+      "sha256": "13ba3b0bb3c5f75bbf3f15bcd5c27d17e6bac4ac315751ee0ba3b4cf23cf5772"
+    },
+    {
+      "path": "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.claude/worktrees/code-factory-holistic-audit-remediation/docs/audits/code-factory-holistic-language-review.md",
+      "exists": true,
+      "bytes": 85760,
+      "sha256": "703b688617e6d84702fca3f7ca174caefea33b91f93ad49609c75fb4d879f805"
+    },
+    {
+      "path": "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.claude/worktrees/code-factory-holistic-audit-remediation/docs/audits/code-factory-holistic-legacy-document-classification.md",
+      "exists": true,
+      "bytes": 65774,
+      "sha256": "ca61069c07afbb01ebe3d88a3bfd84fcd05740f0b05bb88e8687dc4fda8d05fc"
+    },
+    {
+      "path": "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.claude/worktrees/code-factory-holistic-audit-remediation/docs/audits/code-factory-holistic-workflow-skill-remediation-plan.md",
+      "exists": true,
+      "bytes": 25431,
+      "sha256": "e9f84613af3ca7b5788ad3d948f56f5c8650fc7d9fbc463076950435d75b7a8d"
+    },
+    {
+      "path": "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.claude/worktrees/code-factory-holistic-audit-remediation/docs/audits/code-factory-holistic-workflow-skill-remediation-plan.vi.md",
+      "exists": true,
+      "bytes": 13393,
+      "sha256": "522a9fe46aef0dbd9cc3067ccdca15664abb65f24d4334495e766b10963542fc"
+    },
+    {
+      "path": "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.claude/worktrees/code-factory-holistic-audit-remediation/work-items/code-factory-holistic-audit-remediation/code-factory-holistic-audit-remediation.s01.restate.md",
+      "exists": true,
+      "bytes": 36500,
+      "sha256": "b4ee3795827e24552ef35ee288aa3f4476186176b9c7587a3e4b6a34288eeb31"
+    },
+    {
+      "path": "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.claude/worktrees/code-factory-holistic-audit-remediation/work-items/code-factory-holistic-audit-remediation/code-factory-holistic-audit-remediation.s02.business-goal.md",
+      "exists": true,
+      "bytes": 17373,
+      "sha256": "4c047f0c15f9b895baa6b1a5f2e4b52dd9bb3f8bad0bf1eafd900269aded1181"
+    },
+    {
+      "path": "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.claude/worktrees/code-factory-holistic-audit-remediation/work-items/code-factory-holistic-audit-remediation/code-factory-holistic-audit-remediation.s03.open-questions.md",
+      "exists": true,
+      "bytes": 26184,
+      "sha256": "9402538f7049896970cb86f2d242d23e8b2967b59507a5d60d9c99d84c19b804"
+    },
+    {
+      "path": "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.claude/worktrees/code-factory-holistic-audit-remediation/work-items/code-factory-holistic-audit-remediation/code-factory-holistic-audit-remediation.s04.acceptance-criteria.md",
+      "exists": true,
+      "bytes": 23319,
+      "sha256": "41078181e9b0e8186c900b8d1908ca9f52820d6b763b37467681325edc389f29"
+    },
+    {
+      "path": "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.claude/worktrees/code-factory-holistic-audit-remediation/work-items/code-factory-holistic-audit-remediation/code-factory-holistic-audit-remediation.s05.technical-approach.md",
+      "exists": true,
+      "bytes": 22690,
+      "sha256": "10b4015018013eebc9a623c5651148f3b4e648c46717f83b1c401b1df2048f8b"
+    },
+    {
+      "path": "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.claude/worktrees/code-factory-holistic-audit-remediation/work-items/code-factory-holistic-audit-remediation/code-factory-holistic-audit-remediation.s06.task-breakdown.md",
+      "exists": true,
+      "bytes": 38106,
+      "sha256": "5e27d9630ad5d502709069103f5deb22952604b30ab52115c5a03917ad9b4bb5"
+    },
+    {
+      "path": "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.claude/worktrees/code-factory-holistic-audit-remediation/work-items/code-factory-holistic-audit-remediation/code-factory-holistic-audit-remediation.s07.implementation.md",
+      "exists": true,
+      "bytes": 320878,
+      "sha256": "95e124fe97113d1eaed1b46f192a4d550d7ac941adb95306d57780ad2407fd15"
+    },
+    {
+      "path": "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.claude/worktrees/code-factory-holistic-audit-remediation/work-items/code-factory-holistic-audit-remediation/code-factory-holistic-audit-remediation.s08.verification.md",
+      "exists": true,
+      "bytes": 3410,
+      "sha256": "18359a8680a722ada1587c7f6442d3751fb81d63f011d8a1919ef09e41c5ee1f"
+    }
+  ],
+  "identities": {
+    "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory": "d90a6d8c0655cc2d57e0545ca2a672bb0cc281dd",
+    "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.claude/worktrees/code-factory-holistic-audit-remediation": "834f531799701d74ce967a8e88d1143ac9dbe343",
+    "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/correct-readme-publication-status": "892521e7cf688ca2f4e81aa194cfb18f6717d8a5"
+  },
+  "cached_origin_main": "d69c318afc2944e599ed056052e779a4cd529910",
+  "versions": {
+    "node": {
+      "command": [
+        "node",
+        "--version"
+      ],
+      "cwd": "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory",
+      "exit_code": 0,
+      "stdout": "v26.5.0\n",
+      "stderr": ""
+    },
+    "codex": {
+      "command": [
+        "codex",
+        "--version"
+      ],
+      "cwd": "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory",
+      "exit_code": 0,
+      "stdout": "codex-cli 0.177.1\n",
+      "stderr": "WARNING: proceeding, even though we could not create PATH aliases: Operation not permitted (os error 1)\n"
+    },
+    "claude": {
+      "command": [
+        "claude",
+        "--version"
+      ],
+      "cwd": "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory",
+      "exit_code": 0,
+      "stdout": "2.1.346 (Claude Code)\n",
+      "stderr": ""
+    }
+  },
+  "archive": {
+    "path": "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/a5-release-candidate/.release-candidate/v2.11.0/workflow-bundle-2.11.0.tgz",
+    "exists": true,
+    "bytes": 1675281,
+    "sha256": "3ecf6accad18179d1ec1bfecf396aaff45bba836c9d10a09075b733cf973206e"
+  },
+  "harnesses": {
+    "codex": {
+      "state_ref": {
+        "path": "/Users/haonguyen87/.codex/.codex-workflow-bundle.install-state.json",
+        "exists": true,
+        "bytes": 3059,
+        "sha256": "bc0b1099eb675b08a403cb211b485809c14f146c428a8eab9f0ed0bb0f559d48"
+      },
+      "version": "2.11.0",
+      "updated_at": "2026-12-09T03:31:55.087Z",
+      "scope": "both",
+      "managed_count": 48,
+      "skills": [
+        {
+          "path": "/Users/haonguyen87/.codex/skills/architecture-modeling/SKILL.md",
+          "exists": true,
+          "bytes": 7915,
+          "sha256": "93f220aea0e0190aadaba79371a48d0dc339a4d63ddcc38d543d36538930aa2c",
+          "expected_name": "architecture-modeling",
+          "frontmatter_name": "architecture-modeling",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.codex/skills/artifact-governance/SKILL.md",
+          "exists": true,
+          "bytes": 7909,
+          "sha256": "8e24ac94092fab8d89936c4a814084855e5bf5060855b2cddf60de5ddc06db5e",
+          "expected_name": "artifact-governance",
+          "frontmatter_name": "artifact-governance",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.codex/skills/brainstorming/SKILL.md",
+          "exists": true,
+          "bytes": 6212,
+          "sha256": "84726c2e8b069279ec1ebe4314453573fa6090bfe7e6c9b4383bb97bf9bf74e2",
+          "expected_name": "brainstorming",
+          "frontmatter_name": "brainstorming",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.codex/skills/branch-finish-discipline/SKILL.md",
+          "exists": true,
+          "bytes": 4626,
+          "sha256": "eafd94202b9659121ac5b4d5075f805f6c443de0364ea6d6164c75b817e49695",
+          "expected_name": "branch-finish-discipline",
+          "frontmatter_name": "branch-finish-discipline",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.codex/skills/bug-triage/SKILL.md",
+          "exists": true,
+          "bytes": 8584,
+          "sha256": "41b52fcb1cca1ef424e5f0c5d062eb39665957a94f9e3e242392af41237bf88e",
+          "expected_name": "bug-triage",
+          "frontmatter_name": "bug-triage",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.codex/skills/ci-cd-release/SKILL.md",
+          "exists": true,
+          "bytes": 4330,
+          "sha256": "cafda5b5432d6171e96c4e149a81047e8b68fc74e698a75271b9541d2caea845",
+          "expected_name": "ci-cd-release",
+          "frontmatter_name": "ci-cd-release",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.codex/skills/code-scan-review/SKILL.md",
+          "exists": true,
+          "bytes": 13106,
+          "sha256": "485cbf7af35a7dbe9c688ce66a1c525d66533f0f310ee6b0cc2b5b1fb5247c14",
+          "expected_name": "code-scan-review",
+          "frontmatter_name": "code-scan-review",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.codex/skills/codex-workflow-chain/SKILL.md",
+          "exists": true,
+          "bytes": 35034,
+          "sha256": "7c8fcbc4aecef079727428998fd6cc565c218092403543436751e888daa4135f",
+          "expected_name": "codex-workflow-chain",
+          "frontmatter_name": "codex-workflow-chain",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.codex/skills/containerization-packaging/SKILL.md",
+          "exists": true,
+          "bytes": 4845,
+          "sha256": "d0d2174ce37b500c245f720ecee39c8b83f5d85abfb3634581886594bff7c446",
+          "expected_name": "containerization-packaging",
+          "frontmatter_name": "containerization-packaging",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.codex/skills/database-change-review/SKILL.md",
+          "exists": true,
+          "bytes": 5695,
+          "sha256": "85dfbff144c1d767f3e2ef00e3a03723e240810993b4885948c35854191ff486",
+          "expected_name": "database-change-review",
+          "frontmatter_name": "database-change-review",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.codex/skills/database-design/SKILL.md",
+          "exists": true,
+          "bytes": 6159,
+          "sha256": "3994394bcb9f920c3b8434e351e6c18a249b93325a8575a3ed405af1c2fc3a00",
+          "expected_name": "database-design",
+          "frontmatter_name": "database-design",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.codex/skills/definition-of-done-gate/SKILL.md",
+          "exists": true,
+          "bytes": 5106,
+          "sha256": "26eb47d491b41de01a3b8ac66872770e7688836da58db9e5ed4c2dd2ccff3361",
+          "expected_name": "definition-of-done-gate",
+          "frontmatter_name": "definition-of-done-gate",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.codex/skills/definition-of-ready-gate/SKILL.md",
+          "exists": true,
+          "bytes": 3904,
+          "sha256": "ce6f3a3fac532a36228697e3e3706942f3c679ab081e2ca55d072c7f8f49ddb0",
+          "expected_name": "definition-of-ready-gate",
+          "frontmatter_name": "definition-of-ready-gate",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.codex/skills/delegation-discipline/SKILL.md",
+          "exists": true,
+          "bytes": 4933,
+          "sha256": "4ce21c72461e59139017c06b29aabbfd381f211da50e9d4a1f0617b7dbdadada",
+          "expected_name": "delegation-discipline",
+          "frontmatter_name": "delegation-discipline",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.codex/skills/deployment-devops/SKILL.md",
+          "exists": true,
+          "bytes": 6572,
+          "sha256": "370075c9c007856fef51dc5b8673b563535274d856ff1fa63a57e28c81ca8045",
+          "expected_name": "deployment-devops",
+          "frontmatter_name": "deployment-devops",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.codex/skills/diagram-design-presentation-adapter/SKILL.md",
+          "exists": true,
+          "bytes": 2378,
+          "sha256": "a3a9f496d2d7c7471ca29d46599ccfe8c6f1331de2123d70071571b61f4da55a",
+          "expected_name": "diagram-design-presentation-adapter",
+          "frontmatter_name": "diagram-design-presentation-adapter",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.codex/skills/domain-architecture/SKILL.md",
+          "exists": true,
+          "bytes": 7220,
+          "sha256": "1d233c42bd084b817f1aab84233cdb9348eb723c5b937fb5bdd6a0b54b247fe2",
+          "expected_name": "domain-architecture",
+          "frontmatter_name": "domain-architecture",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.codex/skills/evidence-handoff/SKILL.md",
+          "exists": true,
+          "bytes": 7839,
+          "sha256": "cef6841e95738c8b769f6761fb56a292b52269be273050b66cb430970c3f7171",
+          "expected_name": "evidence-handoff",
+          "frontmatter_name": "evidence-handoff",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.codex/skills/frontend-architecture/SKILL.md",
+          "exists": true,
+          "bytes": 8415,
+          "sha256": "b323601d7b303162242e5e50b56ee5c087aa3d1c18442f08ef40bdfd1150659c",
+          "expected_name": "frontend-architecture",
+          "frontmatter_name": "frontend-architecture",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.codex/skills/frontend-experience-design/SKILL.md",
+          "exists": true,
+          "bytes": 8436,
+          "sha256": "e83d7bba200efc57de2d4ffb8ac87781746c2ae5759ba89553fa827552965650",
+          "expected_name": "frontend-experience-design",
+          "frontmatter_name": "frontend-experience-design",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.codex/skills/frontend-quality-review/SKILL.md",
+          "exists": true,
+          "bytes": 8641,
+          "sha256": "17bb0e95368ef363fb887d46ec0b078f14cdabd045c5d860ee9619d232e0c174",
+          "expected_name": "frontend-quality-review",
+          "frontmatter_name": "frontend-quality-review",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.codex/skills/goal-griller/SKILL.md",
+          "exists": true,
+          "bytes": 5253,
+          "sha256": "74bbcb57f9d3ebe3ca39f5f500b02724326963f3bb08a1ab957ab858f874db20",
+          "expected_name": "goal-griller",
+          "frontmatter_name": "goal-griller",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.codex/skills/implementation/SKILL.md",
+          "exists": true,
+          "bytes": 8003,
+          "sha256": "56c3da03a8d905fac477366eb6175fdf51c399811c1213602baaba535c808983",
+          "expected_name": "implementation",
+          "frontmatter_name": "implementation",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.codex/skills/input-readiness-assessor/SKILL.md",
+          "exists": true,
+          "bytes": 3820,
+          "sha256": "5c26a0545ab607c5e634f5c5944cb0b5bf92f7369540112b523ff4052ee62ba3",
+          "expected_name": "input-readiness-assessor",
+          "frontmatter_name": "input-readiness-assessor",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.codex/skills/json-canvas/SKILL.md",
+          "exists": true,
+          "bytes": 8286,
+          "sha256": "3cc9b74a22e804145004c4106be44327f340efcd6cedef7d6031d3485ab08406",
+          "expected_name": "json-canvas",
+          "frontmatter_name": "json-canvas",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.codex/skills/karpathy-coding-discipline/SKILL.md",
+          "exists": true,
+          "bytes": 5016,
+          "sha256": "8a7d314f276c7d47d8920269959625412c59de9d05b677b30c10c497bce180ca",
+          "expected_name": "karpathy-coding-discipline",
+          "frontmatter_name": "karpathy-coding-discipline",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.codex/skills/log-investigation/SKILL.md",
+          "exists": true,
+          "bytes": 8397,
+          "sha256": "a0876f75bea54c06f28d1d04c5c0225205fb62ba0e940c6a2241ff8cfa35c3d8",
+          "expected_name": "log-investigation",
+          "frontmatter_name": "log-investigation",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.codex/skills/metric-correlation/SKILL.md",
+          "exists": true,
+          "bytes": 7902,
+          "sha256": "ff286b91ffcbe26fd7ee77b8bb33d2f8a291729f74986025dd7d729001ccaa70",
+          "expected_name": "metric-correlation",
+          "frontmatter_name": "metric-correlation",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.codex/skills/notebooklm/SKILL.md",
+          "exists": true,
+          "bytes": 5216,
+          "sha256": "0353c7cd6b78eba50187cf53abb5d38ee071fcdac9a1c327b22d5ff5487b2961",
+          "expected_name": "notebooklm",
+          "frontmatter_name": "notebooklm",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.codex/skills/obsidian-bases/SKILL.md",
+          "exists": true,
+          "bytes": 8747,
+          "sha256": "3f7722ad1fc4c956e17ae9b5369488c826bbdb8a9bc2f9f245d2b45e2bd94d00",
+          "expected_name": "obsidian-bases",
+          "frontmatter_name": "obsidian-bases",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.codex/skills/obsidian-markdown/SKILL.md",
+          "exists": true,
+          "bytes": 8586,
+          "sha256": "8cea8e83c2503e0438cf5216ce28a6a1a85c86cb97be5788e965cc5ccf6d8d74",
+          "expected_name": "obsidian-markdown",
+          "frontmatter_name": "obsidian-markdown",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.codex/skills/platform-runtime-deployment/SKILL.md",
+          "exists": true,
+          "bytes": 4316,
+          "sha256": "5d0760ec314b9c36ed27864e0ff59da70b1838e3a0d317d3aa9f0898c6c21722",
+          "expected_name": "platform-runtime-deployment",
+          "frontmatter_name": "platform-runtime-deployment",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.codex/skills/product-thinking/SKILL.md",
+          "exists": true,
+          "bytes": 4267,
+          "sha256": "6385f2a8a0a7ec9c54e7d0ae8c8c6195c35659490e962cb60f0920f59fcf1dd2",
+          "expected_name": "product-thinking",
+          "frontmatter_name": "product-thinking",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.codex/skills/react-best-practices-review/SKILL.md",
+          "exists": true,
+          "bytes": 9187,
+          "sha256": "b60c8efa040cff20827a7b0ca7fb70bb4a3678d476920af411c4d45624aebf14",
+          "expected_name": "react-best-practices-review",
+          "frontmatter_name": "react-best-practices-review",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.codex/skills/react-web-implementation/SKILL.md",
+          "exists": true,
+          "bytes": 7509,
+          "sha256": "cc6bee990e2d018112a945d15fb019a5ca5a7a8963a559e1c12707878187a08a",
+          "expected_name": "react-web-implementation",
+          "frontmatter_name": "react-web-implementation",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.codex/skills/requirement-analysis/SKILL.md",
+          "exists": true,
+          "bytes": 8681,
+          "sha256": "02ab6ad6babddb7ac8f21bc5313ddc7f796c6dcf15627c19c72cbc1fdc1cfecb",
+          "expected_name": "requirement-analysis",
+          "frontmatter_name": "requirement-analysis",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.codex/skills/review-discipline/SKILL.md",
+          "exists": true,
+          "bytes": 6565,
+          "sha256": "e777791d9a8567e51a42a339c1ac2cc1e7d9399bf6a8c971d7ac8f53041bd23f",
+          "expected_name": "review-discipline",
+          "frontmatter_name": "review-discipline",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.codex/skills/root-cause-analysis/SKILL.md",
+          "exists": true,
+          "bytes": 8123,
+          "sha256": "77f96d95f36df0af6a2d1bc5ef13a4624352b34a374b9f0789b57761e809111d",
+          "expected_name": "root-cause-analysis",
+          "frontmatter_name": "root-cause-analysis",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.codex/skills/sa/SKILL.md",
+          "exists": true,
+          "bytes": 15086,
+          "sha256": "919e43e6135004ad1fac14fd374d88b7ae34343f248c98c8fa11d783179976b6",
+          "expected_name": "sa",
+          "frontmatter_name": "sa",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.codex/skills/step-goal-auditor/SKILL.md",
+          "exists": true,
+          "bytes": 3983,
+          "sha256": "41f09b10a788a84de8a880b9532b5d6bf8a7c8199055fe6a05275b1ace1f3ad4",
+          "expected_name": "step-goal-auditor",
+          "frontmatter_name": "step-goal-auditor",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.codex/skills/step-goal-contract/SKILL.md",
+          "exists": true,
+          "bytes": 4252,
+          "sha256": "a36116d5f2d05b439c676b728799c88416f6219c85f1ed2e38dd5149b17548af",
+          "expected_name": "step-goal-contract",
+          "frontmatter_name": "step-goal-contract",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.codex/skills/system-design/SKILL.md",
+          "exists": true,
+          "bytes": 7904,
+          "sha256": "c5d6dd213e11b346c0ab06febdfce9aa2aae08bbbf4c2b6501e1425e2d14e457",
+          "expected_name": "system-design",
+          "frontmatter_name": "system-design",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.codex/skills/ta/SKILL.md",
+          "exists": true,
+          "bytes": 14659,
+          "sha256": "e103da77dc877796c834474208ac967c02579695b79d305cef434b1e9e7c35bf",
+          "expected_name": "ta",
+          "frontmatter_name": "ta",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.codex/skills/task-breakdown-planner/SKILL.md",
+          "exists": true,
+          "bytes": 8266,
+          "sha256": "0d03b0b1b39dc47fedf5006a0f7446516072a77be747e5a4f32970d9f52a00ef",
+          "expected_name": "task-breakdown-planner",
+          "frontmatter_name": "task-breakdown-planner",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.codex/skills/testing/SKILL.md",
+          "exists": true,
+          "bytes": 11862,
+          "sha256": "0a2f3e016025f8400586d7af311b06a6d1881a88acc5c2fb81827ecf03e17cfa",
+          "expected_name": "testing",
+          "frontmatter_name": "testing",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.codex/skills/workflow-governance-router/SKILL.md",
+          "exists": true,
+          "bytes": 11195,
+          "sha256": "400661cac92f7cbc76f3293ca550f77849a689b342f7912246ebc75d690cc625",
+          "expected_name": "workflow-governance-router",
+          "frontmatter_name": "workflow-governance-router",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.codex/skills/workflow-pack-audit/SKILL.md",
+          "exists": true,
+          "bytes": 4808,
+          "sha256": "0e21d589cd296ef3bf70622f849f29b8bc795e207fabcd371a3ff5d0fbfb484f",
+          "expected_name": "workflow-pack-audit",
+          "frontmatter_name": "workflow-pack-audit",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.codex/skills/worktree-discipline/SKILL.md",
+          "exists": true,
+          "bytes": 5794,
+          "sha256": "dbd1977b60cee0788c7672ac2bfc6a2eb0c2715b0a26874faaac700488352e83",
+          "expected_name": "worktree-discipline",
+          "frontmatter_name": "worktree-discipline",
+          "description_present": true,
+          "disable_model_invocation": false
+        }
+      ],
+      "archive_skill_file_count": 427,
+      "archive_skill_mismatches": [],
+      "policy": {
+        "path": "/Users/haonguyen87/.codex/code-factory/policy.md",
+        "exists": true,
+        "bytes": 47893,
+        "sha256": "f7ec39b3a3575b624e5d6fb54d27c9909c9fd8568ccea8a16a1dc5f689153c19"
+      },
+      "policy_archive_member": "package/runtime/codex/AGENTS.global.md",
+      "policy_matches_archive": true,
+      "support_policy": {
+        "path": "/Users/haonguyen87/.codex/policies/codex/workflow-artifact-naming.md",
+        "exists": true,
+        "bytes": 5169,
+        "sha256": "76878225fe139b9f3b9448f021fe58788469e7271595a6072bdca62954cc7479",
+        "matches_archive": true
+      },
+      "instruction": {
+        "path": "/Users/haonguyen87/.codex/AGENTS.md",
+        "exists": true,
+        "bytes": 1534,
+        "sha256": "fbdfddf4047d4520e50994ce1c0f236be8417afc5dbd701d07bc8da8cf510b90"
+      },
+      "instruction_policy_pointer_exists": true,
+      "live_discovery": "All 48 managed names are present in the current Codex session skill catalog supplied by the harness."
+    },
+    "claude": {
+      "state_ref": {
+        "path": "/Users/haonguyen87/.claude/.claude-workflow-bundle.install-state.json",
+        "exists": true,
+        "bytes": 3063,
+        "sha256": "c3e2fe3c868daa45de42331b9885a0c244cfdc2e13db04dbaccba74e86500c90"
+      },
+      "version": "2.11.0",
+      "updated_at": "2026-12-09T03:31:55.272Z",
+      "scope": "both",
+      "managed_count": 48,
+      "skills": [
+        {
+          "path": "/Users/haonguyen87/.claude/skills/architecture-modeling/SKILL.md",
+          "exists": true,
+          "bytes": 7915,
+          "sha256": "93f220aea0e0190aadaba79371a48d0dc339a4d63ddcc38d543d36538930aa2c",
+          "expected_name": "architecture-modeling",
+          "frontmatter_name": "architecture-modeling",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.claude/skills/artifact-governance/SKILL.md",
+          "exists": true,
+          "bytes": 7909,
+          "sha256": "8e24ac94092fab8d89936c4a814084855e5bf5060855b2cddf60de5ddc06db5e",
+          "expected_name": "artifact-governance",
+          "frontmatter_name": "artifact-governance",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.claude/skills/brainstorming/SKILL.md",
+          "exists": true,
+          "bytes": 6212,
+          "sha256": "84726c2e8b069279ec1ebe4314453573fa6090bfe7e6c9b4383bb97bf9bf74e2",
+          "expected_name": "brainstorming",
+          "frontmatter_name": "brainstorming",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.claude/skills/branch-finish-discipline/SKILL.md",
+          "exists": true,
+          "bytes": 4626,
+          "sha256": "eafd94202b9659121ac5b4d5075f805f6c443de0364ea6d6164c75b817e49695",
+          "expected_name": "branch-finish-discipline",
+          "frontmatter_name": "branch-finish-discipline",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.claude/skills/bug-triage/SKILL.md",
+          "exists": true,
+          "bytes": 8584,
+          "sha256": "41b52fcb1cca1ef424e5f0c5d062eb39665957a94f9e3e242392af41237bf88e",
+          "expected_name": "bug-triage",
+          "frontmatter_name": "bug-triage",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.claude/skills/ci-cd-release/SKILL.md",
+          "exists": true,
+          "bytes": 4330,
+          "sha256": "cafda5b5432d6171e96c4e149a81047e8b68fc74e698a75271b9541d2caea845",
+          "expected_name": "ci-cd-release",
+          "frontmatter_name": "ci-cd-release",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.claude/skills/code-scan-review/SKILL.md",
+          "exists": true,
+          "bytes": 13106,
+          "sha256": "485cbf7af35a7dbe9c688ce66a1c525d66533f0f310ee6b0cc2b5b1fb5247c14",
+          "expected_name": "code-scan-review",
+          "frontmatter_name": "code-scan-review",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.claude/skills/codex-workflow-chain/SKILL.md",
+          "exists": true,
+          "bytes": 35034,
+          "sha256": "7c8fcbc4aecef079727428998fd6cc565c218092403543436751e888daa4135f",
+          "expected_name": "codex-workflow-chain",
+          "frontmatter_name": "codex-workflow-chain",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.claude/skills/containerization-packaging/SKILL.md",
+          "exists": true,
+          "bytes": 4845,
+          "sha256": "d0d2174ce37b500c245f720ecee39c8b83f5d85abfb3634581886594bff7c446",
+          "expected_name": "containerization-packaging",
+          "frontmatter_name": "containerization-packaging",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.claude/skills/database-change-review/SKILL.md",
+          "exists": true,
+          "bytes": 5695,
+          "sha256": "85dfbff144c1d767f3e2ef00e3a03723e240810993b4885948c35854191ff486",
+          "expected_name": "database-change-review",
+          "frontmatter_name": "database-change-review",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.claude/skills/database-design/SKILL.md",
+          "exists": true,
+          "bytes": 6159,
+          "sha256": "3994394bcb9f920c3b8434e351e6c18a249b93325a8575a3ed405af1c2fc3a00",
+          "expected_name": "database-design",
+          "frontmatter_name": "database-design",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.claude/skills/definition-of-done-gate/SKILL.md",
+          "exists": true,
+          "bytes": 5106,
+          "sha256": "26eb47d491b41de01a3b8ac66872770e7688836da58db9e5ed4c2dd2ccff3361",
+          "expected_name": "definition-of-done-gate",
+          "frontmatter_name": "definition-of-done-gate",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.claude/skills/definition-of-ready-gate/SKILL.md",
+          "exists": true,
+          "bytes": 3904,
+          "sha256": "ce6f3a3fac532a36228697e3e3706942f3c679ab081e2ca55d072c7f8f49ddb0",
+          "expected_name": "definition-of-ready-gate",
+          "frontmatter_name": "definition-of-ready-gate",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.claude/skills/delegation-discipline/SKILL.md",
+          "exists": true,
+          "bytes": 4933,
+          "sha256": "4ce21c72461e59139017c06b29aabbfd381f211da50e9d4a1f0617b7dbdadada",
+          "expected_name": "delegation-discipline",
+          "frontmatter_name": "delegation-discipline",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.claude/skills/deployment-devops/SKILL.md",
+          "exists": true,
+          "bytes": 6572,
+          "sha256": "370075c9c007856fef51dc5b8673b563535274d856ff1fa63a57e28c81ca8045",
+          "expected_name": "deployment-devops",
+          "frontmatter_name": "deployment-devops",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.claude/skills/diagram-design-presentation-adapter/SKILL.md",
+          "exists": true,
+          "bytes": 2378,
+          "sha256": "a3a9f496d2d7c7471ca29d46599ccfe8c6f1331de2123d70071571b61f4da55a",
+          "expected_name": "diagram-design-presentation-adapter",
+          "frontmatter_name": "diagram-design-presentation-adapter",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.claude/skills/domain-architecture/SKILL.md",
+          "exists": true,
+          "bytes": 7220,
+          "sha256": "1d233c42bd084b817f1aab84233cdb9348eb723c5b937fb5bdd6a0b54b247fe2",
+          "expected_name": "domain-architecture",
+          "frontmatter_name": "domain-architecture",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.claude/skills/evidence-handoff/SKILL.md",
+          "exists": true,
+          "bytes": 7839,
+          "sha256": "cef6841e95738c8b769f6761fb56a292b52269be273050b66cb430970c3f7171",
+          "expected_name": "evidence-handoff",
+          "frontmatter_name": "evidence-handoff",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.claude/skills/frontend-architecture/SKILL.md",
+          "exists": true,
+          "bytes": 8415,
+          "sha256": "b323601d7b303162242e5e50b56ee5c087aa3d1c18442f08ef40bdfd1150659c",
+          "expected_name": "frontend-architecture",
+          "frontmatter_name": "frontend-architecture",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.claude/skills/frontend-experience-design/SKILL.md",
+          "exists": true,
+          "bytes": 8436,
+          "sha256": "e83d7bba200efc57de2d4ffb8ac87781746c2ae5759ba89553fa827552965650",
+          "expected_name": "frontend-experience-design",
+          "frontmatter_name": "frontend-experience-design",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.claude/skills/frontend-quality-review/SKILL.md",
+          "exists": true,
+          "bytes": 8641,
+          "sha256": "17bb0e95368ef363fb887d46ec0b078f14cdabd045c5d860ee9619d232e0c174",
+          "expected_name": "frontend-quality-review",
+          "frontmatter_name": "frontend-quality-review",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.claude/skills/goal-griller/SKILL.md",
+          "exists": true,
+          "bytes": 5253,
+          "sha256": "74bbcb57f9d3ebe3ca39f5f500b02724326963f3bb08a1ab957ab858f874db20",
+          "expected_name": "goal-griller",
+          "frontmatter_name": "goal-griller",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.claude/skills/implementation/SKILL.md",
+          "exists": true,
+          "bytes": 8003,
+          "sha256": "56c3da03a8d905fac477366eb6175fdf51c399811c1213602baaba535c808983",
+          "expected_name": "implementation",
+          "frontmatter_name": "implementation",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.claude/skills/input-readiness-assessor/SKILL.md",
+          "exists": true,
+          "bytes": 3820,
+          "sha256": "5c26a0545ab607c5e634f5c5944cb0b5bf92f7369540112b523ff4052ee62ba3",
+          "expected_name": "input-readiness-assessor",
+          "frontmatter_name": "input-readiness-assessor",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.claude/skills/json-canvas/SKILL.md",
+          "exists": true,
+          "bytes": 8286,
+          "sha256": "3cc9b74a22e804145004c4106be44327f340efcd6cedef7d6031d3485ab08406",
+          "expected_name": "json-canvas",
+          "frontmatter_name": "json-canvas",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.claude/skills/karpathy-coding-discipline/SKILL.md",
+          "exists": true,
+          "bytes": 5016,
+          "sha256": "8a7d314f276c7d47d8920269959625412c59de9d05b677b30c10c497bce180ca",
+          "expected_name": "karpathy-coding-discipline",
+          "frontmatter_name": "karpathy-coding-discipline",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.claude/skills/log-investigation/SKILL.md",
+          "exists": true,
+          "bytes": 8397,
+          "sha256": "a0876f75bea54c06f28d1d04c5c0225205fb62ba0e940c6a2241ff8cfa35c3d8",
+          "expected_name": "log-investigation",
+          "frontmatter_name": "log-investigation",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.claude/skills/metric-correlation/SKILL.md",
+          "exists": true,
+          "bytes": 7902,
+          "sha256": "ff286b91ffcbe26fd7ee77b8bb33d2f8a291729f74986025dd7d729001ccaa70",
+          "expected_name": "metric-correlation",
+          "frontmatter_name": "metric-correlation",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.claude/skills/notebooklm/SKILL.md",
+          "exists": true,
+          "bytes": 5216,
+          "sha256": "0353c7cd6b78eba50187cf53abb5d38ee071fcdac9a1c327b22d5ff5487b2961",
+          "expected_name": "notebooklm",
+          "frontmatter_name": "notebooklm",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.claude/skills/obsidian-bases/SKILL.md",
+          "exists": true,
+          "bytes": 8747,
+          "sha256": "3f7722ad1fc4c956e17ae9b5369488c826bbdb8a9bc2f9f245d2b45e2bd94d00",
+          "expected_name": "obsidian-bases",
+          "frontmatter_name": "obsidian-bases",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.claude/skills/obsidian-markdown/SKILL.md",
+          "exists": true,
+          "bytes": 8586,
+          "sha256": "8cea8e83c2503e0438cf5216ce28a6a1a85c86cb97be5788e965cc5ccf6d8d74",
+          "expected_name": "obsidian-markdown",
+          "frontmatter_name": "obsidian-markdown",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.claude/skills/platform-runtime-deployment/SKILL.md",
+          "exists": true,
+          "bytes": 4316,
+          "sha256": "5d0760ec314b9c36ed27864e0ff59da70b1838e3a0d317d3aa9f0898c6c21722",
+          "expected_name": "platform-runtime-deployment",
+          "frontmatter_name": "platform-runtime-deployment",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.claude/skills/product-thinking/SKILL.md",
+          "exists": true,
+          "bytes": 4267,
+          "sha256": "6385f2a8a0a7ec9c54e7d0ae8c8c6195c35659490e962cb60f0920f59fcf1dd2",
+          "expected_name": "product-thinking",
+          "frontmatter_name": "product-thinking",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.claude/skills/react-best-practices-review/SKILL.md",
+          "exists": true,
+          "bytes": 9187,
+          "sha256": "b60c8efa040cff20827a7b0ca7fb70bb4a3678d476920af411c4d45624aebf14",
+          "expected_name": "react-best-practices-review",
+          "frontmatter_name": "react-best-practices-review",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.claude/skills/react-web-implementation/SKILL.md",
+          "exists": true,
+          "bytes": 7509,
+          "sha256": "cc6bee990e2d018112a945d15fb019a5ca5a7a8963a559e1c12707878187a08a",
+          "expected_name": "react-web-implementation",
+          "frontmatter_name": "react-web-implementation",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.claude/skills/requirement-analysis/SKILL.md",
+          "exists": true,
+          "bytes": 8681,
+          "sha256": "02ab6ad6babddb7ac8f21bc5313ddc7f796c6dcf15627c19c72cbc1fdc1cfecb",
+          "expected_name": "requirement-analysis",
+          "frontmatter_name": "requirement-analysis",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.claude/skills/review-discipline/SKILL.md",
+          "exists": true,
+          "bytes": 6565,
+          "sha256": "e777791d9a8567e51a42a339c1ac2cc1e7d9399bf6a8c971d7ac8f53041bd23f",
+          "expected_name": "review-discipline",
+          "frontmatter_name": "review-discipline",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.claude/skills/root-cause-analysis/SKILL.md",
+          "exists": true,
+          "bytes": 8123,
+          "sha256": "77f96d95f36df0af6a2d1bc5ef13a4624352b34a374b9f0789b57761e809111d",
+          "expected_name": "root-cause-analysis",
+          "frontmatter_name": "root-cause-analysis",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.claude/skills/sa/SKILL.md",
+          "exists": true,
+          "bytes": 15086,
+          "sha256": "919e43e6135004ad1fac14fd374d88b7ae34343f248c98c8fa11d783179976b6",
+          "expected_name": "sa",
+          "frontmatter_name": "sa",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.claude/skills/step-goal-auditor/SKILL.md",
+          "exists": true,
+          "bytes": 3983,
+          "sha256": "41f09b10a788a84de8a880b9532b5d6bf8a7c8199055fe6a05275b1ace1f3ad4",
+          "expected_name": "step-goal-auditor",
+          "frontmatter_name": "step-goal-auditor",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.claude/skills/step-goal-contract/SKILL.md",
+          "exists": true,
+          "bytes": 4252,
+          "sha256": "a36116d5f2d05b439c676b728799c88416f6219c85f1ed2e38dd5149b17548af",
+          "expected_name": "step-goal-contract",
+          "frontmatter_name": "step-goal-contract",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.claude/skills/system-design/SKILL.md",
+          "exists": true,
+          "bytes": 7904,
+          "sha256": "c5d6dd213e11b346c0ab06febdfce9aa2aae08bbbf4c2b6501e1425e2d14e457",
+          "expected_name": "system-design",
+          "frontmatter_name": "system-design",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.claude/skills/ta/SKILL.md",
+          "exists": true,
+          "bytes": 14659,
+          "sha256": "e103da77dc877796c834474208ac967c02579695b79d305cef434b1e9e7c35bf",
+          "expected_name": "ta",
+          "frontmatter_name": "ta",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.claude/skills/task-breakdown-planner/SKILL.md",
+          "exists": true,
+          "bytes": 8266,
+          "sha256": "0d03b0b1b39dc47fedf5006a0f7446516072a77be747e5a4f32970d9f52a00ef",
+          "expected_name": "task-breakdown-planner",
+          "frontmatter_name": "task-breakdown-planner",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.claude/skills/testing/SKILL.md",
+          "exists": true,
+          "bytes": 11862,
+          "sha256": "0a2f3e016025f8400586d7af311b06a6d1881a88acc5c2fb81827ecf03e17cfa",
+          "expected_name": "testing",
+          "frontmatter_name": "testing",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.claude/skills/workflow-governance-router/SKILL.md",
+          "exists": true,
+          "bytes": 11195,
+          "sha256": "400661cac92f7cbc76f3293ca550f77849a689b342f7912246ebc75d690cc625",
+          "expected_name": "workflow-governance-router",
+          "frontmatter_name": "workflow-governance-router",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.claude/skills/workflow-pack-audit/SKILL.md",
+          "exists": true,
+          "bytes": 4808,
+          "sha256": "0e21d589cd296ef3bf70622f849f29b8bc795e207fabcd371a3ff5d0fbfb484f",
+          "expected_name": "workflow-pack-audit",
+          "frontmatter_name": "workflow-pack-audit",
+          "description_present": true,
+          "disable_model_invocation": false
+        },
+        {
+          "path": "/Users/haonguyen87/.claude/skills/worktree-discipline/SKILL.md",
+          "exists": true,
+          "bytes": 5794,
+          "sha256": "dbd1977b60cee0788c7672ac2bfc6a2eb0c2715b0a26874faaac700488352e83",
+          "expected_name": "worktree-discipline",
+          "frontmatter_name": "worktree-discipline",
+          "description_present": true,
+          "disable_model_invocation": false
+        }
+      ],
+      "archive_skill_file_count": 427,
+      "archive_skill_mismatches": [],
+      "policy": {
+        "path": "/Users/haonguyen87/.claude/code-factory/policy.md",
+        "exists": true,
+        "bytes": 47893,
+        "sha256": "f7ec39b3a3575b624e5d6fb54d27c9909c9fd8568ccea8a16a1dc5f689153c19"
+      },
+      "policy_archive_member": "package/runtime/claude/AGENTS.global.md",
+      "policy_matches_archive": true,
+      "support_policy": {
+        "path": "/Users/haonguyen87/.claude/policies/codex/workflow-artifact-naming.md",
+        "exists": true,
+        "bytes": 5169,
+        "sha256": "76878225fe139b9f3b9448f021fe58788469e7271595a6072bdca62954cc7479",
+        "matches_archive": true
+      },
+      "instruction": {
+        "path": "/Users/haonguyen87/.claude/CLAUDE.md",
+        "exists": true,
+        "bytes": 373,
+        "sha256": "56b88abdbd709718ac402d032eb128f3c06221a0acf5465556b145f6a31003d1"
+      },
+      "instruction_policy_pointer_exists": true,
+      "live_discovery": "NOT_OBSERVED: filesystem/metadata evidence is not a live Claude /skills or /context observation."
+    }
+  },
+  "project_surfaces": [
+    {
+      "path": "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/AGENTS.md",
+      "exists": true,
+      "bytes": 1709,
+      "sha256": "80528a1700f36c9d00deb45117cdaf1c52da9b7b4c3993bcb5f631c3554c94b9"
+    },
+    {
+      "path": "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/CLAUDE.md",
+      "exists": true,
+      "bytes": 1715,
+      "sha256": "f1378f701460b0c6c3a31628c22e64131151d4e5b18a8c493d059a7237051502"
+    },
+    {
+      "path": "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.claude/CLAUDE.md",
+      "exists": true,
+      "bytes": 3406,
+      "sha256": "6f59132db755a4f763f064ed350b022c34702cd45b57917afd01114580747ffc"
+    },
+    {
+      "path": "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.codex/code-factory/policy.md",
+      "exists": true,
+      "bytes": 47893,
+      "sha256": "f7ec39b3a3575b624e5d6fb54d27c9909c9fd8568ccea8a16a1dc5f689153c19"
+    },
+    {
+      "path": "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.claude/code-factory/policy.md",
+      "exists": true,
+      "bytes": 47893,
+      "sha256": "f7ec39b3a3575b624e5d6fb54d27c9909c9fd8568ccea8a16a1dc5f689153c19"
+    },
+    {
+      "path": "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.codex/code-factory/context.cjs",
+      "exists": true,
+      "bytes": 11035,
+      "sha256": "1eac88f2c88dfe5780276dc63974d81b1442bab713891486beff9ab7eddce455"
+    },
+    {
+      "path": "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.claude/code-factory/context.cjs",
+      "exists": true,
+      "bytes": 11035,
+      "sha256": "1eac88f2c88dfe5780276dc63974d81b1442bab713891486beff9ab7eddce455"
+    },
+    {
+      "path": "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.claude/settings.json",
+      "exists": true,
+      "bytes": 2546,
+      "sha256": "e170cb3bfb91ec916e6258f2c7bdc84dcf223f42df3c74b85d519426449b2046"
+    }
+  ],
+  "local_skill_roots": [
+    {
+      "path": "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.claude/skills",
+      "exists": true,
+      "entries": []
+    },
+    {
+      "path": "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.codex/skills",
+      "exists": false,
+      "entries": []
+    },
+    {
+      "path": "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.agents/skills",
+      "exists": false,
+      "entries": []
+    },
+    {
+      "path": "/Users/haonguyen87/.agents/skills",
+      "exists": false,
+      "entries": []
+    }
+  ],
+  "settings": [
+    {
+      "path": "/Users/haonguyen87/.claude/settings.json",
+      "exists": true,
+      "bytes": 8571,
+      "sha256": "4ded8229c7a587416c3c2d626960ffe73ce0b50ca2736e2d632a8816f6f967da",
+      "disableAllHooks": false,
+      "skillOverrides": {},
+      "hook_counts": {
+        "SessionStart": 1,
+        "SessionEnd": 1
+      },
+      "external_commands": "Excluded from execution and artifact content; global hooks can have external side effects."
+    },
+    {
+      "path": "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.claude/settings.json",
+      "exists": true,
+      "bytes": 2546,
+      "sha256": "e170cb3bfb91ec916e6258f2c7bdc84dcf223f42df3c74b85d519426449b2046",
+      "disableAllHooks": false,
+      "skillOverrides": {},
+      "hook_counts": {
+        "SessionStart": 2,
+        "PreToolUse": 1,
+        "PostToolUse": 1,
+        "PreCompact": 2,
+        "Stop": 1,
+        "SessionEnd": 1
+      },
+      "project_hooks": {
+        "SessionStart": [
+          {
+            "matcher": "",
+            "hooks": [
+              {
+                "type": "command",
+                "command": "bash",
+                "args": [
+                  "${CLAUDE_PROJECT_DIR}/scripts/hooks/load-workflow-context.sh"
+                ],
+                "timeout": 10
+              }
+            ]
+          },
+          {
+            "matcher": "",
+            "hooks": [
+              {
+                "type": "command",
+                "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/code-factory/context.cjs\" --project-root \"${CLAUDE_PROJECT_DIR}\" --hook --event start",
+                "timeout": 10
+              }
+            ]
+          }
+        ],
+        "PreToolUse": [
+          {
+            "matcher": "Edit|Write",
+            "hooks": [
+              {
+                "type": "command",
+                "command": "bash",
+                "args": [
+                  "${CLAUDE_PROJECT_DIR}/scripts/hooks/tdd-enforce.sh"
+                ],
+                "timeout": 5
+              }
+            ]
+          }
+        ],
+        "PostToolUse": [
+          {
+            "matcher": "Edit|Write",
+            "hooks": [
+              {
+                "type": "command",
+                "command": "bash",
+                "args": [
+                  "${CLAUDE_PROJECT_DIR}/scripts/hooks/tdd-track-write.sh"
+                ],
+                "timeout": 5
+              }
+            ]
+          }
+        ],
+        "PreCompact": [
+          {
+            "matcher": "",
+            "hooks": [
+              {
+                "type": "command",
+                "command": "bash",
+                "args": [
+                  "${CLAUDE_PROJECT_DIR}/scripts/hooks/persist-context.sh"
+                ],
+                "timeout": 5
+              }
+            ]
+          },
+          {
+            "matcher": "",
+            "hooks": [
+              {
+                "type": "command",
+                "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/code-factory/context.cjs\" --project-root \"${CLAUDE_PROJECT_DIR}\" --hook --event checkpoint",
+                "timeout": 10
+              }
+            ]
+          }
+        ],
+        "Stop": [
+          {
+            "matcher": "",
+            "hooks": [
+              {
+                "type": "command",
+                "command": "bash",
+                "args": [
+                  "${CLAUDE_PROJECT_DIR}/scripts/hooks/tdd-track.sh"
+                ],
+                "timeout": 5
+              }
+            ]
+          }
+        ],
+        "SessionEnd": [
+          {
+            "matcher": "",
+            "hooks": [
+              {
+                "type": "command",
+                "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/code-factory/context.cjs\" --project-root \"${CLAUDE_PROJECT_DIR}\" --hook --event checkpoint",
+                "timeout": 10
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.claude/settings.local.json",
+      "exists": true,
+      "bytes": 3187,
+      "sha256": "00d20f6d09db26db243ce71c2eba6d9ea23b3431dbae31fbcfd657a9933f908e",
+      "disableAllHooks": false,
+      "skillOverrides": {},
+      "hook_counts": {},
+      "external_commands": "Excluded from execution and artifact content; global hooks can have external side effects."
+    }
+  ],
+  "briefing": [
+    {
+      "mode": "codex",
+      "command": [
+        "node",
+        "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.codex/code-factory/context.cjs",
+        "--project-root",
+        "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory",
+        "--work-item",
+        "code-factory-holistic-audit-remediation"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout_sha256": "8fa1ac0e7af359136f0104e18c1a8a10be3034a6540f59a5fc058ff02d8ad977",
+      "stdout_bytes": 14596,
+      "context_chars": 14591,
+      "context_utf16_units": 14591,
+      "over_claude_10000_char_cap": null,
+      "status": "context_available",
+      "selected_work_item": "code-factory-holistic-audit-remediation",
+      "truncated": false,
+      "approval_verification": "not_verified_by_briefing",
+      "selected_item_preserved": true,
+      "handoff_ref": "work-items/code-factory-holistic-audit-remediation/code-factory-holistic-audit-remediation.s07.implementation.md"
+    },
+    {
+      "mode": "claude",
+      "command": [
+        "node",
+        "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.claude/code-factory/context.cjs",
+        "--project-root",
+        "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory",
+        "--work-item",
+        "code-factory-holistic-audit-remediation",
+        "--hook",
+        "--event",
+        "start"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout_sha256": "f2aae3df70e3d098908b385619d7d31ab9db6de64c595d7aaa7069ffa7e976c8",
+      "stdout_bytes": 15252,
+      "context_chars": 14593,
+      "context_utf16_units": 14593,
+      "over_claude_10000_char_cap": true,
+      "status": "context_available",
+      "selected_work_item": "code-factory-holistic-audit-remediation",
+      "truncated": false,
+      "approval_verification": "not_verified_by_briefing",
+      "selected_item_preserved": true,
+      "handoff_ref": "work-items/code-factory-holistic-audit-remediation/code-factory-holistic-audit-remediation.s07.implementation.md"
+    }
+  ],
+  "gate_receipts": [
+    {
+      "exit_code": 0,
+      "result": {
+        "gate": "spec",
+        "work_item_slug": "code-factory-holistic-audit-remediation",
+        "approval_root": "/Users/haonguyen87/.workflow-bundle/trusted-approvals",
+        "receipt_path": "/Users/haonguyen87/.workflow-bundle/trusted-approvals/code-factory-916d1d6e915b/gates/code-factory-holistic-audit-remediation/spec.json",
+        "receipt_status": "APPROVED",
+        "reviewed_by": "ba",
+        "reviewed_at": "2026-09-11T14:33:43.972Z",
+        "artifact_ref": "work-items/code-factory-holistic-audit-remediation/code-factory-holistic-audit-remediation.s04.acceptance-criteria.md",
+        "current_artifact_ref": "work-items/code-factory-holistic-audit-remediation/code-factory-holistic-audit-remediation.s04.acceptance-criteria.md",
+        "digest_match": true,
+        "current_artifact_sha256": "41078181e9b0e8186c900b8d1908ca9f52820d6b763b37467681325edc389f29"
+      }
+    },
+    {
+      "exit_code": 0,
+      "result": {
+        "gate": "dor",
+        "work_item_slug": "code-factory-holistic-audit-remediation",
+        "approval_root": "/Users/haonguyen87/.workflow-bundle/trusted-approvals",
+        "receipt_path": "/Users/haonguyen87/.workflow-bundle/trusted-approvals/code-factory-916d1d6e915b/gates/code-factory-holistic-audit-remediation/dor.json",
+        "receipt_status": "APPROVED",
+        "reviewed_by": "qc",
+        "reviewed_at": "2026-09-11T14:33:56.365Z",
+        "artifact_ref": "work-items/code-factory-holistic-audit-remediation/code-factory-holistic-audit-remediation.s04.acceptance-criteria.md",
+        "current_artifact_ref": "work-items/code-factory-holistic-audit-remediation/code-factory-holistic-audit-remediation.s04.acceptance-criteria.md",
+        "digest_match": true,
+        "current_artifact_sha256": "41078181e9b0e8186c900b8d1908ca9f52820d6b763b37467681325edc389f29"
+      }
+    },
+    {
+      "exit_code": 0,
+      "result": {
+        "gate": "approach",
+        "work_item_slug": "code-factory-holistic-audit-remediation",
+        "approval_root": "/Users/haonguyen87/.workflow-bundle/trusted-approvals",
+        "receipt_path": "/Users/haonguyen87/.workflow-bundle/trusted-approvals/code-factory-916d1d6e915b/gates/code-factory-holistic-audit-remediation/approach.json",
+        "receipt_status": "APPROVED",
+        "reviewed_by": "developer",
+        "reviewed_at": "2026-09-12T05:51:55.282Z",
+        "artifact_ref": "work-items/code-factory-holistic-audit-remediation/code-factory-holistic-audit-remediation.s05.technical-approach.md",
+        "current_artifact_ref": "work-items/code-factory-holistic-audit-remediation/code-factory-holistic-audit-remediation.s05.technical-approach.md",
+        "digest_match": true,
+        "current_artifact_sha256": "10b4015018013eebc9a623c5651148f3b4e648c46717f83b1c401b1df2048f8b"
+      }
+    },
+    {
+      "exit_code": 0,
+      "result": {
+        "gate": "task_plan",
+        "work_item_slug": "code-factory-holistic-audit-remediation",
+        "approval_root": "/Users/haonguyen87/.workflow-bundle/trusted-approvals",
+        "receipt_path": "/Users/haonguyen87/.workflow-bundle/trusted-approvals/code-factory-916d1d6e915b/gates/code-factory-holistic-audit-remediation/task_plan.json",
+        "receipt_status": "APPROVED",
+        "reviewed_by": "developer",
+        "reviewed_at": "2026-09-12T06:23:55.010Z",
+        "artifact_ref": "work-items/code-factory-holistic-audit-remediation/code-factory-holistic-audit-remediation.s06.task-breakdown.md",
+        "current_artifact_ref": "work-items/code-factory-holistic-audit-remediation/code-factory-holistic-audit-remediation.s06.task-breakdown.md",
+        "digest_match": true,
+        "current_artifact_sha256": "5e27d9630ad5d502709069103f5deb22952604b30ab52115c5a03917ad9b4bb5"
+      }
+    }
+  ],
+  "pack_audit": {
+    "command": [
+      "node",
+      "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/correct-readme-publication-status/packages/workflow-bundle/scripts/audit-workflow-pack.js",
+      "--repo-root",
+      "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/correct-readme-publication-status"
+    ],
+    "cwd": "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory",
+    "exit_code": 0,
+    "log": {
+      "path": "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.claude/worktrees/code-factory-holistic-audit-remediation/work-items/code-factory-holistic-audit-remediation/evidence/m10-discovery-2026-12-14/pack-audit.log",
+      "exists": true,
+      "bytes": 14916,
+      "sha256": "077ee060fccb636c64b9c0036b548319c194613ffcdef1573925656604b22470"
+    }
+  },
+  "language_residuals": [
+    {
+      "missing_vi_path": "skills/notebooklm/SKILL.vi.md",
+      "exists_at_cached_main": false,
+      "english_path": "skills/notebooklm/SKILL.md",
+      "english_sha256": "0353c7cd6b78eba50187cf53abb5d38ee071fcdac9a1c327b22d5ff5487b2961",
+      "english_lines": 116,
+      "english_exit_code": 0
+    },
+    {
+      "missing_vi_path": "skills/obsidian/json-canvas/SKILL.vi.md",
+      "exists_at_cached_main": false,
+      "english_path": "skills/obsidian/json-canvas/SKILL.md",
+      "english_sha256": "3cc9b74a22e804145004c4106be44327f340efcd6cedef7d6031d3485ab08406",
+      "english_lines": 331,
+      "english_exit_code": 0
+    },
+    {
+      "missing_vi_path": "skills/obsidian/obsidian-bases/SKILL.vi.md",
+      "exists_at_cached_main": false,
+      "english_path": "skills/obsidian/obsidian-bases/SKILL.md",
+      "english_sha256": "3f7722ad1fc4c956e17ae9b5369488c826bbdb8a9bc2f9f245d2b45e2bd94d00",
+      "english_lines": 356,
+      "english_exit_code": 0
+    },
+    {
+      "missing_vi_path": "skills/orchestration/goal-griller/SKILL.vi.md",
+      "exists_at_cached_main": false,
+      "english_path": "skills/orchestration/goal-griller/SKILL.md",
+      "english_sha256": "74bbcb57f9d3ebe3ca39f5f500b02724326963f3bb08a1ab957ab858f874db20",
+      "english_lines": 83,
+      "english_exit_code": 0
+    },
+    {
+      "missing_vi_path": "skills/guardrails/artifact-governance/references/ownership-table.vi.md",
+      "exists_at_cached_main": false,
+      "english_path": "skills/guardrails/artifact-governance/references/ownership-table.md",
+      "english_sha256": "ff8b7a9caf538ea358a81626e447f610389cb6f5ce89b7f20dff6d434aab9e31",
+      "english_lines": 171,
+      "english_exit_code": 0
+    },
+    {
+      "missing_vi_path": "skills/obsidian/json-canvas/references/examples.vi.md",
+      "exists_at_cached_main": false,
+      "english_path": "skills/obsidian/json-canvas/references/examples.md",
+      "english_sha256": "49764781d2cbf7a55a4cde092cb1cb3fbe6fcd5d279f03c7b07302ec046df10c",
+      "english_lines": 331,
+      "english_exit_code": 0
+    },
+    {
+      "missing_vi_path": "skills/obsidian/obsidian-bases/references/examples.vi.md",
+      "exists_at_cached_main": false,
+      "english_path": "skills/obsidian/obsidian-bases/references/examples.md",
+      "english_sha256": "fb40b56d66bdfc1587f14babe03fb9e7eac66b3254d6b1e50d9f030072bcb721",
+      "english_lines": 168,
+      "english_exit_code": 0
+    },
+    {
+      "missing_vi_path": "skills/orchestration/goal-griller/references/claude-code.vi.md",
+      "exists_at_cached_main": false,
+      "english_path": "skills/orchestration/goal-griller/references/claude-code.md",
+      "english_sha256": "b8a1e5dea85166673d80f0f7a05e2ad799d97b061f0a793fe56058389cd9c25c",
+      "english_lines": 49,
+      "english_exit_code": 0
+    }
+  ],
+  "current_document_observations": [
+    {
+      "path": ".claude/CLAUDE.md",
+      "source_ref": "d69c318afc2944e599ed056052e779a4cd529910",
+      "exit_code": 0,
+      "sha256": "07d33a7e20984ccb8d31c60bb8fd2457be467c460df392d2e1074c35c2eb3c41",
+      "version_mentions": [
+        "v2.10.0",
+        "v2.10.2",
+        "v2.9.0"
+      ],
+      "sample": "# Code-Factory - Project Context\n\nRepository: AI Agent Ops - policy, workflow, skill and adapter for AI agent tasks.\nRelease target: `workflow-bundle v2.10.2` (48 skills per harness).\nVerification and publication status are recorded in `docs/releases/workflow-bundle-v2.10.2.md` for the verified outcome.\nCore rollback: immutable `v2.9.0/48`. Session Search companion 0.2.0 remains at release v2.10.0 and is not rebuilt for this patch.\n\n## Commands\n\n- Validate workflow: `npm run validate:workflow -- --workflow-root work-items`\n- Scaffold work item: `npm run scaffold:workflow -- --work-item <slug>`\n- Scaffold step: `npm run scaffold:workflow-step -- --work-item <slug> --step <sNN>`\n- Status: `npm run workflow:status` or `npx wfc status --mode claude`\n- Install/update: `npx wfc install --mode claude --scope global`\n\n## Structure\n\n- `skills/` - skill definitions (analysis, architecture, deliver"
+    },
+    {
+      "path": "docs/vi/README.md",
+      "source_ref": "d69c318afc2944e599ed056052e779a4cd529910",
+      "exit_code": 0,
+      "sha256": "74894683248c0e9a5df8f6439dbe6f76c6d238fcd7d50b6a099a018af912e86b",
+      "version_mentions": [
+        "v2.1.1"
+      ],
+      "sample": "---\nlanguage: vi\n---\n\n# Code-Factory — Hướng dẫn onboarding (Tiếng Việt)\n\n> Trang này là bản **bổ trợ tiếng Việt** dành cho cộng đồng Việt Nam làm quen với repo.\n> Nội dung nguồn sự thật (operative) bằng **tiếng Anh**. Trang VI này tóm tắt để bạn định hướng,\n> rồi đọc tiếp bản EN chính thức khi cần chi tiết chính xác.\n>\n> English source of truth: [`../../README.md`](../../README.md)\n\n## Repo này là gì\n\nCode-Factory (repo \"AI Agent Ops\") lưu trữ **policy, workflow, skill và adapter** cho các tác vụ AI agent.\nPublic release hiện tại là `workflow-bundle v2.1.1`: một workflow bundle cài được cho Codex và Claude Code,\ncho phép agent chủ động đề xuất `work-item` và `change`, còn **human giữ quyền approve** ở các gate\ntrước khi delivery tiếp tục.\n\nTagline cộng đồng: **\"The Charter for Governed AI Delivery\"**.\n\n## Nguyên tắc cốt lõi (đọc EN để chính xác)\n\n- **AI đề xuất, human phê duyệt** ở mọi "
+    },
+    {
+      "path": "docs/workflow-bundle-quickstart.md",
+      "source_ref": "d69c318afc2944e599ed056052e779a4cd529910",
+      "exit_code": 0,
+      "sha256": "fbb3156df72f475eeccc2671bf6f86a9c8ab1a3aac155102d0152b3e7b7733a1",
+      "version_mentions": [
+        "2.10.0",
+        "2.10.2",
+        "2.9.0",
+        "v2.10.2"
+      ],
+      "sample": "---\nlanguage: en\n---\n\n# workflow-bundle Quickstart\n\n> Vietnamese: workflow-bundle-quickstart.vi.md\n\nThis guide focuses on the `workflow-bundle v2.10.2` release: install `wfc`, install the workflow bundle for Codex or Claude Code, route requests with adaptive governance, resolve legacy workflow state by exact ID, bootstrap a new repo, and run the `agent proposes, human approves` flow. Install the GitHub Release asset; this operation does not publish to the npm registry. The release contains 48 managed skills and preserves independent human authority for every applicable gate.\n\n## Source selection and update safety\n\nVersion v2.10.2 uses the running CLI's bundle regardless of cwd. Explicit\n`--repo-root` selects another source. Update refuses an older source or lifecycle\nhelper before changing runtime/project bytes or permissions; deliberate downgrade\nuses `install` with a chosen source and "
+    },
+    {
+      "path": "docs/workflow-bundle-quickstart.vi.md",
+      "source_ref": "d69c318afc2944e599ed056052e779a4cd529910",
+      "exit_code": 0,
+      "sha256": "8b61fbf8e7f429181ce0a22965fc859245bb7ecf4e6d75dce2b69b2180134035",
+      "version_mentions": [
+        "2.10.0",
+        "2.10.2",
+        "2.8.0",
+        "2.9.0",
+        "v2.10.2"
+      ],
+      "sample": "---\nlanguage: vi\n---\n\n# workflow-bundle Quickstart\n\n> Tiếng Anh / English: workflow-bundle-quickstart.md\n\nHướng dẫn này tập trung vào bản phát hành `workflow-bundle v2.10.2`: cài `wfc`, cài workflow bundle cho Codex hoặc Claude Code, định tuyến request bằng adaptive governance, xử lý workflow state cũ theo ID chính xác, bootstrap một repo mới và chạy flow `agent proposes, human approves`. Cài từ tarball GitHub Release đã xác minh checksum; đợt này không publish npm registry. Bản phát hành có 48 managed skill và giữ nguyên thẩm quyền độc lập của human cho từng gate áp dụng.\n\n## Chọn source và bảo vệ update\n\nBản v2.10.2 dùng bundle của CLI đang chạy, không phụ thuộc cwd. Có thể chọn\nsource khác bằng `--repo-root`. Update từ chối source/helper lifecycle cũ hơn trước\nkhi đổi byte hoặc quyền file runtime/project; khi chủ đích hạ version, dùng `install`\nvới source đã chọn và scope/project rõ r"
+    }
+  ],
+  "official_references": [
+    {
+      "url": "https://code.claude.com/docs/en/hooks#json-output",
+      "fact": "additionalContext is capped at 10000 characters; exec-form hooks accept command and args."
+    },
+    {
+      "url": "https://code.claude.com/docs/en/skills#choose-where-skills-load",
+      "fact": "Personal skills use ~/.claude/skills/<name>/SKILL.md; disk metadata alone does not prove a live session catalog."
+    },
+    {
+      "url": "https://code.claude.com/docs/en/memory#how-claude-md-files-load",
+      "fact": "Instruction composition depends on location and session settings; live /context all confirms loaded files."
+    }
+  ],
+  "limitations": [
+    "No live Claude model request, /context all capture, or /skills capture was performed.",
+    "External global hooks were inventoried by count only, never executed.",
+    "Git origin/main is cached local evidence, not a fresh hosted API read.",
+    "Archive file equality does not prove effective selection or instruction adherence.",
+    "Signed hosts and accepted sidecars remain immutable."
+  ]
+}

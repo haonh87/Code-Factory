@@ -1,0 +1,11 @@
+{
+  "observed_at": "2026-12-14T03:00:21.383441+00:00",
+  "command": [
+    "node",
+    "--test",
+    "packages/workflow-bundle/test/project-context-lifecycle.test.js"
+  ],
+  "cwd": "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/bound-claude-briefing-context",
+  "exit_code": 1,
+  "scope": "Existing baseline regression; no proposed fix has been applied."
+}

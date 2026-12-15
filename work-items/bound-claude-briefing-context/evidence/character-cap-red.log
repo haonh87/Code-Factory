@@ -1,0 +1,28 @@
+{"context_chars":10335,"envelope_bytes":11047,"terminal_reports":60,"truncated":false}
+✖ Claude additionalContext stays within 10000 characters with many canonical source references (28.924708ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 69.917792
+
+✖ failing tests:
+
+test at work-items/bound-claude-briefing-context/evidence/character-cap-repro.test.cjs:9:1
+✖ Claude additionalContext stays within 10000 characters with many canonical source references (28.924708ms)
+  AssertionError [ERR_ASSERTION]: Character budget violation: valid JSON exceeds the Claude additionalContext cap
+      at TestContext.<anonymous> (/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/bound-claude-briefing-context/work-items/bound-claude-briefing-context/evidence/character-cap-repro.test.cjs:33:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.start (node:internal/test_runner/test:1242:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

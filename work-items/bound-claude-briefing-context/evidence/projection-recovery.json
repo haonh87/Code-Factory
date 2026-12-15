@@ -1,0 +1,11 @@
+{
+  "observed_at": "2026-12-15T06:20:37.991680+00:00",
+  "scope": "Native capability check allowed the exact draft s01 authoring path; repair mode drift and replay already signed operation without new approval.",
+  "path": "work-items/bound-claude-briefing-context/bound-claude-briefing-context.s01.restate.md",
+  "before_mode": "0o444",
+  "after_mode": "0o644",
+  "before_sha256": "2d1be5f290d3fb54b0510d7630127dc9e92e22dca9bfe7c86687c9f73979f026",
+  "after_sha256": "169b0bd1bff312ea867e6f76c988baa9bb6d11b22f177962abd7e34ff9c89af6",
+  "operation_id": "9cb252eb-1965-468f-8599-3de116aed8e4",
+  "exit_code": 0
+}

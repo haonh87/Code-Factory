@@ -16,6 +16,51 @@ function serializeBriefing(out, hook = false) {
       })
     : briefing;
 }
+function boundHookBriefing(out) {
+  // Claude limits additionalContext characters separately from transport bytes.
+  // UTF-16 length is conservative for astral characters. Reduce structured data,
+  // never slice serialized JSON, and keep the selected canonical state last.
+  const exceedsBudget = () =>
+    JSON.stringify(out).length > 10000 ||
+    Buffer.byteLength(serializeBriefing(out, true)) > 16384;
+  if (!exceedsBudget()) return;
+  out.truncated = true;
+  out.sources = [];
+  if (!exceedsBudget()) return;
+  if (out.project_context) {
+    out.project_context = {
+      path: out.project_context.path,
+      sha256: out.project_context.sha256,
+      text: "Read source; context budget exceeded",
+    };
+  }
+  if (!exceedsBudget()) return;
+  if (out.selected_work_item) {
+    out.work_items = out.work_items.filter((x) => x.slug === out.selected_work_item);
+  }
+  if (!exceedsBudget()) return;
+  for (const item of out.work_items) {
+    for (const field of ["blockers", "next_actions", "reported_status", "current_step", "reported_approval_status"]) {
+      if (Buffer.byteLength(JSON.stringify(item[field])) > 1024) {
+        item[field] = "Read source: not fully rendered";
+      }
+    }
+    if (item.handoff && Buffer.byteLength(item.handoff.text) > 512) {
+      item.handoff.text = "[truncated: read owning note]";
+    }
+  }
+  if (!exceedsBudget()) return;
+  // Git output and cache diagnostics are hints, not canonical work-item state.
+  out.branch = "Read source: not fully rendered";
+  if (out.warnings.length) out.warnings = ["Diagnostics truncated; read canonical sources."];
+  if (!exceedsBudget()) return;
+  out.work_items = [];
+  out.status = "context_budget_exceeded";
+  out.warnings = [
+    "Too many items for bounded briefing; select one and read canonical sources.",
+  ];
+  if (exceedsBudget()) throw new Error("Project identity exceeds hook context budget");
+}
 function contained(root, relative) {
   if (
     typeof relative !== "string" ||
@@ -221,8 +266,9 @@ function render({ projectRoot, workItem, cacheDir, sessionId = "default", hook =
       context.text.slice(0, 1536) + "\n[truncated: read project context]";
     out.truncated = true;
   }
-  // Bound the actual transport: the hook envelope escapes the briefing again.
-  if (Buffer.byteLength(serializeBriefing(out, hook)) > 16384) {
+  if (hook) boundHookBriefing(out);
+  // Preserve the direct CLI's existing byte-budget behavior.
+  if (!hook && Buffer.byteLength(serializeBriefing(out)) > 16384) {
     out.project_context = context
       ? {
           path: context.path,
@@ -241,7 +287,7 @@ function render({ projectRoot, workItem, cacheDir, sessionId = "default", hook =
     out.sources = [];
     out.truncated = true;
   }
-  if (Buffer.byteLength(serializeBriefing(out, hook)) > 16384) {
+  if (!hook && Buffer.byteLength(serializeBriefing(out)) > 16384) {
     out.work_items = [];
     out.status = "context_budget_exceeded";
     out.warnings = [

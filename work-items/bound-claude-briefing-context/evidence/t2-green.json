@@ -1,0 +1,17 @@
+{
+  "observed_at": "2026-12-15T12:58:27.937470+00:00",
+  "command": [
+    "node",
+    "--test",
+    "--test-name-pattern",
+    "Claude",
+    "packages/workflow-bundle/test/project-context-lifecycle.test.js"
+  ],
+  "cwd": "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/bound-claude-briefing-context",
+  "exit_code": 0,
+  "sha256": {
+    "packages/workflow-bundle/scripts/workflow-session-context.js": "ac8cdb7efe26bc7f622ceb6d0af3c9a41b0b9bb74bc0f0c8e167df289fdeddbe",
+    "packages/workflow-bundle/test/project-context-lifecycle.test.js": "7588f501cd0a4e16f230693bed03389ab657e1c82b5e7b4bd037de9e22d66bca",
+    "work-items/bound-claude-briefing-context/evidence/t2-green.log": "788126633942fa40999a05eabe5251e60197c6d714260b7ad38402a177319d56"
+  }
+}

@@ -1,0 +1,322 @@
+OK: work item 'bound-claude-briefing-context' | protocol_status=VERIFIED | approval_status=APPROVED | current_step=s08 | handoff_target=definition-of-done | trusted_receipt=APPROVED
+{
+  "materialization_status": "READY",
+  "protocol_status": "VERIFIED",
+  "decision_owner": "agent",
+  "protocol_owner": "maintainer",
+  "raw_request_summary": "Fix Claude SessionStart briefing over 10000 characters while preserving selected work item state blockers next actions and handoff. Keep direct CLI and silent checkpoints compatible; source repair with regression and native verification.",
+  "request_source": "user",
+  "candidate_count": 1,
+  "split_decision": "single",
+  "dedup_result": "no_conflict",
+  "work_items": [
+    {
+      "work_item_slug": "bound-claude-briefing-context",
+      "work_item_title": "Bound Claude Briefing Context",
+      "work_item_type": "BUG",
+      "scope_summary": "Fix Claude SessionStart briefing over 10000 characters while preserving selected work item state blockers next actions and handoff. Keep direct CLI and silent checkpoints compatible; source repair with regression and native verification.",
+      "primary_outcome": "Fix Claude SessionStart briefing over 10000 characters while preserving selected work item state blockers next actions and handoff. Keep direct CLI and silent checkpoints compatible; source repair with regression and native verification.",
+      "in_scope": [],
+      "out_of_scope": [],
+      "planning_track": "quick",
+      "delivery_context": "brownfield",
+      "sdd_mode": "light",
+      "selected_profile": "sdd-light",
+      "sdd_reasons": [],
+      "sdd_preset": "light",
+      "sdd_light_profile": "preview",
+      "governance_profile": "default",
+      "execution_mode": "agentic",
+      "existing_refs": [
+        "work-items/fix-claude-sessionstart-context",
+        "work-items/claude-hooks-instincts-adoption",
+        "work-items/fix-update-source-resolution"
+      ],
+      "collision_notes": [
+        "fix-claude-sessionstart-context (score=2)",
+        "claude-hooks-instincts-adoption (score=1)",
+        "fix-update-source-resolution (score=1)"
+      ],
+      "change_strategy": "none",
+      "change_id": "",
+      "change_reason": "Scope chưa cần change layer riêng.",
+      "change_refs": [],
+      "scaffold_actions": [
+        "npm run scaffold:workflow -- --work-item bound-claude-briefing-context --planning-track quick --delivery-context brownfield --sdd-mode light",
+        "npm run validate:workflow -- --workflow-root work-items/bound-claude-briefing-context --project-root /Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/bound-claude-briefing-context"
+      ],
+      "blockers": [
+        {
+          "id": "se:e60524bdb3f3e221bab841fd01d7531031e9adb6734eba03e30700bc06d4681a",
+          "kind": "delivery_blocker",
+          "text": "Có work item gần nghĩa cần review: fix-claude-sessionstart-context, claude-hooks-instincts-adoption, fix-update-source-resolution"
+        }
+      ]
+    }
+  ],
+  "decision_log": [
+    "split_decision=single",
+    "work_item_type=BUG",
+    "delivery_context=brownfield",
+    "dedup_result=needs_review",
+    "change_strategy=none",
+    "planning_track=quick",
+    "governance_profile=default",
+    "sdd_preset=light",
+    "selected_profile=sdd-light",
+    "sdd_mode=light",
+    "sdd_escalation_reasons="
+  ],
+  "work_item_slug": "bound-claude-briefing-context",
+  "work_item_type": "BUG",
+  "delivery_context": "brownfield",
+  "workflow_root": "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/bound-claude-briefing-context/work-items/bound-claude-briefing-context",
+  "current_step": "s08",
+  "granted_write_paths": [
+    "packages/workflow-bundle/scripts/workflow-session-context.js",
+    "packages/workflow-bundle/test/project-context-lifecycle.test.js"
+  ],
+  "change_strategy": "none",
+  "change_id": "",
+  "handoff_target": "definition-of-done",
+  "required_actions": [
+    {
+      "id": "se:0e9b7b2491f7dcd8f37b0b7e8cc4b83b91bab42a4f20d9078c839d66d86c8260",
+      "kind": "workflow_followup",
+      "text": "Collect DoD evidence and close the work item when ready."
+    }
+  ],
+  "blockers": [],
+  "refs": [
+    "work-items/fix-claude-sessionstart-context",
+    "work-items/claude-hooks-instincts-adoption",
+    "work-items/fix-update-source-resolution",
+    "work-items/bound-claude-briefing-context"
+  ],
+  "audit_events": [
+    "REQUEST_CAPTURED",
+    "CANDIDATE_PROPOSED",
+    "SLUG_LOCKED",
+    "DEDUP_CONFIRMED",
+    "WORKFLOW_SCAFFOLDED",
+    "STEP_OPENED",
+    "WORK_ITEM_APPROVED",
+    "READINESS_BUNDLE_APPROVED",
+    "WORK_ITEM_ACTIVATED",
+    "VERIFICATION_CONFIRMED"
+  ],
+  "review_required": true,
+  "approval_status": "APPROVED",
+  "reviewed_by": "maintainer",
+  "reviewed_at": "2026-12-15T07:32:09.953Z",
+  "review_notes": [
+    "Human accepted bounded character-cap successor, exact five criteria and T1-T4; no release/install/merge."
+  ],
+  "bootstrap_gate_status": "NOT_REQUIRED",
+  "bootstrap_gate_ref": "",
+  "bootstrap_reviewed_by": "",
+  "bootstrap_reviewed_at": "",
+  "protocol_events": [
+    {
+      "timestamp": "2026-12-09T06:50:50.962Z",
+      "action": "propose",
+      "actor": "agent",
+      "from_status": "INTAKE",
+      "to_status": "PROPOSED",
+      "note": "Initial work item materialization decision."
+    },
+    {
+      "timestamp": "2026-12-15T07:24:33.894Z",
+      "action": "materialize-ready",
+      "actor": "agent",
+      "from_status": "PROPOSED",
+      "to_status": "READY_TO_MATERIALIZE",
+      "note": "Signed admission concerns resolved."
+    },
+    {
+      "timestamp": "2026-12-15T07:24:33.894Z",
+      "action": "materialize",
+      "actor": "agent",
+      "from_status": "READY_TO_MATERIALIZE",
+      "to_status": "MATERIALIZED",
+      "note": "Resumed proposal operation 28cdbbf2-69e4-42cf-bf0e-08119e8f8700."
+    },
+    {
+      "timestamp": "2026-12-15T07:32:09.953Z",
+      "action": "approve",
+      "actor": "maintainer",
+      "from_status": "MATERIALIZED",
+      "to_status": "MATERIALIZED",
+      "note": "Human accepted bounded character-cap successor, exact five criteria and T1-T4; no release/install/merge."
+    },
+    {
+      "timestamp": "2026-12-15T07:32:09.589992+00:00",
+      "action": "approve-readiness-bundle",
+      "actor": "human-review-bundle",
+      "from_status": "MATERIALIZED",
+      "to_status": "MATERIALIZED",
+      "note": "APPROVED readiness gates: spec, dor, approach, task_plan",
+      "transaction_id": "ef8d91ed-8d40-41f6-b200-677e8e7c1b2d"
+    },
+    {
+      "timestamp": "2026-12-15T12:56:50.077Z",
+      "action": "activate",
+      "actor": "coordinator",
+      "from_status": "MATERIALIZED",
+      "to_status": "ACTIVE",
+      "note": "Work item moved into active workflow execution."
+    },
+    {
+      "timestamp": "2026-12-15T13:02:35.401Z",
+      "action": "verify",
+      "actor": "qc",
+      "from_status": "ACTIVE",
+      "to_status": "VERIFIED",
+      "note": "Five frozen ACs technically verified; 37 lifecycle tests and pack audit pass. Human QC DoD remains pending."
+    }
+  ],
+  "resolved_state_history": [
+    {
+      "operation_id": "76f84216-53ca-46af-8cd5-475ca60960bd",
+      "source_collection": "blockers",
+      "source_entry_id": "di:1edcf01889e0a0bd7af007c13fea444ba7cc681f00333f47ba80d05e0cb80cd1",
+      "original_entry": {
+        "id": "se:e60524bdb3f3e221bab841fd01d7531031e9adb6734eba03e30700bc06d4681a",
+        "kind": "delivery_blocker",
+        "text": "Có work item gần nghĩa cần review: fix-claude-sessionstart-context, claude-hooks-instincts-adoption, fix-update-source-resolution"
+      },
+      "original_text": "Có work item gần nghĩa cần review: fix-claude-sessionstart-context, claude-hooks-instincts-adoption, fix-update-source-resolution",
+      "actor": "maintainer",
+      "reason": "Admit the existing bounded character-cap successor. Prior items own envelope/byte budgeting, legacy hooks/instincts and update source resolution respectively; preserve their completion and receipts.",
+      "resolved_at": "2026-12-14T03:22:56.536Z",
+      "authorization": {
+        "intent": {
+          "schema_version": 1,
+          "purpose": "state_disposition",
+          "work_item_slug": "bound-claude-briefing-context",
+          "operation_id": "76f84216-53ca-46af-8cd5-475ca60960bd",
+          "state_id": "di:1edcf01889e0a0bd7af007c13fea444ba7cc681f00333f47ba80d05e0cb80cd1",
+          "source_collection": "blockers",
+          "original_entry": {
+            "id": "se:e60524bdb3f3e221bab841fd01d7531031e9adb6734eba03e30700bc06d4681a",
+            "kind": "delivery_blocker",
+            "text": "Có work item gần nghĩa cần review: fix-claude-sessionstart-context, claude-hooks-instincts-adoption, fix-update-source-resolution"
+          },
+          "original_text": "Có work item gần nghĩa cần review: fix-claude-sessionstart-context, claude-hooks-instincts-adoption, fix-update-source-resolution",
+          "actor": "maintainer",
+          "reason": "Admit the existing bounded character-cap successor. Prior items own envelope/byte budgeting, legacy hooks/instincts and update source resolution respectively; preserve their completion and receipts.",
+          "resolved_at": "2026-12-14T03:22:56.536Z",
+          "authorization_mode": "tty"
+        },
+        "signature": "eQgDX7o3qwC2hankPprGHvqqOHHALHQLOuMMx/eZQ4A0WpAR8Uptyz41wQjrjItKUKNlcU0HfD4qR3ZN4Ib9Ag=="
+      }
+    },
+    {
+      "operation_id": "9cb252eb-1965-468f-8599-3de116aed8e4",
+      "source_collection": "required_actions",
+      "source_entry_id": "di:ec941c52472b059417633569528350b4679fff003444932f0c1e14d4caeeb26a",
+      "original_entry": {
+        "id": "se:4aa85accc997c226efd6d35374a40a93f613247782035f2859582b8cc9aed3bc",
+        "kind": "workflow_followup",
+        "text": "Làm rõ scope để chốt single hay split."
+      },
+      "original_text": "Làm rõ scope để chốt single hay split.",
+      "actor": "maintainer",
+      "reason": "One coupled maintenance outcome: bound hook context while preserving selected state; retain one existing work item.",
+      "resolved_at": "2026-12-15T06:18:08.086Z",
+      "authorization": {
+        "intent": {
+          "schema_version": 1,
+          "purpose": "state_disposition",
+          "work_item_slug": "bound-claude-briefing-context",
+          "operation_id": "9cb252eb-1965-468f-8599-3de116aed8e4",
+          "state_id": "di:ec941c52472b059417633569528350b4679fff003444932f0c1e14d4caeeb26a",
+          "source_collection": "required_actions",
+          "original_entry": {
+            "id": "se:4aa85accc997c226efd6d35374a40a93f613247782035f2859582b8cc9aed3bc",
+            "kind": "workflow_followup",
+            "text": "Làm rõ scope để chốt single hay split."
+          },
+          "original_text": "Làm rõ scope để chốt single hay split.",
+          "actor": "maintainer",
+          "reason": "One coupled maintenance outcome: bound hook context while preserving selected state; retain one existing work item.",
+          "resolved_at": "2026-12-15T06:18:08.086Z",
+          "authorization_mode": "tty"
+        },
+        "signature": "lIl8ZtjIrrkrc1dt/w0+TW7d1yTpEsLxcHLfkuqISyJSiqU5HH0IWXHayvhyvHOsRdjs2h0F8Vy1Iy8MqUmXCw=="
+      }
+    },
+    {
+      "operation_id": "69acf8a9-2414-45ad-a974-e08b84330db0",
+      "source_collection": "required_actions",
+      "source_entry_id": "di:27d3ef72c41866f436b4077c2ab970b42db6b4f7ed51ae6ff879f360f2ac74ee",
+      "original_entry": {
+        "id": "se:5ffec33469aecef4de0d43f26a2fafceefd2f5ae2ad08ac856fdebbbfd23faa3",
+        "kind": "workflow_followup",
+        "text": "Review existing work-items/changes trước khi scaffold."
+      },
+      "original_text": "Review existing work-items/changes trước khi scaffold.",
+      "actor": "maintainer",
+      "reason": "Reviewed all three matches and the exact two-source-file scope in readiness-review.md; resume the existing candidate without duplicate scaffolding or inherited approval.",
+      "resolved_at": "2026-12-15T07:23:34.265Z",
+      "authorization": {
+        "intent": {
+          "schema_version": 1,
+          "purpose": "state_disposition",
+          "work_item_slug": "bound-claude-briefing-context",
+          "operation_id": "69acf8a9-2414-45ad-a974-e08b84330db0",
+          "state_id": "di:27d3ef72c41866f436b4077c2ab970b42db6b4f7ed51ae6ff879f360f2ac74ee",
+          "source_collection": "required_actions",
+          "original_entry": {
+            "id": "se:5ffec33469aecef4de0d43f26a2fafceefd2f5ae2ad08ac856fdebbbfd23faa3",
+            "kind": "workflow_followup",
+            "text": "Review existing work-items/changes trước khi scaffold."
+          },
+          "original_text": "Review existing work-items/changes trước khi scaffold.",
+          "actor": "maintainer",
+          "reason": "Reviewed all three matches and the exact two-source-file scope in readiness-review.md; resume the existing candidate without duplicate scaffolding or inherited approval.",
+          "resolved_at": "2026-12-15T07:23:34.265Z",
+          "authorization_mode": "tty"
+        },
+        "signature": "T1rXiy7M783XEPNVc+eIsFeAn5Bi3Pt3ljixSnvdY9kL5l7bQ8kPN/A4aEm6hDwR2M3CkbtEBGMH9XY+qneNCg=="
+      }
+    }
+  ],
+  "materialization_recovery": {
+    "schema_version": 1,
+    "operation_id": "28cdbbf2-69e4-42cf-bf0e-08119e8f8700",
+    "source_report_sha256": "96ae25e29d59e19a7d3e2f26d46cdb2151d575832b1a718d9992d98e4a7504a3",
+    "resulting_status": "MATERIALIZED",
+    "disposition_operation_ids": [
+      "76f84216-53ca-46af-8cd5-475ca60960bd",
+      "9cb252eb-1965-468f-8599-3de116aed8e4",
+      "69acf8a9-2414-45ad-a974-e08b84330db0"
+    ],
+    "completed_at": "2026-12-15T07:24:33.894Z"
+  },
+  "disposition_targets": [
+    {
+      "state_id": "di:2988db8886a14bb50cf7b9b93804c95ad8f6858673a58e5111bf4b5d60b7b0d2",
+      "collection": "required_actions",
+      "kind": "workflow_followup",
+      "text": "Collect DoD evidence and close the work item when ready."
+    }
+  ],
+  "trusted_receipt_path": "/Users/haonguyen87/.workflow-bundle/trusted-approvals/code-factory-916d1d6e915b/work-items/bound-claude-briefing-context.json",
+  "trusted_receipt": {
+    "schema_version": 1,
+    "kind": "work-item",
+    "project_root": "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/bound-claude-briefing-context",
+    "work_item_slug": "bound-claude-briefing-context",
+    "change_id": "",
+    "gate": "",
+    "approval_status": "APPROVED",
+    "reviewed_by": "maintainer",
+    "reviewed_at": "2026-12-15T07:32:09.953Z",
+    "note": "Human accepted bounded character-cap successor, exact five criteria and T1-T4; no release/install/merge.",
+    "artifact_ref": "",
+    "artifact_sha256": "",
+    "recorded_at": "2026-12-15T07:32:09.959Z",
+    "signature": "CCkAoL4zi5lTQxmq56k0KQiLcYzDyZx2BADr8NuwZOpif7xIa8JL0qmzy9DjvpL9R6LIyCkBKPahhgsQgJ9oBQ=="
+  }
+}

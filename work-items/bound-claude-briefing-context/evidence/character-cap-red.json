@@ -1,0 +1,12 @@
+{
+  "observed_at": "2026-12-14T02:56:10.220473+00:00",
+  "command": [
+    "node",
+    "--test",
+    "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/bound-claude-briefing-context/work-items/bound-claude-briefing-context/evidence/character-cap-repro.test.cjs"
+  ],
+  "cwd": "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/bound-claude-briefing-context",
+  "exit_code": 1,
+  "expected": "Assertion-based failure: character budget violation",
+  "result": "REPRODUCED"
+}
