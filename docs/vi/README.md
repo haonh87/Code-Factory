@@ -13,9 +13,10 @@ language: vi
 ## Repo này là gì
 
 Code-Factory (repo "AI Agent Ops") lưu trữ **policy, workflow, skill và adapter** cho các tác vụ AI agent.
-Public release hiện tại là `workflow-bundle v2.1.1`: một workflow bundle cài được cho Codex và Claude Code,
+Public release hiện tại là `workflow-bundle v2.11.0`: một workflow bundle cài được cho Codex và Claude Code,
 cho phép agent chủ động đề xuất `work-item` và `change`, còn **human giữ quyền approve** ở các gate
-trước khi delivery tiếp tục.
+trước khi delivery tiếp tục. Xem [hồ sơ phát hành v2.11.0](../releases/workflow-bundle-v2.11.0.md)
+để kiểm tra artifact, checksum, giới hạn và rollback.
 
 Tagline cộng đồng: **"The Charter for Governed AI Delivery"**.
 
@@ -80,10 +81,11 @@ Khi cần chính xác về governance/contract, luôn đối chiếu bản EN (`
 - [`../hybrid-superpowers-policy.vi.md`](../hybrid-superpowers-policy.vi.md) — hybrid policy.
 - [`../hybrid-superpowers-decision-matrix.vi.md`](../hybrid-superpowers-decision-matrix.vi.md) — decision matrix.
 
-**Workflow-chain references (15) & Skills (33):**
+**Workflow-chain references & skills:**
 
-Mỗi file `SKILL.md` và reference `.md` đều có sibling `.vi.md` cùng thư mục. Trong skill dir, mở `SKILL.vi.md`;
-trong `skills/orchestration/codex-workflow-chain/references/`, mở file `<name>.vi.md` tương ứng.
+Bản phát hành có 48 managed skill cho mỗi harness. Bản VI được bổ sung theo từng mục;
+không phải mọi skill và reference đều đã có bản VI. Khi có, mở `SKILL.vi.md` trong skill dir
+hoặc `<name>.vi.md` trong thư mục reference tương ứng; nếu chưa có, dùng bản EN.
 
 ## Ghi chú
 
