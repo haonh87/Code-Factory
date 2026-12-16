@@ -431,7 +431,7 @@ Giữ 48 skill cho mỗi runtime, năm skill bảo trì, presentation adapter v�
 SEC-01/SEC-02 nằm trong source Git; MCP và installer trực tiếp ngoài tarball workflow.
 Tải tarball cùng SHA256SUMS trên GitHub Release; npm registry là kênh riêng.
 Xem [hồ sơ phát hành v2.11.0](releases/workflow-bundle-v2.11.0.md) để biết bằng chứng và trạng thái phát hành.
-Rollback dùng đúng gói 2.10.2/48 đã phát hành. Giữ nguyên artifact v1 và receipt đã ký.
+Rollback dùng đúng gói v2.10.2/48 đã phát hành. Giữ nguyên artifact v1 và receipt đã ký.
 Không dùng installer cũ ghi đè instructions đã tùy chỉnh. Bản 2.8.0
 không hỗ trợ contract này. Không tự chuyển đổi hoặc ký lại artifact khi hạ cấp.
 
