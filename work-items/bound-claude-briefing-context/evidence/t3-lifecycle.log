@@ -1,0 +1,47 @@
+Code Factory context unavailable: Invalid work-item selection
+Code Factory context unavailable: Refusing linked context path: project-context/project-context.md
+✔ project upgrade preserves user instructions and installs bounded project context entrypoint (8.082083ms)
+✔ global Codex has a native AGENTS entrypoint while retaining legacy policy (2.3085ms)
+✔ malformed managed markers fail before changing user bytes (0.983834ms)
+✔ project destination symlink cannot overwrite outside instruction file (0.882625ms)
+✔ briefing recovers actual context and canonical handoff without creating workflow artifacts (40.344958ms)
+✔ multiple active items require selection; unknown item and escaped root fail (107.687458ms)
+✔ cross-harness checkpoints retain references; changed source is stale not silently trusted (151.190584ms)
+✔ context reader denies symlink context; oversized briefing is explicitly truncated (71.256459ms)
+✔ installed Claude SessionStart delivers context and handoff through the documented envelope (372.241875ms)
+✔ Claude hook output accounts for JSON escaping in its total byte budget (78.680875ms)
+✔ Claude hook keeps missing context and work-item selection explicit (81.553667ms)
+✔ Claude character cap preserves selected state when optional source inventory grows (256.901583ms)
+✔ Claude budget retains the selected handoff among many active items (160.902083ms)
+✔ Claude character budget accepts exactly 10000 units and truncates at 10001 (189.972917ms)
+✔ Claude hook rejects linked canonical context without emitting outside content (35.685833ms)
+✔ Claude oversized ASCII fields retain explicit source fallbacks (44.837ms)
+✔ Claude oversized escaping fields retain explicit source fallbacks (43.900916ms)
+✔ Claude oversized Vietnamese fields retain explicit source fallbacks (50.11825ms)
+✔ Claude oversized astral fields retain explicit source fallbacks (46.120375ms)
+✔ Claude checkpoint hooks stay silent and rejected hook input emits no context (107.298084ms)
+✔ Claude custom hooks survive repeat installation and edited managed hook conflicts (4.287083ms)
+✔ rollback restores previous user instructions and refuses subsequent user edits (2.666916ms)
+✔ integration upgrades a read-only project root and restores original permission (3.060459ms)
+✔ install bootstraps project context from sources without inventing project facts (4.755458ms)
+✔ status diagnoses explicit unregistered project without writing and without claiming live verification (53.88475ms)
+✔ init installs project lifecycle for both supported harnesses and preserves existing context (13.582958ms)
+✔ rollback after a version upgrade restores prior manifest so reinstall stays idempotent (5.565416ms)
+✔ opt-in companion config uses exact project scope and preserves other MCP servers (4.516417ms)
+✔ read-only briefing exposes a pending proposal without inferring approval (44.204291ms)
+✔ an in-progress managed installation blocks a concurrent writer before file changes (1.147334ms)
+✔ explicit project update does not mutate or preflight other registered projects (19.110708ms)
+✔ status binds a recorded lifecycle observation to installed bytes, sources and evidence (23.681584ms)
+✔ known legacy full-policy entrypoint migrates to a bounded bridge with exact rollback (3.912875ms)
+✔ large unowned instructions keep their exact bytes while lifecycle bridge remains discoverable first (2.980458ms)
+✔ branch switch and lost/corrupt caches recover from canonical sources (230.196208ms)
+✔ Claude checkpoint events isolate simultaneous session identities and survive missing end hook (82.596375ms)
+✔ interrupted managed transaction restores existing bytes and removes partial files (2.885625ms)
+ℹ tests 37
+ℹ suites 0
+ℹ pass 37
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2394.577917

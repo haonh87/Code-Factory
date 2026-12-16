@@ -1,0 +1,25 @@
+{
+  "project_root": "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/bound-claude-briefing-context",
+  "node": "/opt/homebrew/bin/node",
+  "host": "work-items/bound-claude-briefing-context/bound-claude-briefing-context.s08.verification.md",
+  "hashes": {
+    "packages/workflow-bundle/scripts/workflow-session-context.js": "ac8cdb7efe26bc7f622ceb6d0af3c9a41b0b9bb74bc0f0c8e167df289fdeddbe",
+    "packages/workflow-bundle/test/project-context-lifecycle.test.js": "e8abf596d332d9f47d1f5a69da166106e44f7b34a9789ebfe2a95c471d2388a0",
+    "product-specs/cards/bound-claude-briefing-context.md": "376b8f420faf346413307f31d0daf35c73c18ece416f1c9f96d7944619b48584",
+    "work-items/bound-claude-briefing-context/bound-claude-briefing-context.s04.acceptance-criteria.md": "527ff37b95dc84721693da329ebafd7ad1f2832feb4c4d62f537a08665b75b8f",
+    "work-items/bound-claude-briefing-context/bound-claude-briefing-context.s06.task-breakdown.md": "6c597d44005966041a37c4e884c37d0a3a6b0b72c812382e6bd05ba41fedec65",
+    "work-items/bound-claude-briefing-context/bound-claude-briefing-context.s07.implementation.md": "4f68dec387a63100c44a1e21f7c394837a901645c7df2fbcd3fb2ec7dd4919c0",
+    "work-items/bound-claude-briefing-context/bound-claude-briefing-context.s08.verification.md": "469e068adde5dfe2e2f8914b9a456a7b349c5044d76440260cf482440705ccb8",
+    "work-items/bound-claude-briefing-context/evidence/current-project-probe.json": "ae5fed18b2c459f9d617f4f1518b9646bc84a44c25ab9fac2d38f468a00507e4",
+    "work-items/bound-claude-briefing-context/evidence/final-validation.json": "d8c22eb1eec97f946c688e53e49ab3e7a387f45b79a3bb970d1254676eeedb3a",
+    "work-items/bound-claude-briefing-context/evidence/readiness-verification.json": "289d3b0d05aa0e7779dcaa7b06f1b8570c21457b4c8ca540ac3903bc75e01e33",
+    "work-items/bound-claude-briefing-context/evidence/t1-red.json": "2bb0ac18e156055ed7b013afa1cc10e3598c89a1320ef33a8fb18a8f2ef76a47",
+    "work-items/bound-claude-briefing-context/evidence/t1-red.log": "fbc4793f77e622d38e9b0433cd4c5786dafd14bfcff68c0245d72b1382f19015",
+    "work-items/bound-claude-briefing-context/evidence/t2-green.json": "e8e1cfd0a8d68747b6b5612c31ca6ac857f12ec879ee8be471641b813c09870a",
+    "work-items/bound-claude-briefing-context/evidence/t2-green.log": "788126633942fa40999a05eabe5251e60197c6d714260b7ad38402a177319d56",
+    "work-items/bound-claude-briefing-context/evidence/t3-lifecycle.log": "deec5e687a5d1781726acd18a153ac9907f4d891356ab135b29889bff0d5b6f0",
+    "work-items/bound-claude-briefing-context/evidence/t3-pack-audit.log": "077ee060fccb636c64b9c0036b548319c194613ffcdef1573925656604b22470",
+    "work-items/bound-claude-briefing-context/evidence/t3-qualification.json": "73c2a2bc3d6825fcc9333aecdf07e278ea9896f9f9bfca2c42b4efc3340d3a37",
+    "work-items/bound-claude-briefing-context/evidence/t3-sync.log": "eaf29439000b6ee63b37674238106cdbd6bd6f91fac4fb8a069caab4645fcd41"
+  }
+}

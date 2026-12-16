@@ -1,0 +1,8 @@
+{
+  "observed_at": "2026-12-15T07:24:33.765695+00:00",
+  "from": "work-items/bound-claude-briefing-context/evidence/readiness-review.md",
+  "to": "work-items/bound-claude-briefing-context/evidence/readiness-review.txt",
+  "sha256": "134076cdd2b884a7c6f3f580a000ba1fb6d494c976a0fc21b2f560076767756f",
+  "content_unchanged": true,
+  "reason": "Native workflow naming validator treats every .md under workflow-root as a step note; admission review is supplementary evidence. Accepted packet is retained unchanged as historical evidence."
+}

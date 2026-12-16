@@ -1,0 +1,15 @@
+{
+  "packet_sha256": "440178c17cee00511ce7facaf8c84edae8484fece2f4bb003b9b578115009244",
+  "accepted_at": "2026-12-14T03:22:56.351365+00:00",
+  "operations": {
+    "blockers: Có work item gần nghĩa cần review: fix-claude-sessionstart-context, claude-hooks-instincts-adoption, fix-update-source-resolution": "76f84216-53ca-46af-8cd5-475ca60960bd",
+    "required_actions: Làm rõ scope để chốt single hay split.": "9cb252eb-1965-468f-8599-3de116aed8e4",
+    "required_actions: Review existing work-items/changes trước khi scaffold.": "69acf8a9-2414-45ad-a974-e08b84330db0"
+  },
+  "recovery": {
+    "source_sha256": "96ae25e29d59e19a7d3e2f26d46cdb2151d575832b1a718d9992d98e4a7504a3",
+    "operation_id": "28cdbbf2-69e4-42cf-bf0e-08119e8f8700"
+  },
+  "phase": "admission_resumed",
+  "completed_at": "2026-12-15T07:24:34.019203+00:00"
+}

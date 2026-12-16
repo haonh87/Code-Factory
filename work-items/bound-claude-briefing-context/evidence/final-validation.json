@@ -1,0 +1,84 @@
+{
+  "observed_at": "2026-12-15T13:02:27.253012+00:00",
+  "checks": [
+    {
+      "command": [
+        "node",
+        "packages/workflow-bundle/bin/wfc.js",
+        "naming",
+        "--project-root",
+        ".",
+        "--workflow-root",
+        "work-items/bound-claude-briefing-context"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "node",
+        "packages/workflow-bundle/bin/wfc.js",
+        "governance",
+        "--project-root",
+        ".",
+        "--workflow-root",
+        "work-items/bound-claude-briefing-context"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "node",
+        "packages/workflow-bundle/bin/wfc.js",
+        "plan",
+        "--project-root",
+        ".",
+        "--workflow-root",
+        "work-items/bound-claude-briefing-context"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "node",
+        "packages/workflow-bundle/bin/wfc.js",
+        "sdd",
+        "--project-root",
+        ".",
+        "--workflow-root",
+        "work-items/bound-claude-briefing-context"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "packages/workflow-bundle/scripts/workflow-session-context.js"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "packages/workflow-bundle/test/project-context-lifecycle.test.js"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "hashes": {
+    "packages/workflow-bundle/scripts/workflow-session-context.js": "ac8cdb7efe26bc7f622ceb6d0af3c9a41b0b9bb74bc0f0c8e167df289fdeddbe",
+    "packages/workflow-bundle/test/project-context-lifecycle.test.js": "e8abf596d332d9f47d1f5a69da166106e44f7b34a9789ebfe2a95c471d2388a0",
+    "product-specs/cards/bound-claude-briefing-context.md": "376b8f420faf346413307f31d0daf35c73c18ece416f1c9f96d7944619b48584",
+    "work-items/bound-claude-briefing-context/bound-claude-briefing-context.s04.acceptance-criteria.md": "527ff37b95dc84721693da329ebafd7ad1f2832feb4c4d62f537a08665b75b8f",
+    "work-items/bound-claude-briefing-context/bound-claude-briefing-context.s06.task-breakdown.md": "6c597d44005966041a37c4e884c37d0a3a6b0b72c812382e6bd05ba41fedec65"
+  }
+}

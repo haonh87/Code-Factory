@@ -245,6 +245,7 @@ function hookBrief(result) {
   assert.deepEqual(Object.keys(envelope), ["hookSpecificOutput"]);
   assert.equal(envelope.hookSpecificOutput.hookEventName, "SessionStart");
   assert.equal(typeof envelope.hookSpecificOutput.additionalContext, "string");
+  assert.ok(envelope.hookSpecificOutput.additionalContext.length <= 10000, "hook context exceeds 10000 UTF-16 units");
   assert.ok(Buffer.byteLength(result.stdout) <= 16385, "hook stdout exceeds 16KiB plus newline");
   return JSON.parse(envelope.hookSpecificOutput.additionalContext);
 }
@@ -297,6 +298,111 @@ test("Claude hook keeps missing context and work-item selection explicit", (t) =
   assert.equal(missing.status, "context_missing");
   assert.equal(missing.project_context, null);
 });
+
+test("Claude character cap preserves selected state when optional source inventory grows", (t) => {
+  const { project, invoke } = claudeInstalled(t);
+  item(project);
+  for (let i = 0; i < 60; i++) {
+    const slug = "closed-" + String(i).padStart(3, "0");
+    const dir = path.join(project, "work-items", slug);
+    fs.mkdirSync(dir);
+    fs.writeFileSync(path.join(dir, slug + ".work-item-report.json"), JSON.stringify({
+      work_item_slug: slug, protocol_status: "DONE", current_step: "s08",
+    }));
+  }
+  const direct = JSON.parse(invoke().stdout);
+  assert.ok(JSON.stringify(direct).length > 10000);
+  assert.ok(Buffer.byteLength(JSON.stringify(direct)) < 16384);
+  assert.equal(direct.truncated, false);
+  for (const source of ["startup", "resume", "clear", "compact"]) {
+    const b = hookBrief(invoke(["--hook", "--work-item", "repair"], { source }));
+    assert.equal(b.truncated, true);
+    assert.equal(b.selected_work_item, "repair");
+    assert.equal(b.status, "context_available");
+    assert.equal(b.approval_verification, "not_verified_by_briefing");
+    assert.deepEqual(b.work_items, direct.work_items);
+  }
+  assert.deepEqual(JSON.parse(invoke().stdout), direct);
+});
+
+test("Claude budget retains the selected handoff among many active items", (t) => {
+  const { project, invoke } = claudeInstalled(t);
+  item(project, "selected");
+  const expected = hookBrief(invoke(["--hook"])).work_items[0];
+  for (let i = 0; i < 80; i++) item(project, "active-" + i);
+  const selected = hookBrief(invoke(["--hook", "--work-item", "selected"]));
+  assert.equal(selected.truncated, true);
+  assert.equal(selected.selected_work_item, "selected");
+  assert.deepEqual(selected.work_items.find((x) => x.slug === "selected"), expected);
+  const unselected = hookBrief(invoke(["--hook"]));
+  assert.equal(unselected.selected_work_item, null);
+  assert.equal(unselected.truncated, true);
+  assert.equal(unselected.status, "context_budget_exceeded");
+  assert.match(unselected.warnings.join(" "), /select|canonical/i);
+});
+
+test("Claude character budget accepts exactly 10000 units and truncates at 10001", (t) => {
+  const { project, invoke } = claudeInstalled(t);
+  item(project);
+  const file = path.join(project, "work-items/repair/repair.work-item-report.json");
+  const report = JSON.parse(fs.readFileSync(file));
+  report.required_actions = [""];
+  fs.writeFileSync(file, JSON.stringify(report));
+  const overhead = JSON.stringify(JSON.parse(invoke().stdout)).length;
+  for (const size of [10000, 10001]) {
+    report.required_actions = ["x".repeat(size - overhead)];
+    fs.writeFileSync(file, JSON.stringify(report));
+    const direct = JSON.parse(invoke().stdout);
+    assert.equal(JSON.stringify(direct).length, size);
+    const b = hookBrief(invoke(["--hook"]));
+    assert.equal(b.truncated, size > 10000);
+    assert.deepEqual(b.work_items, direct.work_items);
+  }
+});
+
+test("Claude hook rejects linked canonical context without emitting outside content", (t) => {
+  const { project, root, invoke } = claudeInstalled(t);
+  const file = path.join(project, "project-context/project-context.md");
+  const outside = path.join(root, "outside-context.md");
+  fs.writeFileSync(outside, "outside content must not be read");
+  fs.unlinkSync(file);
+  fs.symlinkSync(outside, file);
+  const result = invoke(["--hook"]);
+  assert.equal(result.status, 1);
+  assert.equal(result.stdout, "");
+  assert.match(result.stderr, /linked context path/);
+  assert.ok(!result.stderr.includes("outside content"));
+});
+
+for (const [label, text] of [
+  ["ASCII", "x"], ["escaping", '"\\'], ["Vietnamese", "Tiếng Việt"], ["astral", "🚀"],
+]) {
+  test("Claude oversized " + label + " fields retain explicit source fallbacks", (t) => {
+    const { project, invoke } = claudeInstalled(t);
+    item(project);
+    const reportPath = path.join(project, "work-items/repair/repair.work-item-report.json");
+    const report = JSON.parse(fs.readFileSync(reportPath));
+    report.blockers = [{ id: "blocker", text: text.repeat(12000) }];
+    report.required_actions = [text.repeat(12000)];
+    fs.writeFileSync(reportPath, JSON.stringify(report));
+    const note = path.join(project, "work-items/repair/repair.s07.implementation.md");
+    fs.writeFileSync(note, "## Session Handoff\n" + text.repeat(12000));
+    const b = hookBrief(invoke(["--hook", "--work-item", "repair"]));
+    assert.equal(b.truncated, true);
+    assert.equal(b.approval_verification, "not_verified_by_briefing");
+    const selected = b.work_items.find((x) => x.slug === "repair");
+    assert.ok(selected);
+    assert.equal(selected.reported_status, "ACTIVE");
+    assert.equal(selected.current_step, "s07");
+    assert.equal(selected.reported_approval_status, "APPROVED");
+    assert.match(JSON.stringify(selected.blockers), /read source/i);
+    assert.match(JSON.stringify(selected.next_actions), /read source/i);
+    assert.equal(selected.handoff.path, "work-items/repair/repair.s07.implementation.md");
+    assert.match(selected.handoff.sha256, /^[a-f0-9]{64}$/);
+    assert.match(selected.handoff.text, /truncated|read owning note/i);
+    assert.deepEqual(JSON.parse(fs.readFileSync(reportPath)), report);
+  });
+}
 
 test("Claude checkpoint hooks stay silent and rejected hook input emits no context", (t) => {
   const { project, helper, invoke } = claudeInstalled(t);

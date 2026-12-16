@@ -1,0 +1,79 @@
+Code Factory context unavailable: Invalid work-item selection
+Code Factory context unavailable: Refusing linked context path: project-context/project-context.md
+ERROR: Missing source file: /Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/bound-claude-briefing-context/packages/workflow-bundle/runtime/codex/AGENTS.global.md
+✔ project upgrade preserves user instructions and installs bounded project context entrypoint (9.043542ms)
+✔ global Codex has a native AGENTS entrypoint while retaining legacy policy (2.584167ms)
+✔ malformed managed markers fail before changing user bytes (0.903459ms)
+✔ project destination symlink cannot overwrite outside instruction file (0.878083ms)
+✔ briefing recovers actual context and canonical handoff without creating workflow artifacts (47.32875ms)
+✔ multiple active items require selection; unknown item and escaped root fail (109.533ms)
+✔ cross-harness checkpoints retain references; changed source is stale not silently trusted (151.178834ms)
+✔ context reader denies symlink context; oversized briefing is explicitly truncated (72.392791ms)
+✔ installed Claude SessionStart delivers context and handoff through the documented envelope (375.70325ms)
+✔ Claude hook output accounts for JSON escaping in its total byte budget (76.95825ms)
+✔ Claude hook keeps missing context and work-item selection explicit (79.486584ms)
+✔ Claude checkpoint hooks stay silent and rejected hook input emits no context (112.944417ms)
+✔ Claude custom hooks survive repeat installation and edited managed hook conflicts (4.297125ms)
+✔ rollback restores previous user instructions and refuses subsequent user edits (2.739292ms)
+✔ integration upgrades a read-only project root and restores original permission (2.942709ms)
+✔ install bootstraps project context from sources without inventing project facts (2.875417ms)
+✖ status diagnoses explicit unregistered project without writing and without claiming live verification (34.43525ms)
+✔ init installs project lifecycle for both supported harnesses and preserves existing context (14.735083ms)
+✔ rollback after a version upgrade restores prior manifest so reinstall stays idempotent (5.558125ms)
+✔ opt-in companion config uses exact project scope and preserves other MCP servers (4.054875ms)
+✔ read-only briefing exposes a pending proposal without inferring approval (39.57225ms)
+✔ an in-progress managed installation blocks a concurrent writer before file changes (1.06975ms)
+✖ explicit project update does not mutate or preflight other registered projects (1.076584ms)
+✔ status binds a recorded lifecycle observation to installed bytes, sources and evidence (24.442375ms)
+✔ known legacy full-policy entrypoint migrates to a bounded bridge with exact rollback (4.400708ms)
+✔ large unowned instructions keep their exact bytes while lifecycle bridge remains discoverable first (3.143041ms)
+✔ branch switch and lost/corrupt caches recover from canonical sources (256.241416ms)
+✔ Claude checkpoint events isolate simultaneous session identities and survive missing end hook (81.447209ms)
+✔ interrupted managed transaction restores existing bytes and removes partial files (3.379291ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 27
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1567.820583
+
+✖ failing tests:
+
+test at packages/workflow-bundle/test/project-context-lifecycle.test.js:390:1
+✖ status diagnoses explicit unregistered project without writing and without claiming live verification (34.43525ms)
+  Error: Command failed: /opt/homebrew/Cellar/node/26.5.0_1/bin/node /Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/bound-claude-briefing-context/packages/workflow-bundle/scripts/workflow-bundle-cli.js status --mode codex --runtime-home /var/folders/w2/l4tbcf3d0_196pvyvzsdm81h0000gn/T/wfc-context-WxDek8/home --project-root /var/folders/w2/l4tbcf3d0_196pvyvzsdm81h0000gn/T/wfc-context-WxDek8/project --json
+  ERROR: Missing source file: /Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/bound-claude-briefing-context/packages/workflow-bundle/runtime/codex/AGENTS.global.md
+  
+      at genericNodeError (node:internal/errors:999:15)
+      at wrappedFn (node:internal/errors:544:14)
+      at checkExecSyncError (node:child_process:942:11)
+      at execFileSync (node:child_process:978:15)
+      at TestContext.<anonymous> (/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/bound-claude-briefing-context/packages/workflow-bundle/test/project-context-lifecycle.test.js:395:18)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12) {
+    status: 1,
+    signal: null,
+    output: [ null, '', 'ERROR: Missing source file: /Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/bound-claude-briefing-context/packages/workflow-bundle/runtime/codex/AGENTS.global.md\n' ],
+    pid: 9216,
+    stdout: '',
+    stderr: 'ERROR: Missing source file: /Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/bound-claude-briefing-context/packages/workflow-bundle/runtime/codex/AGENTS.global.md\n'
+  }
+
+test at packages/workflow-bundle/test/project-context-lifecycle.test.js:551:1
+✖ explicit project update does not mutate or preflight other registered projects (1.076584ms)
+  Error: Missing source file: /Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/bound-claude-briefing-context/packages/workflow-bundle/runtime/codex/AGENTS.global.md
+      at assertBundleSources (/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/bound-claude-briefing-context/packages/workflow-bundle/scripts/workflow-bundle-utils.js:463:11)
+      at getRuntimeContext (/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/bound-claude-briefing-context/packages/workflow-bundle/scripts/workflow-bundle-cli.js:242:3)
+      at applyInstallOrUpdate (/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/bound-claude-briefing-context/packages/workflow-bundle/scripts/workflow-bundle-cli.js:433:19)
+      at TestContext.<anonymous> (/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/bound-claude-briefing-context/packages/workflow-bundle/test/project-context-lifecycle.test.js:563:3)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7)

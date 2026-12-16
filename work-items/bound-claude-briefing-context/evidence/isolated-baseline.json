@@ -1,0 +1,27 @@
+{
+  "observed_at": "2026-12-15T06:10:32.798196+00:00",
+  "source_sha": "fea9604496852ab4c9acf789604316ea21c55f4a",
+  "temporary_copy": "/var/folders/w2/l4tbcf3d0_196pvyvzsdm81h0000gn/T/cf-briefing-baseline-n8ihv_dr",
+  "archive_sha256": "12c62657d3d16d5a367e275a4681e499e78e934c8f0be965d744a5b7ab44c35e",
+  "checks": [
+    {
+      "name": "sync",
+      "command": [
+        "node",
+        "packages/workflow-bundle/scripts/sync-workflow-bundle-runtime.js"
+      ],
+      "cwd": "/var/folders/w2/l4tbcf3d0_196pvyvzsdm81h0000gn/T/cf-briefing-baseline-n8ihv_dr",
+      "exit_code": 0
+    },
+    {
+      "name": "lifecycle",
+      "command": [
+        "node",
+        "--test",
+        "packages/workflow-bundle/test/project-context-lifecycle.test.js"
+      ],
+      "cwd": "/var/folders/w2/l4tbcf3d0_196pvyvzsdm81h0000gn/T/cf-briefing-baseline-n8ihv_dr",
+      "exit_code": 0
+    }
+  ]
+}

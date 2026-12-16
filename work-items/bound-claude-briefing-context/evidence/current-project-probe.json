@@ -1,0 +1,18 @@
+{
+  "observed_at": "2026-12-15T13:01:05.060Z",
+  "method": "Read-only render comparison on the same canonical project; no hooks or models executed",
+  "project_root": "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory",
+  "before": {
+    "context_utf16_units": 14593,
+    "envelope_bytes": 15251,
+    "truncated": false,
+    "selected_work_item": "code-factory-holistic-audit-remediation"
+  },
+  "after": {
+    "context_utf16_units": 6176,
+    "envelope_bytes": 6466,
+    "truncated": true,
+    "selected_work_item": "code-factory-holistic-audit-remediation"
+  },
+  "work_items_exactly_preserved": true
+}

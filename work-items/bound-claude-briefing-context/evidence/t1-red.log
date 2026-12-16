@@ -1,0 +1,171 @@
+✔ installed Claude SessionStart delivers context and handoff through the documented envelope (387.786333ms)
+✔ Claude hook output accounts for JSON escaping in its total byte budget (80.119542ms)
+✔ Claude hook keeps missing context and work-item selection explicit (81.376792ms)
+✖ Claude character cap preserves selected state when optional source inventory grows (101.897167ms)
+✖ Claude budget retains the selected handoff among many active items (119.03875ms)
+✖ Claude oversized ASCII fields retain explicit source fallbacks (44.941542ms)
+✖ Claude oversized escaping fields retain explicit source fallbacks (44.692541ms)
+✖ Claude oversized Vietnamese fields retain explicit source fallbacks (47.450333ms)
+✖ Claude oversized astral fields retain explicit source fallbacks (43.744208ms)
+✔ Claude checkpoint hooks stay silent and rejected hook input emits no context (111.421ms)
+✔ Claude custom hooks survive repeat installation and edited managed hook conflicts (4.306417ms)
+✔ Claude checkpoint events isolate simultaneous session identities and survive missing end hook (82.740333ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 6
+ℹ fail 6
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1193.341083
+
+✖ failing tests:
+
+test at packages/workflow-bundle/test/project-context-lifecycle.test.js:302:1
+✖ Claude character cap preserves selected state when optional source inventory grows (101.897167ms)
+  AssertionError [ERR_ASSERTION]: hook context exceeds 10000 UTF-16 units
+      at hookBrief (/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/bound-claude-briefing-context/packages/workflow-bundle/test/project-context-lifecycle.test.js:248:10)
+      at TestContext.<anonymous> (/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/bound-claude-briefing-context/packages/workflow-bundle/test/project-context-lifecycle.test.js:318:15)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at packages/workflow-bundle/test/project-context-lifecycle.test.js:328:1
+✖ Claude budget retains the selected handoff among many active items (119.03875ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + undefined
+  - {
+  -   blockers: [],
+  -   current_step: 's07',
+  -   handoff: {
+  -     path: 'work-items/selected/selected.s07.implementation.md',
+  -     sha256: 'c80ab3412cab46e1fd5e36de8843c9781f6b245ce1b212a280a121ac9dce0c9b',
+  -     text: 'Decision D17: masked fixtures only. Next: run regression.'
+  -   },
+  -   next_actions: [
+  -     'Run regression before QC'
+  -   ],
+  -   reported_approval_status: 'APPROVED',
+  -   reported_status: 'ACTIVE',
+  -   slug: 'selected',
+  -   source: 'work-items/selected/selected.work-item-report.json'
+  - }
+  
+      at TestContext.<anonymous> (/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/bound-claude-briefing-context/packages/workflow-bundle/test/project-context-lifecycle.test.js:336:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: { slug: 'selected', source: 'work-items/selected/selected.work-item-report.json', reported_status: 'ACTIVE', current_step: 's07', reported_approval_status: 'APPROVED', blockers: [], next_actions: [ 'Run regression before QC' ], handoff: { path: 'work-items/selected/selected.s07.implementation.md', sha256: 'c80ab3412cab46e1fd5e36de8843c9781f6b245ce1b212a280a121ac9dce0c9b', text: 'Decision D17: masked fixtures only. Next: run regression.' } },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at packages/workflow-bundle/test/project-context-lifecycle.test.js:347:3
+✖ Claude oversized ASCII fields retain explicit source fallbacks (44.941542ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 'APPROVED'
+  
+      at TestContext.<anonymous> (/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/bound-claude-briefing-context/packages/workflow-bundle/test/project-context-lifecycle.test.js:364:12)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'APPROVED',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at packages/workflow-bundle/test/project-context-lifecycle.test.js:347:3
+✖ Claude oversized escaping fields retain explicit source fallbacks (44.692541ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 'APPROVED'
+  
+      at TestContext.<anonymous> (/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/bound-claude-briefing-context/packages/workflow-bundle/test/project-context-lifecycle.test.js:364:12)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'APPROVED',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at packages/workflow-bundle/test/project-context-lifecycle.test.js:347:3
+✖ Claude oversized Vietnamese fields retain explicit source fallbacks (47.450333ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 'APPROVED'
+  
+      at TestContext.<anonymous> (/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/bound-claude-briefing-context/packages/workflow-bundle/test/project-context-lifecycle.test.js:364:12)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'APPROVED',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at packages/workflow-bundle/test/project-context-lifecycle.test.js:347:3
+✖ Claude oversized astral fields retain explicit source fallbacks (43.744208ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 'APPROVED'
+  
+      at TestContext.<anonymous> (/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/bound-claude-briefing-context/packages/workflow-bundle/test/project-context-lifecycle.test.js:364:12)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'APPROVED',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

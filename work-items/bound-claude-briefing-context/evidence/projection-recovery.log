@@ -1,0 +1,10 @@
+OK: disposition noop for 'bound-claude-briefing-context' | operation_id=9cb252eb-1965-468f-8599-3de116aed8e4
+{
+  "outcome": "NOOP",
+  "work_item_slug": "bound-claude-briefing-context",
+  "operation_id": "9cb252eb-1965-468f-8599-3de116aed8e4",
+  "state_id": "di:ec941c52472b059417633569528350b4679fff003444932f0c1e14d4caeeb26a",
+  "source_collection": "required_actions",
+  "signature_verified": true,
+  "projection_status": "SYNCED"
+}

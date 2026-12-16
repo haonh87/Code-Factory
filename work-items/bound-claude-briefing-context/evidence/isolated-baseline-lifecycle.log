@@ -1,0 +1,39 @@
+Code Factory context unavailable: Invalid work-item selection
+Code Factory context unavailable: Refusing linked context path: project-context/project-context.md
+✔ project upgrade preserves user instructions and installs bounded project context entrypoint (10.538583ms)
+✔ global Codex has a native AGENTS entrypoint while retaining legacy policy (2.86325ms)
+✔ malformed managed markers fail before changing user bytes (1.046458ms)
+✔ project destination symlink cannot overwrite outside instruction file (1.041625ms)
+✔ briefing recovers actual context and canonical handoff without creating workflow artifacts (41.04325ms)
+✔ multiple active items require selection; unknown item and escaped root fail (118.157792ms)
+✔ cross-harness checkpoints retain references; changed source is stale not silently trusted (206.080166ms)
+✔ context reader denies symlink context; oversized briefing is explicitly truncated (86.692917ms)
+✔ installed Claude SessionStart delivers context and handoff through the documented envelope (424.8115ms)
+✔ Claude hook output accounts for JSON escaping in its total byte budget (82.477791ms)
+✔ Claude hook keeps missing context and work-item selection explicit (82.214417ms)
+✔ Claude checkpoint hooks stay silent and rejected hook input emits no context (131.635875ms)
+✔ Claude custom hooks survive repeat installation and edited managed hook conflicts (4.566375ms)
+✔ rollback restores previous user instructions and refuses subsequent user edits (4.260292ms)
+✔ integration upgrades a read-only project root and restores original permission (3.156167ms)
+✔ install bootstraps project context from sources without inventing project facts (3.382167ms)
+✔ status diagnoses explicit unregistered project without writing and without claiming live verification (59.282583ms)
+✔ init installs project lifecycle for both supported harnesses and preserves existing context (14.427291ms)
+✔ rollback after a version upgrade restores prior manifest so reinstall stays idempotent (6.690334ms)
+✔ opt-in companion config uses exact project scope and preserves other MCP servers (4.829792ms)
+✔ read-only briefing exposes a pending proposal without inferring approval (45.058708ms)
+✔ an in-progress managed installation blocks a concurrent writer before file changes (1.496084ms)
+✔ explicit project update does not mutate or preflight other registered projects (20.824458ms)
+✔ status binds a recorded lifecycle observation to installed bytes, sources and evidence (29.851ms)
+✔ known legacy full-policy entrypoint migrates to a bounded bridge with exact rollback (4.101334ms)
+✔ large unowned instructions keep their exact bytes while lifecycle bridge remains discoverable first (3.205417ms)
+✔ branch switch and lost/corrupt caches recover from canonical sources (273.195292ms)
+✔ Claude checkpoint events isolate simultaneous session identities and survive missing end hook (81.211709ms)
+✔ interrupted managed transaction restores existing bytes and removes partial files (2.79725ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 29
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1792.9045

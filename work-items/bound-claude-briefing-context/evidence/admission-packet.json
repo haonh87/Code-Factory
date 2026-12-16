@@ -1,0 +1,19 @@
+{
+  "project_root": "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/bound-claude-briefing-context",
+  "node": "/opt/homebrew/bin/node",
+  "protected": {
+    "packages/workflow-bundle/scripts/workflow-session-context.js": "1eac88f2c88dfe5780276dc63974d81b1442bab713891486beff9ab7eddce455",
+    "packages/workflow-bundle/test/project-context-lifecycle.test.js": "dbfff32eeddd97865c3c749fb9190a09a68561a7554061dac8f483b9ec1b57d3",
+    "work-items/bound-claude-briefing-context/bound-claude-briefing-context.s06.task-breakdown.md": "5cf6c86ba19e187bad9b418be03a04daa8506a1dec09aeb8ba5a478c514105a8",
+    "work-items/bound-claude-briefing-context/bound-claude-briefing-context.s01.restate.md": "2d1be5f290d3fb54b0510d7630127dc9e92e22dca9bfe7c86687c9f73979f026",
+    "work-items/bound-claude-briefing-context/bound-claude-briefing-context.s04.acceptance-criteria.md": "52dabd481af4769b08cbf3bacb16c6a8d3e56d527ed1db2edb3dd4a971598b4f",
+    "work-items/bound-claude-briefing-context/evidence/readiness-review.md": "134076cdd2b884a7c6f3f580a000ba1fb6d494c976a0fc21b2f560076767756f",
+    "work-items/bound-claude-briefing-context/evidence/character-cap-repro.test.cjs": "4acb4e9be7792ee76bb1de196621dc38cd9bf0b49e90f01aef9768bbd3f4b624",
+    "work-items/bound-claude-briefing-context/evidence/sign-admission.py": "a5bf4830fe54527383c1903d575890616acb893ee22ef5a1842160ec78772f6f"
+  },
+  "admission_reasons": {
+    "blockers: Có work item gần nghĩa cần review: fix-claude-sessionstart-context, claude-hooks-instincts-adoption, fix-update-source-resolution": "Admit the existing bounded character-cap successor. Prior items own envelope/byte budgeting, legacy hooks/instincts and update source resolution respectively; preserve their completion and receipts.",
+    "required_actions: Làm rõ scope để chốt single hay split.": "One coupled maintenance outcome: bound hook context while preserving selected state; retain one existing work item.",
+    "required_actions: Review existing work-items/changes trước khi scaffold.": "Reviewed all three matches and the exact two-source-file scope in readiness-review.md; resume the existing candidate without duplicate scaffolding or inherited approval."
+  }
+}

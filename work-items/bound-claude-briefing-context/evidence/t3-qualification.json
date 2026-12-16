@@ -1,0 +1,48 @@
+{
+  "observed_at": "2026-12-15T12:59:16.068718+00:00",
+  "temporary_copy": "/var/folders/w2/l4tbcf3d0_196pvyvzsdm81h0000gn/T/cf-briefing-qualification-8at_r5et",
+  "node": "v26.5.0",
+  "base": "fea9604496852ab4c9acf789604316ea21c55f4a",
+  "source_hashes": {
+    "packages/workflow-bundle/scripts/workflow-session-context.js": "ac8cdb7efe26bc7f622ceb6d0af3c9a41b0b9bb74bc0f0c8e167df289fdeddbe",
+    "packages/workflow-bundle/test/project-context-lifecycle.test.js": "e8abf596d332d9f47d1f5a69da166106e44f7b34a9789ebfe2a95c471d2388a0"
+  },
+  "checks": [
+    {
+      "name": "sync",
+      "command": [
+        "node",
+        "packages/workflow-bundle/scripts/sync-workflow-bundle-runtime.js"
+      ],
+      "cwd": "/var/folders/w2/l4tbcf3d0_196pvyvzsdm81h0000gn/T/cf-briefing-qualification-8at_r5et",
+      "exit_code": 0,
+      "log": "work-items/bound-claude-briefing-context/evidence/t3-sync.log",
+      "log_sha256": "eaf29439000b6ee63b37674238106cdbd6bd6f91fac4fb8a069caab4645fcd41"
+    },
+    {
+      "name": "lifecycle",
+      "command": [
+        "node",
+        "--test",
+        "packages/workflow-bundle/test/project-context-lifecycle.test.js"
+      ],
+      "cwd": "/var/folders/w2/l4tbcf3d0_196pvyvzsdm81h0000gn/T/cf-briefing-qualification-8at_r5et",
+      "exit_code": 0,
+      "log": "work-items/bound-claude-briefing-context/evidence/t3-lifecycle.log",
+      "log_sha256": "deec5e687a5d1781726acd18a153ac9907f4d891356ab135b29889bff0d5b6f0"
+    },
+    {
+      "name": "pack-audit",
+      "command": [
+        "node",
+        "packages/workflow-bundle/scripts/audit-workflow-pack.js",
+        "--repo-root",
+        "."
+      ],
+      "cwd": "/var/folders/w2/l4tbcf3d0_196pvyvzsdm81h0000gn/T/cf-briefing-qualification-8at_r5et",
+      "exit_code": 0,
+      "log": "work-items/bound-claude-briefing-context/evidence/t3-pack-audit.log",
+      "log_sha256": "077ee060fccb636c64b9c0036b548319c194613ffcdef1573925656604b22470"
+    }
+  ]
+}

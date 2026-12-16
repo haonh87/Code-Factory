@@ -1,0 +1,16 @@
+{
+  "project_root": "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/bound-claude-briefing-context",
+  "node": "/opt/homebrew/bin/node",
+  "sources": {
+    "packages/workflow-bundle/scripts/workflow-session-context.js": "1eac88f2c88dfe5780276dc63974d81b1442bab713891486beff9ab7eddce455",
+    "packages/workflow-bundle/test/project-context-lifecycle.test.js": "dbfff32eeddd97865c3c749fb9190a09a68561a7554061dac8f483b9ec1b57d3"
+  },
+  "hosts": {
+    "work-items/bound-claude-briefing-context/bound-claude-briefing-context.s06.task-breakdown.md": "15fadb881b015ced82902f508a1e4033ca176941b0f0caaa00b3c22452923d1f",
+    "work-items/bound-claude-briefing-context/bound-claude-briefing-context.s01.restate.md": "26a784c0dda7b309831a71f6b1b4bff5a482768a7fe0c4abeed9925c759e935c",
+    "work-items/bound-claude-briefing-context/bound-claude-briefing-context.s04.acceptance-criteria.md": "3c3b99fadf0869160cce014a82d7457c5f88060e727d9aed4ed2d6d0d78ebc4d",
+    "product-specs/cards/bound-claude-briefing-context.md": "e2c34831e167cdea3478caee63eed6502740456a9ecbcc72a9d72c6fde543ef0"
+  },
+  "card": "product-specs/cards/bound-claude-briefing-context.md",
+  "review": "work-items/bound-claude-briefing-context/evidence/readiness-review.txt"
+}

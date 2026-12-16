@@ -1,0 +1,103 @@
+# Review packet: bound Claude briefing context
+
+Status: READY_FOR_CONTENT_REVIEW; native protocol remains PROPOSED / PENDING_REVIEW.
+Prepared 2026-12-14. No production source or canonical authoring note has changed.
+
+## Problem and direct evidence
+
+The installed Claude helper emits 14593 UTF-16 units in additionalContext and reports
+truncated=false. Its outer output is 15252 bytes, within its 16KiB-only budget.
+The official Claude hook contract caps additionalContext at 10000 characters:
+[official reference](https://code.claude.com/docs/en/hooks#json-output).
+
+The isolated [reproducer](character-cap-repro.test.cjs) uses 60 synthetic terminal reports,
+one selected active item and a handoff. Its [RED log](character-cap-red.log) records
+10335 characters / 11047 envelope bytes, with the expected character-budget assertion.
+The fixture passes the old byte check. This is an assertion failure, not a setup error.
+Temporary fixtures are removed; no live hook, model, transcript or install is used.
+
+[Source baseline hashes](source-baseline.json) bind the two intended source files.
+Neither file differs between this child's base fea9604496852ab4c9acf789604316ea21c55f4a
+and cached origin/main d69c318afc2944e599ed056052e779a4cd529910.
+Later main changes include README publication corrections and Vietnamese communication
+instructions; the child must preserve those changes during eventual integration.
+
+## Exact proposed scope
+
+Only these canonical source/test paths would be edited after verified activation:
+
+- packages/workflow-bundle/scripts/workflow-session-context.js
+- packages/workflow-bundle/test/project-context-lifecycle.test.js
+
+Child s07/s08 and evidence would record progress and verification. Runtime generation
+would run in a temporary qualification copy. No live installs, global/project settings,
+other hooks, CLI options, JSON fields, release assets, publication or merge is included.
+
+The existing defect is an implementation omission in transport budgeting. No new product
+behavior or public data shape is proposed. Keep the existing Light candidate; do not
+create a duplicate or silently change its governance model.
+
+## Acceptance criteria
+
+| ID | Required outcome | Verification |
+| --- | --- | --- |
+| AC-001 | additionalContext parses as JSON, uses at most 10000 UTF-16 units; outer envelope remains within 16384 bytes excluding newline. | ASCII 10001–16384 range, quote/backslash, Vietnamese and astral-symbol fixtures across startup/resume/clear/compact. |
+| AC-002 | Optional inventory growth preserves selected slug/status/step, approval disclaimer, bounded blockers/actions and handoff source reference. Any reduction sets truncated=true. | Large terminal-report inventory with a bounded selected item; compare exact selected fields before/after. |
+| AC-003 | Oversized individual fields and item sets retain explicit truncation/canonical-source fallback. No empty blockers, approval or completion are fabricated. | Long blocker/action/handoff and multiple active items; check existing missing/selection/fallback states. |
+| AC-004 | Direct raw CLI, missing context, source containment, item selection and silent PreCompact/SessionEnd remain compatible. | Existing lifecycle tests plus negative cross-root/symlink fixtures. |
+| AC-005 | Exact RED/GREEN, lifecycle regression, workflow checks and isolated runtime qualification pass; protected sources stay unchanged. | Source/test hashes, commands/cwd/environment/exit codes/logs and separate review verdicts. |
+
+Use JavaScript string length as a conservative UTF-16-unit measure. Keep the byte limit
+as a separate transport requirement. Never truncate a serialized JSON string.
+
+## Approach and execution plan
+
+Option A: lower the global byte budget and reuse the blanket fallback. Rejected because
+it changes direct CLI behavior and can unnecessarily discard actionable selected state.
+
+Option B, recommended: hook-only character measurement plus the current byte measurement.
+Reduce source inventory and optional context text first, preserving selected state.
+Then apply explicit existing field/source fallbacks where individually oversized.
+Serialize the structured result after each reduction. Keep direct mode unchanged.
+
+| Task | Depends on | Exact work | Verify |
+| --- | --- | --- | --- |
+| T1 | Verified admission/readiness/activation | Add canonical character-cap and selected-state regressions to project-context-lifecycle.test.js, using the evidence fixture as a starting point. | Run node --test packages/workflow-bundle/test/project-context-lifecycle.test.js; record assertion-based RED before source edits. |
+| T2 | T1 | Change workflow-session-context.js only, with hook-specific reductions; extend focused edge cases in the same test file. | Same test command GREEN; check all AC-001..004 cases. |
+| T3 | T2 | Review Spec Compliance before Code Quality; run complete lifecycle file and pack audit. Generate runtime only in a temporary source copy. | node packages/workflow-bundle/scripts/audit-workflow-pack.js --repo-root .; supported runtime parity check; UTF-8 and git diff --check. |
+| T4 | T3 | Bind exact source and test identities, command results and AC coverage in child s08; prepare human QC DoD. | Scoped naming/governance/planning/SDD validation and frozen-host preservation. |
+
+No subagents are needed. Retain the existing isolated worktree. Source rollback is the
+bounded revert; no stored-state migration or live-install rollback is part of this child.
+
+## Concrete admission disposition
+
+The current native report has one overlap blocker and two required actions:
+
+1. The near matches have different boundaries:
+   - fix-claude-sessionstart-context owns the completed hook-envelope/byte-budget fix.
+     This candidate is its distinct character-cap successor; no old receipt is inherited.
+   - claude-hooks-instincts-adoption owns legacy hooks and instincts, not this managed helper.
+   - fix-update-source-resolution owns update source resolution, not serialization.
+2. Keep one work item: budget and selected-state preservation form one coupled outcome.
+3. Reuse this existing proposal after signed scope/dedup disposition; do not scaffold another.
+
+Recommended Maintainer decision: admit this bounded successor while preserving all
+predecessor history and signatures. Native disposition IDs must be re-read at signing;
+never copy stale IDs from a report into an operation.
+
+## Gate boundary and next action
+
+Canonical s01/s04/s06 are filesystem read-only (0444), and the native report is PROPOSED
+with no grants or trusted work-item receipt. The attempted draft write was denied;
+hash verification proves all three notes and the report remain byte-identical.
+This packet is stored in evidence so the review can proceed without bypassing that lock.
+
+After human admission, use the supported resume-proposal path to open authoring, fill
+the existing notes and Spec Card from this packet, then finalize their content and
+independently sign the applicable readiness gates. Do not downgrade this legacy Light
+candidate to a reduced adaptive gate set without an explicit native routing decision.
+No source edit or ACTIVE claim precedes signature/digest verification.
+
+Parent M10 remains PARTIAL. M11 still depends on final findings/language evidence and
+an explicit QC opening. This packet requests no master DoD, release or install.

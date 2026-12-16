@@ -1,0 +1,20 @@
+✔ installed Claude SessionStart delivers context and handoff through the documented envelope (380.631291ms)
+✔ Claude hook output accounts for JSON escaping in its total byte budget (80.146375ms)
+✔ Claude hook keeps missing context and work-item selection explicit (80.452916ms)
+✔ Claude character cap preserves selected state when optional source inventory grows (268.621958ms)
+✔ Claude budget retains the selected handoff among many active items (162.9315ms)
+✔ Claude oversized ASCII fields retain explicit source fallbacks (44.859834ms)
+✔ Claude oversized escaping fields retain explicit source fallbacks (45.353625ms)
+✔ Claude oversized Vietnamese fields retain explicit source fallbacks (50.036ms)
+✔ Claude oversized astral fields retain explicit source fallbacks (43.947458ms)
+✔ Claude checkpoint hooks stay silent and rejected hook input emits no context (111.262708ms)
+✔ Claude custom hooks survive repeat installation and edited managed hook conflicts (4.351584ms)
+✔ Claude checkpoint events isolate simultaneous session identities and survive missing end hook (79.493542ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1392.806125

@@ -1,0 +1,55 @@
+{
+  "observed_at": "2026-12-15T13:01:05.013Z",
+  "dispositions": [
+    {
+      "operation": "76f84216-53ca-46af-8cd5-475ca60960bd",
+      "signature_valid": true
+    },
+    {
+      "operation": "9cb252eb-1965-468f-8599-3de116aed8e4",
+      "signature_valid": true
+    },
+    {
+      "operation": "69acf8a9-2414-45ad-a974-e08b84330db0",
+      "signature_valid": true
+    }
+  ],
+  "gates": [
+    {
+      "gate": "spec",
+      "signature_valid": true,
+      "artifact_ref": "work-items/bound-claude-briefing-context/bound-claude-briefing-context.s04.acceptance-criteria.md",
+      "sha256": "527ff37b95dc84721693da329ebafd7ad1f2832feb4c4d62f537a08665b75b8f",
+      "digest_match": true
+    },
+    {
+      "gate": "dor",
+      "signature_valid": true,
+      "artifact_ref": "work-items/bound-claude-briefing-context/bound-claude-briefing-context.s04.acceptance-criteria.md",
+      "sha256": "527ff37b95dc84721693da329ebafd7ad1f2832feb4c4d62f537a08665b75b8f",
+      "digest_match": true
+    },
+    {
+      "gate": "approach",
+      "signature_valid": true,
+      "artifact_ref": "work-items/bound-claude-briefing-context/bound-claude-briefing-context.s06.task-breakdown.md",
+      "sha256": "6c597d44005966041a37c4e884c37d0a3a6b0b72c812382e6bd05ba41fedec65",
+      "digest_match": true
+    },
+    {
+      "gate": "task_plan",
+      "signature_valid": true,
+      "artifact_ref": "work-items/bound-claude-briefing-context/bound-claude-briefing-context.s06.task-breakdown.md",
+      "sha256": "6c597d44005966041a37c4e884c37d0a3a6b0b72c812382e6bd05ba41fedec65",
+      "digest_match": true
+    }
+  ],
+  "work_item": true,
+  "protocol_status": "ACTIVE",
+  "step": "s07",
+  "granted_write_paths": [
+    "packages/workflow-bundle/scripts/workflow-session-context.js",
+    "packages/workflow-bundle/test/project-context-lifecycle.test.js"
+  ],
+  "activation_errors": []
+}
