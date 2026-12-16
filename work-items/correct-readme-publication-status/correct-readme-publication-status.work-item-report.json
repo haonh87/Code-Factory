@@ -1,0 +1,353 @@
+{
+  "materialization_status": "READY",
+  "protocol_status": "DONE",
+  "decision_owner": "agent",
+  "protocol_owner": "maintainer",
+  "raw_request_summary": "Correct stale publication facts in the English and Vietnamese root README for the already published v2.11.0. Documentation-only outcome with exact publication evidence.",
+  "request_source": "user",
+  "candidate_count": 1,
+  "split_decision": "single",
+  "dedup_result": "no_conflict",
+  "work_items": [
+    {
+      "work_item_slug": "correct-readme-publication-status",
+      "work_item_title": "Correct Readme Publication Status",
+      "work_item_type": "BUG",
+      "scope_summary": "Correct stale publication facts in the English and Vietnamese root README for the already published v2.11.0. Documentation-only outcome with exact publication evidence.",
+      "primary_outcome": "Correct stale publication facts in the English and Vietnamese root README for the already published v2.11.0. Documentation-only outcome with exact publication evidence.",
+      "in_scope": [],
+      "out_of_scope": [],
+      "planning_track": "quick",
+      "delivery_context": "brownfield",
+      "sdd_mode": "light",
+      "selected_profile": "sdd-light",
+      "sdd_reasons": [],
+      "sdd_preset": "light",
+      "sdd_light_profile": "preview",
+      "governance_profile": "default",
+      "execution_mode": "agentic",
+      "existing_refs": [
+        "work-items/correct-light-router-vietnamese-guidance",
+        "work-items/correct-workflow-authority-guidance",
+        "work-items/mcp-physical-root-containment"
+      ],
+      "collision_notes": [
+        "correct-light-router-vietnamese-guidance (score=2)",
+        "correct-workflow-authority-guidance (score=1)",
+        "mcp-physical-root-containment (score=1)"
+      ],
+      "change_strategy": "none",
+      "change_id": "",
+      "change_reason": "Scope chưa cần change layer riêng.",
+      "change_refs": [],
+      "scaffold_actions": [
+        "npm run scaffold:workflow -- --work-item correct-readme-publication-status --planning-track quick --delivery-context brownfield --sdd-mode light --adaptive-writes true --request-lane documentation --adaptive-source-version 2.11.0 --adaptive-installed-version 2.11.0 --adaptive-installed-version 2.11.0 --adaptive-parity-passed true --explicit-materialization true --override-actor \"human-user\" --override-reason \"User accepted the concrete CF-020 README correction child and continuation sequence in chat; record independent ownership without inheriting master grants.\" --override-at \"2026-12-09T09:51:11Z\"",
+        "npm run validate:workflow -- --workflow-root work-items/correct-readme-publication-status --project-root /Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/correct-readme-publication-status"
+      ],
+      "blockers": [
+        {
+          "id": "se:bdf07d52a001baaf234c1ffe81372a806a6b54ca2f4779823338b729a6040615",
+          "kind": "delivery_blocker",
+          "text": "Có work item gần nghĩa cần review: correct-light-router-vietnamese-guidance, correct-workflow-authority-guidance, mcp-physical-root-containment"
+        }
+      ]
+    }
+  ],
+  "decision_log": [
+    "split_decision=single",
+    "work_item_type=BUG",
+    "delivery_context=brownfield",
+    "dedup_result=needs_review",
+    "change_strategy=none",
+    "planning_track=quick",
+    "governance_profile=default",
+    "sdd_preset=light",
+    "selected_profile=sdd-light",
+    "sdd_mode=light",
+    "sdd_escalation_reasons="
+  ],
+  "work_item_slug": "correct-readme-publication-status",
+  "work_item_type": "BUG",
+  "delivery_context": "brownfield",
+  "workflow_root": "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/correct-readme-publication-status/work-items/correct-readme-publication-status",
+  "current_step": "s08",
+  "granted_write_paths": [
+    "README.md",
+    "README.vi.md",
+    "work-items/correct-readme-publication-status/correct-readme-publication-status.s07.implementation.md",
+    "work-items/correct-readme-publication-status/correct-readme-publication-status.s08.verification.md",
+    "work-items/correct-readme-publication-status/evidence"
+  ],
+  "change_strategy": "none",
+  "change_id": "",
+  "handoff_target": "archive-lifecycle",
+  "required_actions": [
+    {
+      "id": "se:af91816649586c950dc8fbcdf7cfccd527a21a4ec546a1d2c39b2c402a23e796",
+      "kind": "workflow_followup",
+      "text": "Archive the work item when all downstream lifecycle actions are complete."
+    }
+  ],
+  "blockers": [],
+  "refs": [
+    "work-items/correct-light-router-vietnamese-guidance",
+    "work-items/correct-workflow-authority-guidance",
+    "work-items/mcp-physical-root-containment",
+    "work-items/correct-readme-publication-status"
+  ],
+  "audit_events": [
+    "REQUEST_CAPTURED",
+    "CANDIDATE_PROPOSED",
+    "SLUG_LOCKED",
+    "DEDUP_CONFIRMED",
+    "WORKFLOW_SCAFFOLDED",
+    "STEP_OPENED",
+    "WORK_ITEM_APPROVED",
+    "WORK_ITEM_ACTIVATED",
+    "VERIFICATION_CONFIRMED",
+    "DONE_CONFIRMED"
+  ],
+  "review_required": true,
+  "approval_status": "APPROVED",
+  "reviewed_by": "maintainer",
+  "reviewed_at": "2026-12-10T02:57:12.326Z",
+  "review_notes": [
+    "Human accepted the exact two-README publication correction packet, four criteria and T1-T3. No publish/install/merge/push authority."
+  ],
+  "bootstrap_gate_status": "NOT_REQUIRED",
+  "bootstrap_gate_ref": "",
+  "bootstrap_reviewed_by": "",
+  "bootstrap_reviewed_at": "",
+  "protocol_events": [
+    {
+      "timestamp": "2026-12-09T09:53:31.075Z",
+      "action": "propose",
+      "actor": "agent",
+      "from_status": "INTAKE",
+      "to_status": "PROPOSED",
+      "note": "Initial work item materialization decision."
+    },
+    {
+      "timestamp": "2026-12-10T02:57:11.964Z",
+      "action": "materialize-ready",
+      "actor": "agent",
+      "from_status": "PROPOSED",
+      "to_status": "READY_TO_MATERIALIZE",
+      "note": "Signed admission concerns resolved."
+    },
+    {
+      "timestamp": "2026-12-10T02:57:11.964Z",
+      "action": "materialize",
+      "actor": "agent",
+      "from_status": "READY_TO_MATERIALIZE",
+      "to_status": "MATERIALIZED",
+      "note": "Resumed proposal operation 97fdcf44-21ad-4e70-a805-0003daa7aabf."
+    },
+    {
+      "timestamp": "2026-12-10T02:57:12.327Z",
+      "action": "approve",
+      "actor": "maintainer",
+      "from_status": "MATERIALIZED",
+      "to_status": "MATERIALIZED",
+      "note": "Human accepted the exact two-README publication correction packet, four criteria and T1-T3. No publish/install/merge/push authority."
+    },
+    {
+      "timestamp": "2026-12-10T02:58:04.293Z",
+      "action": "activate",
+      "actor": "coordinator",
+      "from_status": "MATERIALIZED",
+      "to_status": "ACTIVE",
+      "note": "Work item moved into active workflow execution."
+    },
+    {
+      "timestamp": "2026-12-10T03:00:37.412Z",
+      "action": "verify",
+      "actor": "qc",
+      "from_status": "ACTIVE",
+      "to_status": "VERIFIED",
+      "note": "Technical verification completed."
+    },
+    {
+      "timestamp": "2026-12-10T04:33:36.894Z",
+      "action": "close",
+      "actor": "coordinator",
+      "from_status": "VERIFIED",
+      "to_status": "DONE",
+      "note": "Four documentation criteria verified; native QC DoD signature and host digest independently validated; clean scoped local commits; no delivery waiver."
+    }
+  ],
+  "resolved_state_history": [
+    {
+      "operation_id": "7a5ddcec-2b53-4431-b890-c059ddc8aeec",
+      "source_collection": "blockers",
+      "source_entry_id": "di:ef3d40a2b6a842f6f5fe32317202714aef278e19013c9bcd96a4b3850acc01e8",
+      "original_entry": {
+        "id": "se:bdf07d52a001baaf234c1ffe81372a806a6b54ca2f4779823338b729a6040615",
+        "kind": "delivery_blocker",
+        "text": "Có work item gần nghĩa cần review: correct-light-router-vietnamese-guidance, correct-workflow-authority-guidance, mcp-physical-root-containment"
+      },
+      "original_text": "Có work item gần nghĩa cần review: correct-light-router-vietnamese-guidance, correct-workflow-authority-guidance, mcp-physical-root-containment",
+      "actor": "maintainer",
+      "reason": "Reviewed existing owners: completed router/authority guidance and cancelled physical-containment intake are distinct from the two-README publication-fact correction. Preserve their terminal history; no duplicate or inherited authority.",
+      "resolved_at": "2026-12-10T02:57:03.880Z",
+      "authorization": {
+        "intent": {
+          "schema_version": 1,
+          "purpose": "state_disposition",
+          "work_item_slug": "correct-readme-publication-status",
+          "operation_id": "7a5ddcec-2b53-4431-b890-c059ddc8aeec",
+          "state_id": "di:ef3d40a2b6a842f6f5fe32317202714aef278e19013c9bcd96a4b3850acc01e8",
+          "source_collection": "blockers",
+          "original_entry": {
+            "id": "se:bdf07d52a001baaf234c1ffe81372a806a6b54ca2f4779823338b729a6040615",
+            "kind": "delivery_blocker",
+            "text": "Có work item gần nghĩa cần review: correct-light-router-vietnamese-guidance, correct-workflow-authority-guidance, mcp-physical-root-containment"
+          },
+          "original_text": "Có work item gần nghĩa cần review: correct-light-router-vietnamese-guidance, correct-workflow-authority-guidance, mcp-physical-root-containment",
+          "actor": "maintainer",
+          "reason": "Reviewed existing owners: completed router/authority guidance and cancelled physical-containment intake are distinct from the two-README publication-fact correction. Preserve their terminal history; no duplicate or inherited authority.",
+          "resolved_at": "2026-12-10T02:57:03.880Z",
+          "authorization_mode": "tty"
+        },
+        "signature": "p1pnQjDJZnSpLi3c9qSGPb8JJ/gBmWMf7oyX7WfPIqoX767PUhmnpRKXOD+ss1WP12TWvAgnvtjTiGHArED6Bg=="
+      }
+    },
+    {
+      "operation_id": "4cd89f02-08c9-4f38-8ba7-49f2d7f37ead",
+      "source_collection": "required_actions",
+      "source_entry_id": "di:39354ffea6cf609835ec805d37ff2a6e8a65593d7a3d8068ceb46a1db139c456",
+      "original_entry": {
+        "id": "se:410f23cea371d569ebf93514e0b99d193c787551526334fbb2d66fd156c778d4",
+        "kind": "workflow_followup",
+        "text": "Làm rõ scope để chốt single hay split."
+      },
+      "original_text": "Làm rõ scope để chốt single hay split.",
+      "actor": "maintainer",
+      "reason": "One bounded documentation outcome: current publication facts agree across README.md and README.vi.md. Runtime changes, other language remediation, publication and installation are excluded.",
+      "resolved_at": "2026-12-10T02:57:06.791Z",
+      "authorization": {
+        "intent": {
+          "schema_version": 1,
+          "purpose": "state_disposition",
+          "work_item_slug": "correct-readme-publication-status",
+          "operation_id": "4cd89f02-08c9-4f38-8ba7-49f2d7f37ead",
+          "state_id": "di:39354ffea6cf609835ec805d37ff2a6e8a65593d7a3d8068ceb46a1db139c456",
+          "source_collection": "required_actions",
+          "original_entry": {
+            "id": "se:410f23cea371d569ebf93514e0b99d193c787551526334fbb2d66fd156c778d4",
+            "kind": "workflow_followup",
+            "text": "Làm rõ scope để chốt single hay split."
+          },
+          "original_text": "Làm rõ scope để chốt single hay split.",
+          "actor": "maintainer",
+          "reason": "One bounded documentation outcome: current publication facts agree across README.md and README.vi.md. Runtime changes, other language remediation, publication and installation are excluded.",
+          "resolved_at": "2026-12-10T02:57:06.791Z",
+          "authorization_mode": "tty"
+        },
+        "signature": "c2Dza15JwRt00K1oC2FRlaVLdMQWTdd5apW7UhjC2kg0hNyFSJvwYumlasWbiJFSHUaJffqtlTP81Eg49vVfAg=="
+      }
+    },
+    {
+      "operation_id": "2864a028-abc9-464f-a4e1-2ca7f66a30df",
+      "source_collection": "required_actions",
+      "source_entry_id": "di:baa0d6ada990bbecac33809c4a7ad289eb2bb4c74ffcaec4b8e0d918356f4870",
+      "original_entry": {
+        "id": "se:1ec13e7c6ebbef9da5033d323637ff083f50b4818bbf00d6544b15bbbaf98ef9",
+        "kind": "workflow_followup",
+        "text": "Review existing work-items/changes trước khi scaffold."
+      },
+      "original_text": "Review existing work-items/changes trước khi scaffold.",
+      "actor": "maintainer",
+      "reason": "Reviewed current main fea9604496852ab4c9acf789604316ea21c55f4a, completed a5-release-integration and its signed v2.11.0 publication record. Existing near matches do not own this README correction; use an independent documentation child.",
+      "resolved_at": "2026-12-10T02:57:09.435Z",
+      "authorization": {
+        "intent": {
+          "schema_version": 1,
+          "purpose": "state_disposition",
+          "work_item_slug": "correct-readme-publication-status",
+          "operation_id": "2864a028-abc9-464f-a4e1-2ca7f66a30df",
+          "state_id": "di:baa0d6ada990bbecac33809c4a7ad289eb2bb4c74ffcaec4b8e0d918356f4870",
+          "source_collection": "required_actions",
+          "original_entry": {
+            "id": "se:1ec13e7c6ebbef9da5033d323637ff083f50b4818bbf00d6544b15bbbaf98ef9",
+            "kind": "workflow_followup",
+            "text": "Review existing work-items/changes trước khi scaffold."
+          },
+          "original_text": "Review existing work-items/changes trước khi scaffold.",
+          "actor": "maintainer",
+          "reason": "Reviewed current main fea9604496852ab4c9acf789604316ea21c55f4a, completed a5-release-integration and its signed v2.11.0 publication record. Existing near matches do not own this README correction; use an independent documentation child.",
+          "resolved_at": "2026-12-10T02:57:09.435Z",
+          "authorization_mode": "tty"
+        },
+        "signature": "WUwVso3aTe0yVLWySCWu0YPGCASz0xdy0QSzP5diakLMOixeHIGF+Y7uypa385nd2TPoDKz37NqFrL9B0/gXCw=="
+      }
+    }
+  ],
+  "materialization_recovery": {
+    "schema_version": 1,
+    "operation_id": "97fdcf44-21ad-4e70-a805-0003daa7aabf",
+    "source_report_sha256": "22c219b2c54be5c28072c87dd14ea471a73103a23219e9e9bcf485e0706fea0c",
+    "resulting_status": "MATERIALIZED",
+    "disposition_operation_ids": [
+      "7a5ddcec-2b53-4431-b890-c059ddc8aeec",
+      "4cd89f02-08c9-4f38-8ba7-49f2d7f37ead",
+      "2864a028-abc9-464f-a4e1-2ca7f66a30df"
+    ],
+    "completed_at": "2026-12-10T02:57:11.964Z"
+  },
+  "artifact_shape": "adaptive_v1",
+  "request_lane": "documentation",
+  "workflow_required": true,
+  "routing_reasons": [
+    "LANE_DOCUMENTATION",
+    "HUMAN_MATERIALIZATION_OVERRIDE"
+  ],
+  "escalation_reasons": [],
+  "roles": [
+    {
+      "role": "developer",
+      "reasons": [
+        "ROLE_DEVELOPER_BOUNDED_CHANGE"
+      ]
+    },
+    {
+      "role": "qc",
+      "reasons": [
+        "ROLE_QC_DOD_VERIFICATION"
+      ]
+    }
+  ],
+  "gates": [
+    {
+      "gate": "task_plan",
+      "reasons": [
+        "GATE_TASK_PLAN_BOUNDED_CHANGE"
+      ],
+      "reviewer_roles": [
+        "developer"
+      ]
+    },
+    {
+      "gate": "dod",
+      "reasons": [
+        "GATE_DOD_TECHNICAL_CLOSEOUT"
+      ],
+      "reviewer_roles": [
+        "qc"
+      ]
+    }
+  ],
+  "human_override": {
+    "actor": "human-user",
+    "reason": "User accepted the concrete CF-020 README correction child and continuation sequence in chat; record independent ownership without inheriting master grants.",
+    "at": "2026-12-09T09:51:11Z"
+  },
+  "adaptive_activation": {
+    "source_version": "2.11.0",
+    "installed_versions": [
+      "2.11.0",
+      "2.11.0"
+    ],
+    "parity_passed": true
+  }
+}

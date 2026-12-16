@@ -24,6 +24,7 @@ Follow the 8-step delivery workflow for coding tasks.
 ## Language Gate And Encoding
 
 - Default to communicating with the user in Vietnamese (with diacritics), unless the user explicitly requests another language. This includes questions, explanations, progress updates and final responses.
+- Apply `policies/codex/AGENTS.global.md` section `Language And Encoding Policy` to confirmation and permission requests and chat handoffs as well. English source material or an English artifact does not switch the conversation language; preserve code, commands, identifiers and quotations.
 - Default to document content and reports in English, unless another language is requested.
 - When editing text files, store as UTF-8 and check for encoding errors before handoff, including Vietnamese diacritics in `*.vi.md` supplement files.
 

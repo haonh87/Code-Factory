@@ -1,0 +1,8 @@
+{
+  "checked_at": "2026-12-10T02:58:04.202Z",
+  "approvals": {
+    "work-item": true,
+    "task_plan": true
+  },
+  "active_gate_errors": []
+}

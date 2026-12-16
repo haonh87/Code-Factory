@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "node": "/opt/homebrew/bin/node",
+  "host": "work-items/correct-readme-publication-status/correct-readme-publication-status.s08.verification.md",
+  "host_sha256": "8df9dbb2cb8c2fdfa771ca7e9d5815b0c6d3f244e5269cd788576db723300746",
+  "protected": {
+    "README.md": "73236f3433342ec45b86994e23c59b33327249991492692183624f1f2aa9b82f",
+    "README.vi.md": "f85668e78c9081f189925cc0d1ce53ce70389e8bc21321a207e9d5136ed75c12",
+    "product-specs/cards/correct-readme-publication-status.md": "89db29d669ea16ade3e0c1c1854b8df5c87ab0235cdd18e59da8e6f9f61e80a4",
+    "work-items/correct-readme-publication-status/correct-readme-publication-status.s06.task-breakdown.md": "adddd3f2bec89be8adf6217f9773fc95a8b571dd5dd3b4715d60921c2c1d3cf7",
+    "work-items/correct-readme-publication-status/correct-readme-publication-status.s04.acceptance-criteria.md": "d809e467980aca80956385de6832bad658a11fb7cf17e2cf34b5e86fc1b4d4dc",
+    "work-items/correct-readme-publication-status/correct-readme-publication-status.s07.implementation.md": "5f4ad04aa101a72bd09d79e21bbace58b786eb5a50ca963ed1aad6b0a77b2525",
+    "work-items/correct-readme-publication-status/evidence/verification.json": "55e812ec73df41c6f76ce6c010ea3387ad831870adf29a4bc7803c422038f87b",
+    "work-items/correct-readme-publication-status/evidence/readme.patch": "7392dde67f917c3632fb9a993f318e7ee6851423aad560e75318990cffe6e1e2",
+    "docs/releases/workflow-bundle-v2.11.0.md": "a25547342ad4164c621efeb8ebfdf4c7ecf19f3faddf184fbad6745e0e5a3824"
+  }
+}

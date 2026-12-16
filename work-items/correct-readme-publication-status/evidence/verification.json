@@ -1,0 +1,57 @@
+{
+  "verified_at": "2026-12-10T03:00:11.616727+00:00",
+  "base_sha": "fea9604496852ab4c9acf789604316ea21c55f4a",
+  "changed_tracked_sources": [
+    "README.md",
+    "README.vi.md"
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "73236f3433342ec45b86994e23c59b33327249991492692183624f1f2aa9b82f",
+      "exact_reviewed_patch": "PASS",
+      "utf8": "PASS",
+      "links": "PASS",
+      "command_semantics": "PASS"
+    },
+    {
+      "path": "README.vi.md",
+      "sha256": "f85668e78c9081f189925cc0d1ce53ce70389e8bc21321a207e9d5136ed75c12",
+      "exact_reviewed_patch": "PASS",
+      "utf8": "PASS",
+      "links": "PASS",
+      "command_semantics": "PASS"
+    }
+  ],
+  "frozen_hosts_unchanged": true,
+  "release_record_unchanged": true,
+  "acceptance": {
+    "AC-001": "PASS",
+    "AC-002": "PASS",
+    "AC-003": "PASS",
+    "AC-004": "PASS"
+  },
+  "reviews": [
+    {
+      "order": 1,
+      "kind": "Spec compliance",
+      "result": "PASS",
+      "reason": "Four frozen criteria satisfied; exact reviewed patch; only two production documents."
+    },
+    {
+      "order": 2,
+      "kind": "Prose quality",
+      "result": "PASS",
+      "reason": "Publication, install archive and rollback agree across EN/VI and published record; historical version scope and inherited limitations retained."
+    }
+  ],
+  "software_tests": "NOT_REQUIRED: factual documentation only, no software behavior change",
+  "limitations": [
+    "Other public docs and installed effective discovery are outside this child",
+    "Local branch only; no push or merge"
+  ],
+  "whitespace": {
+    "source_and_authored_artifacts": "PASS",
+    "raw_patch": "Preserved verbatim: single-space context markers for blank lines are required unified-diff syntax, not source trailing whitespace."
+  }
+}

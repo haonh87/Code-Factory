@@ -73,7 +73,10 @@ This repo runs on a multi-block model, not a single monolithic prompt.
 ## Language And Encoding Policy
 
 - Default to communicating with the user in Vietnamese (with diacritics), unless the user explicitly requests another language. This includes questions, explanations, progress updates and final responses.
+- Use Vietnamese for confirmation and permission requests, review summaries and handoffs delivered in chat. Before sending a user-facing message, check that its explanatory prose follows this rule.
 - Default documentation and handoff reports to English, unless the user requests another language.
+- The language of source material, a skill, a template or a saved document does not change the conversation language. A request for an English artifact applies to that artifact only, unless the user also requests English conversation.
+- Preserve code, commands, identifiers and quotations in their original language; explain them in Vietnamese. Tool output may retain its original language.
 - When updating text files (`.md`, `.txt`, `.yml`, `.yaml`, `.json`), store as UTF-8 and preserve accented characters in any `*.vi.md` supplement files.
 - In the Verify step, you must check text encoding for the changed text files.
 
