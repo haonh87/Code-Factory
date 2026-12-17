@@ -1,0 +1,31 @@
+{
+  "before": {
+    "README.md": "73236f3433342ec45b86994e23c59b33327249991492692183624f1f2aa9b82f",
+    "README.vi.md": "f85668e78c9081f189925cc0d1ce53ce70389e8bc21321a207e9d5136ed75c12",
+    "packages/workflow-bundle/README.md": "bb9d1af8fb8546ddc87a47549c353a454e62467ec5509e433b9ca379af31352f",
+    "packages/workflow-bundle/README.vi.md": "3beacaffe9b4ba61200d726b5a39f5267c49b6f813521a6cafbf2f38092e0d65",
+    "docs/publish-surface.md": "cef78ed00440ce2299c76b58ca4304775dff8d0b4a4b12e4220efdc6aac08108",
+    "docs/publish-surface.vi.md": "93fb9915c2cda74ca7be15c968c929ec3f5d4272085e5962659a8cfe536baf8f",
+    "docs/workflow-docs-map.md": "e3bfe791c64bf60d069a002f04c8a7431e45d3c66f669bf65cb7dc1544e87ab5",
+    "docs/workflow-docs-map.vi.md": "f145ffc4b10133db0e0e01b1ea3ef2f8410213a0572d58f1374264703bc648df",
+    "docs/workflow-bundle-quickstart.md": "0956db228cd0e174209add910255c97930703eb910b6e9bc01fc1ae840766c8c",
+    "docs/workflow-bundle-quickstart.vi.md": "6f8dc18f9d5cf7e0f02d8f5ca015c0443c27c5a8038e29f1378655ca3fd428af",
+    "docs/vi/README.md": "1ea93a46978f58e8c97d2acc1eb955689b8c33e73ca914687a5d32b536b74873"
+  },
+  "changed": [
+    "README.md",
+    "README.vi.md",
+    "packages/workflow-bundle/README.md",
+    "packages/workflow-bundle/README.vi.md",
+    "docs/publish-surface.md",
+    "docs/publish-surface.vi.md",
+    "docs/workflow-docs-map.md",
+    "docs/workflow-docs-map.vi.md",
+    "docs/workflow-bundle-quickstart.md",
+    "docs/workflow-bundle-quickstart.vi.md",
+    "docs/vi/README.md",
+    ".claude/CLAUDE.md"
+  ],
+  "status": "candidate_not_published",
+  "historical_release_records": "preserved"
+}

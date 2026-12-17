@@ -1,0 +1,315 @@
+{
+  "materialization_status": "READY",
+  "protocol_status": "ACTIVE",
+  "decision_owner": "agent",
+  "protocol_owner": "maintainer",
+  "raw_request_summary": "Publish the approved bounded Claude briefing repair in workflow-bundle patch 2.11.1 from main 9ada64f, qualify one immutable archive, update only personal Codex and Claude homes plus root Code-Factory, and observe a fresh project Claude session.",
+  "request_source": "user",
+  "candidate_count": 1,
+  "split_decision": "single",
+  "dedup_result": "no_conflict",
+  "work_items": [
+    {
+      "work_item_slug": "publish-claude-briefing-v2-11-1",
+      "work_item_title": "Publish Claude Briefing V2 11 1",
+      "work_item_type": "CHANGE",
+      "scope_summary": "Publish the approved bounded Claude briefing repair in workflow-bundle patch 2.11.1 from main 9ada64f, qualify one immutable archive, update only personal Codex and Claude homes plus root Code-Factory, and observe a fresh project Claude session.",
+      "primary_outcome": "Publish the approved bounded Claude briefing repair in workflow-bundle patch 2.11.1 from main 9ada64f, qualify one immutable archive, update only personal Codex and Claude homes plus root Code-Factory, and observe a fresh project Claude session.",
+      "in_scope": [],
+      "out_of_scope": [],
+      "planning_track": "full",
+      "delivery_context": "brownfield",
+      "sdd_mode": "none",
+      "selected_profile": "strict",
+      "sdd_reasons": [
+        "planning-track-not-quick",
+        "governance-profile-not-default"
+      ],
+      "sdd_preset": "auto",
+      "sdd_light_profile": "preview",
+      "governance_profile": "strict",
+      "execution_mode": "agentic",
+      "existing_refs": [
+        "work-items/release-workflow-bundle-v2-11-1",
+        "work-items/release-workflow-bundle-v2-10-1",
+        "work-items/release-workflow-bundle-v2-10-2"
+      ],
+      "collision_notes": [
+        "release-workflow-bundle-v2-11-1 (score=4)",
+        "release-workflow-bundle-v2-10-1 (score=3)",
+        "release-workflow-bundle-v2-10-2 (score=3)"
+      ],
+      "change_strategy": "none",
+      "change_id": "",
+      "change_reason": "Scope chưa cần change layer riêng.",
+      "change_refs": [],
+      "scaffold_actions": [
+        "npm run scaffold:workflow -- --work-item publish-claude-briefing-v2-11-1 --planning-track full --delivery-context brownfield --governance-profile strict",
+        "npm run validate:workflow -- --workflow-root work-items/publish-claude-briefing-v2-11-1 --project-root /Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/release-v2.11.1"
+      ],
+      "blockers": [
+        {
+          "id": "se:b4d5d271172b5aef8ad4475988655f3f9269101f02b513758bdd9eb88c87967d",
+          "kind": "delivery_blocker",
+          "text": "Có work item gần nghĩa cần review: release-workflow-bundle-v2-11-1, release-workflow-bundle-v2-10-1, release-workflow-bundle-v2-10-2"
+        }
+      ]
+    }
+  ],
+  "decision_log": [
+    "split_decision=single",
+    "work_item_type=CHANGE",
+    "delivery_context=brownfield",
+    "dedup_result=needs_review",
+    "change_strategy=none",
+    "planning_track=full",
+    "governance_profile=strict",
+    "sdd_preset=auto",
+    "selected_profile=strict",
+    "sdd_mode=none",
+    "sdd_escalation_reasons=planning-track-not-quick|governance-profile-not-default"
+  ],
+  "work_item_slug": "publish-claude-briefing-v2-11-1",
+  "work_item_type": "CHANGE",
+  "delivery_context": "brownfield",
+  "workflow_root": "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/release-v2.11.1/work-items/publish-claude-briefing-v2-11-1",
+  "current_step": "s07",
+  "granted_write_paths": [
+    "workflow-bundle.manifest.json",
+    "packages/workflow-bundle/workflow-bundle.manifest.json",
+    "packages/workflow-bundle/package.json",
+    "packages/workflow-bundle/bin/wfc.js",
+    "packages/workflow-bundle/test/release-surface.test.js",
+    "packages/workflow-bundle/test/release-candidate-artifact-smoke.test.js",
+    "packages/workflow-bundle/test/release-install-all-smoke.test.js",
+    "packages/workflow-bundle/test/release-rollback-smoke.test.js",
+    "README.md",
+    "README.vi.md",
+    "packages/workflow-bundle/README.md",
+    "packages/workflow-bundle/README.vi.md",
+    ".claude/CLAUDE.md",
+    "docs/publish-surface.md",
+    "docs/publish-surface.vi.md",
+    "docs/workflow-docs-map.md",
+    "docs/workflow-docs-map.vi.md",
+    "docs/workflow-bundle-quickstart.md",
+    "docs/workflow-bundle-quickstart.vi.md",
+    "docs/vi/README.md",
+    "docs/release/community-pack-readme.md",
+    "docs/release/community-pack-readme.vi.md",
+    "docs/releases/workflow-bundle-v2.11.1.md",
+    "packages/workflow-bundle/runtime",
+    ".release-candidate/v2.11.1",
+    "work-items/publish-claude-briefing-v2-11-1",
+    "product-specs/cards/publish-claude-briefing-v2-11-1.md"
+  ],
+  "change_strategy": "none",
+  "change_id": "",
+  "handoff_target": "step-s07-owner",
+  "required_actions": [
+    {
+      "id": "se:3b78aef13689794c0113489b6598df168ab02f58f6c7ec3576dd0f0820aef594",
+      "kind": "workflow_followup",
+      "text": "Continue active execution from step 7 onward."
+    }
+  ],
+  "blockers": [],
+  "refs": [
+    "work-items/release-workflow-bundle-v2-11-1",
+    "work-items/release-workflow-bundle-v2-10-1",
+    "work-items/release-workflow-bundle-v2-10-2",
+    "work-items/publish-claude-briefing-v2-11-1"
+  ],
+  "audit_events": [
+    "REQUEST_CAPTURED",
+    "CANDIDATE_PROPOSED",
+    "SLUG_LOCKED",
+    "DEDUP_CONFIRMED",
+    "WORKFLOW_SCAFFOLDED",
+    "STEP_OPENED",
+    "WORK_ITEM_APPROVED",
+    "READINESS_BUNDLE_APPROVED",
+    "WORK_ITEM_ACTIVATED"
+  ],
+  "review_required": true,
+  "approval_status": "APPROVED",
+  "reviewed_by": "maintainer",
+  "reviewed_at": "2026-12-16T09:28:15.944Z",
+  "review_notes": [
+    "Human accepted patch 2.11.1 Card, exact admission dispositions, eight ACs and T1-T6; selected scope is personal Codex/Claude and root Code-Factory; final publication remains gated."
+  ],
+  "bootstrap_gate_status": "NOT_REQUIRED",
+  "bootstrap_gate_ref": "",
+  "bootstrap_reviewed_by": "",
+  "bootstrap_reviewed_at": "",
+  "protocol_events": [
+    {
+      "timestamp": "2026-12-16T09:19:16.841Z",
+      "action": "propose",
+      "actor": "agent",
+      "from_status": "INTAKE",
+      "to_status": "PROPOSED",
+      "note": "Initial work item materialization decision."
+    },
+    {
+      "timestamp": "2026-12-16T09:28:15.598Z",
+      "action": "materialize-ready",
+      "actor": "agent",
+      "from_status": "PROPOSED",
+      "to_status": "READY_TO_MATERIALIZE",
+      "note": "Signed admission concerns resolved."
+    },
+    {
+      "timestamp": "2026-12-16T09:28:15.598Z",
+      "action": "materialize",
+      "actor": "agent",
+      "from_status": "READY_TO_MATERIALIZE",
+      "to_status": "MATERIALIZED",
+      "note": "Resumed proposal operation 0bce7bbb-2cef-453c-a868-2245e8d1b10b."
+    },
+    {
+      "timestamp": "2026-12-16T09:28:15.944Z",
+      "action": "approve",
+      "actor": "maintainer",
+      "from_status": "MATERIALIZED",
+      "to_status": "MATERIALIZED",
+      "note": "Human accepted patch 2.11.1 Card, exact admission dispositions, eight ACs and T1-T6; selected scope is personal Codex/Claude and root Code-Factory; final publication remains gated."
+    },
+    {
+      "timestamp": "2026-12-16T09:28:07.143856+00:00",
+      "action": "approve-readiness-bundle",
+      "actor": "human-review-bundle",
+      "from_status": "MATERIALIZED",
+      "to_status": "MATERIALIZED",
+      "note": "APPROVED readiness gates: spec, dor, approach, task_plan",
+      "transaction_id": "581b154d-0edd-44dc-acf2-340f3cc5b8bf"
+    },
+    {
+      "timestamp": "2026-12-16T09:29:09.559Z",
+      "action": "activate",
+      "actor": "coordinator",
+      "from_status": "MATERIALIZED",
+      "to_status": "ACTIVE",
+      "note": "Work item moved into active workflow execution."
+    }
+  ],
+  "resolved_state_history": [
+    {
+      "operation_id": "2373bb8e-e398-4441-b4c4-fe01a380d7cd",
+      "source_collection": "blockers",
+      "source_entry_id": "di:b2b32b3e04f42852311ed397073686b77f033fd6674549611d2e0d5fe1be98db",
+      "original_entry": {
+        "id": "se:b4d5d271172b5aef8ad4475988655f3f9269101f02b513758bdd9eb88c87967d",
+        "kind": "delivery_blocker",
+        "text": "Có work item gần nghĩa cần review: release-workflow-bundle-v2-11-1, release-workflow-bundle-v2-10-1, release-workflow-bundle-v2-10-2"
+      },
+      "original_text": "Có work item gần nghĩa cần review: release-workflow-bundle-v2-11-1, release-workflow-bundle-v2-10-1, release-workflow-bundle-v2-10-2",
+      "actor": "maintainer",
+      "reason": "Admit publish-claude-briefing-v2-11-1 as the sole live release outcome. The predecessor release-workflow-bundle-v2-11-1 is CANCELLED after a preparation-order failure, without implementation. Preserve its evidence and do not reuse its signatures. It owns one 2.11.1 archive and its explicitly selected rollout/fresh-session verification, with eight ACs and six ordered tasks. Older releases and the approved briefing repair are complete provenance, not duplicate implementation. No concurrent duplicate implementation, prior gate reuse, or unrelated rollout is authorized.",
+      "resolved_at": "2026-12-16T09:28:07.342Z",
+      "authorization": {
+        "intent": {
+          "schema_version": 1,
+          "purpose": "state_disposition",
+          "work_item_slug": "publish-claude-briefing-v2-11-1",
+          "operation_id": "2373bb8e-e398-4441-b4c4-fe01a380d7cd",
+          "state_id": "di:b2b32b3e04f42852311ed397073686b77f033fd6674549611d2e0d5fe1be98db",
+          "source_collection": "blockers",
+          "original_entry": {
+            "id": "se:b4d5d271172b5aef8ad4475988655f3f9269101f02b513758bdd9eb88c87967d",
+            "kind": "delivery_blocker",
+            "text": "Có work item gần nghĩa cần review: release-workflow-bundle-v2-11-1, release-workflow-bundle-v2-10-1, release-workflow-bundle-v2-10-2"
+          },
+          "original_text": "Có work item gần nghĩa cần review: release-workflow-bundle-v2-11-1, release-workflow-bundle-v2-10-1, release-workflow-bundle-v2-10-2",
+          "actor": "maintainer",
+          "reason": "Admit publish-claude-briefing-v2-11-1 as the sole live release outcome. The predecessor release-workflow-bundle-v2-11-1 is CANCELLED after a preparation-order failure, without implementation. Preserve its evidence and do not reuse its signatures. It owns one 2.11.1 archive and its explicitly selected rollout/fresh-session verification, with eight ACs and six ordered tasks. Older releases and the approved briefing repair are complete provenance, not duplicate implementation. No concurrent duplicate implementation, prior gate reuse, or unrelated rollout is authorized.",
+          "resolved_at": "2026-12-16T09:28:07.342Z",
+          "authorization_mode": "tty"
+        },
+        "signature": "Z0cjndrgxX/ZCgwxafgh3cZSKde1bUcjXaBxroBPQnZOQvIlyAAyXqmgg7dpIX4aK2evpomrDX2i/cjeo/FYAw=="
+      }
+    },
+    {
+      "operation_id": "87c08254-e0c9-4bea-93b4-3836b40c65e8",
+      "source_collection": "required_actions",
+      "source_entry_id": "di:256ed5c99cc211dda50820ae29048a8993f0b2bdeba1629330a58c64b4c227e2",
+      "original_entry": {
+        "id": "se:a535088199550640abc730ed30584738935b339cfadc24a2a6d78ccbb5ee87a3",
+        "kind": "workflow_followup",
+        "text": "Làm rõ scope để chốt single hay split."
+      },
+      "original_text": "Làm rõ scope để chốt single hay split.",
+      "actor": "maintainer",
+      "reason": "Admit publish-claude-briefing-v2-11-1 as the sole live release outcome. The predecessor release-workflow-bundle-v2-11-1 is CANCELLED after a preparation-order failure, without implementation. Preserve its evidence and do not reuse its signatures. It owns one 2.11.1 archive and its explicitly selected rollout/fresh-session verification, with eight ACs and six ordered tasks. Older releases and the approved briefing repair are complete provenance, not duplicate implementation. No concurrent duplicate implementation, prior gate reuse, or unrelated rollout is authorized.",
+      "resolved_at": "2026-12-16T09:28:09.900Z",
+      "authorization": {
+        "intent": {
+          "schema_version": 1,
+          "purpose": "state_disposition",
+          "work_item_slug": "publish-claude-briefing-v2-11-1",
+          "operation_id": "87c08254-e0c9-4bea-93b4-3836b40c65e8",
+          "state_id": "di:256ed5c99cc211dda50820ae29048a8993f0b2bdeba1629330a58c64b4c227e2",
+          "source_collection": "required_actions",
+          "original_entry": {
+            "id": "se:a535088199550640abc730ed30584738935b339cfadc24a2a6d78ccbb5ee87a3",
+            "kind": "workflow_followup",
+            "text": "Làm rõ scope để chốt single hay split."
+          },
+          "original_text": "Làm rõ scope để chốt single hay split.",
+          "actor": "maintainer",
+          "reason": "Admit publish-claude-briefing-v2-11-1 as the sole live release outcome. The predecessor release-workflow-bundle-v2-11-1 is CANCELLED after a preparation-order failure, without implementation. Preserve its evidence and do not reuse its signatures. It owns one 2.11.1 archive and its explicitly selected rollout/fresh-session verification, with eight ACs and six ordered tasks. Older releases and the approved briefing repair are complete provenance, not duplicate implementation. No concurrent duplicate implementation, prior gate reuse, or unrelated rollout is authorized.",
+          "resolved_at": "2026-12-16T09:28:09.900Z",
+          "authorization_mode": "tty"
+        },
+        "signature": "X6LvMEkv2VHyIs80hK4JR4mw+wQsNaiGAjEL6ykSHmvEB8eHo9lzs24SyfuTfneUGAV5EHifAJA+tyUGb4csCw=="
+      }
+    },
+    {
+      "operation_id": "9a174450-af56-40d7-923d-5c1982413763",
+      "source_collection": "required_actions",
+      "source_entry_id": "di:6032ecac552184405741a40c18b4e4235d4ab78a060f5703c421abc0c3c78b69",
+      "original_entry": {
+        "id": "se:50e988699d2a3d6b55dd40c6a360da75512ddd43dee86aa3c057e2dec3f3714e",
+        "kind": "workflow_followup",
+        "text": "Review existing work-items/changes trước khi scaffold."
+      },
+      "original_text": "Review existing work-items/changes trước khi scaffold.",
+      "actor": "maintainer",
+      "reason": "Admit publish-claude-briefing-v2-11-1 as the sole live release outcome. The predecessor release-workflow-bundle-v2-11-1 is CANCELLED after a preparation-order failure, without implementation. Preserve its evidence and do not reuse its signatures. It owns one 2.11.1 archive and its explicitly selected rollout/fresh-session verification, with eight ACs and six ordered tasks. Older releases and the approved briefing repair are complete provenance, not duplicate implementation. No concurrent duplicate implementation, prior gate reuse, or unrelated rollout is authorized.",
+      "resolved_at": "2026-12-16T09:28:12.962Z",
+      "authorization": {
+        "intent": {
+          "schema_version": 1,
+          "purpose": "state_disposition",
+          "work_item_slug": "publish-claude-briefing-v2-11-1",
+          "operation_id": "9a174450-af56-40d7-923d-5c1982413763",
+          "state_id": "di:6032ecac552184405741a40c18b4e4235d4ab78a060f5703c421abc0c3c78b69",
+          "source_collection": "required_actions",
+          "original_entry": {
+            "id": "se:50e988699d2a3d6b55dd40c6a360da75512ddd43dee86aa3c057e2dec3f3714e",
+            "kind": "workflow_followup",
+            "text": "Review existing work-items/changes trước khi scaffold."
+          },
+          "original_text": "Review existing work-items/changes trước khi scaffold.",
+          "actor": "maintainer",
+          "reason": "Admit publish-claude-briefing-v2-11-1 as the sole live release outcome. The predecessor release-workflow-bundle-v2-11-1 is CANCELLED after a preparation-order failure, without implementation. Preserve its evidence and do not reuse its signatures. It owns one 2.11.1 archive and its explicitly selected rollout/fresh-session verification, with eight ACs and six ordered tasks. Older releases and the approved briefing repair are complete provenance, not duplicate implementation. No concurrent duplicate implementation, prior gate reuse, or unrelated rollout is authorized.",
+          "resolved_at": "2026-12-16T09:28:12.962Z",
+          "authorization_mode": "tty"
+        },
+        "signature": "o7MsQVquB29gP2Zv94Tfpzl9narFyPb6tw/h1b+giFlDr3LYgt/D6pB1R923SBx20za86jYIKfMZir9TRUBJDg=="
+      }
+    }
+  ],
+  "materialization_recovery": {
+    "schema_version": 1,
+    "operation_id": "0bce7bbb-2cef-453c-a868-2245e8d1b10b",
+    "source_report_sha256": "8ebd03bb6ad6370c9a2bd0a5f1227c696c3d503f63ad072f7c716033a5dabf81",
+    "resulting_status": "MATERIALIZED",
+    "disposition_operation_ids": [
+      "2373bb8e-e398-4441-b4c4-fe01a380d7cd",
+      "87c08254-e0c9-4bea-93b4-3836b40c65e8",
+      "9a174450-af56-40d7-923d-5c1982413763"
+    ],
+    "completed_at": "2026-12-16T09:28:15.598Z"
+  }
+}

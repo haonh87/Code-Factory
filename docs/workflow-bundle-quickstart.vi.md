@@ -4,6 +4,8 @@ language: vi
 
 # workflow-bundle Quickstart
 
+> **Ứng viên v2.11.1 — chưa phát hành.** Bản patch giới hạn briefing Claude ở 10.000 đơn vị UTF-16 và 16 KiB cho JSON envelope, giữ 48 managed skill mỗi harness. Bản đã phát hành vẫn là v2.11.0; các lệnh cài bên dưới dùng bản đó. Xem [hồ sơ candidate](releases/workflow-bundle-v2.11.1.md) để biết bằng chứng, phạm vi cập nhật và khôi phục.
+
 > Tiếng Anh / English: workflow-bundle-quickstart.md
 
 Hướng dẫn này tập trung vào bản phát hành `workflow-bundle v2.11.0`: cài `wfc`, cài workflow bundle cho Codex hoặc Claude Code, định tuyến request bằng adaptive governance, xử lý workflow state cũ theo ID chính xác, bootstrap một repo mới và chạy flow `agent proposes, human approves`. Cài từ tarball GitHub Release đã xác minh checksum; đợt này không publish npm registry. Bản phát hành có 48 managed skill và giữ nguyên thẩm quyền độc lập của human cho từng gate áp dụng.
@@ -463,6 +465,6 @@ hoặc `.claude.json` sau khi quan sát phiên thật. Xem schema trong quicksta
 `recorded_current`, `recorded_stale`, `invalid` hoặc `not_verified`. Đây là ghi nhận quan
 sát, không thay thế receipt phê duyệt workflow. Installer không tự tạo bằng chứng thành công.
 
-## Giới hạn briefing đã biết
+## Briefing có giới hạn trong v2.11.1
 
-Briefing Claude lớn vẫn có thể bị cắt bởi giới hạn 10.000 ký tự. Xem [giới hạn và bằng chứng](releases/workflow-bundle-v2.11.0.md#known-limitations).
+Candidate giảm phần context tùy chọn theo cấu trúc trước khi serialize, không cắt chuỗi JSON. Định danh work item được chọn và tham chiếu handoff chính thống được giữ trong ngân sách; nếu trạng thái tối thiểu vẫn không vừa, kết quả báo fallback tường minh. CLI trực tiếp và checkpoint giữ hành vi hiện tại. Helper của bản đã phát hành v2.11.0 còn giới hạn cũ; sau khi nâng CLI phải cập nhật đúng project được chọn rồi mở phiên Claude mới. Xem [hồ sơ candidate](releases/workflow-bundle-v2.11.1.md#compatibility).

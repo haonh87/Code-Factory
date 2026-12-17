@@ -1,0 +1,17 @@
+{
+  "scope": "In-memory finalized-shape simulation only; synthetic timestamp is not an approval and no host is changed",
+  "results": [
+    {
+      "ref": "work-items/release-workflow-bundle-v2-11-1/release-workflow-bundle-v2-11-1.s04.acceptance-criteria.md",
+      "errors": []
+    },
+    {
+      "ref": "work-items/release-workflow-bundle-v2-11-1/release-workflow-bundle-v2-11-1.s05.technical-approach.md",
+      "errors": []
+    },
+    {
+      "ref": "work-items/release-workflow-bundle-v2-11-1/release-workflow-bundle-v2-11-1.s06.task-breakdown.md",
+      "errors": []
+    }
+  ]
+}

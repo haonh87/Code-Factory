@@ -1,0 +1,147 @@
+[
+  {
+    "path": "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.claude/settings.json",
+    "sha256": "e170cb3bfb91ec916e6258f2c7bdc84dcf223f42df3c74b85d519426449b2046",
+    "hooks": {
+      "SessionStart": [
+        {
+          "matcher": "",
+          "hooks": [
+            {
+              "type": "command",
+              "command": "bash",
+              "args": [
+                "${CLAUDE_PROJECT_DIR}/scripts/hooks/load-workflow-context.sh"
+              ],
+              "timeout": 10
+            }
+          ]
+        },
+        {
+          "matcher": "",
+          "hooks": [
+            {
+              "type": "command",
+              "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/code-factory/context.cjs\" --project-root \"${CLAUDE_PROJECT_DIR}\" --hook --event start",
+              "timeout": 10
+            }
+          ]
+        }
+      ],
+      "PreToolUse": [
+        {
+          "matcher": "Edit|Write",
+          "hooks": [
+            {
+              "type": "command",
+              "command": "bash",
+              "args": [
+                "${CLAUDE_PROJECT_DIR}/scripts/hooks/tdd-enforce.sh"
+              ],
+              "timeout": 5
+            }
+          ]
+        }
+      ],
+      "PostToolUse": [
+        {
+          "matcher": "Edit|Write",
+          "hooks": [
+            {
+              "type": "command",
+              "command": "bash",
+              "args": [
+                "${CLAUDE_PROJECT_DIR}/scripts/hooks/tdd-track-write.sh"
+              ],
+              "timeout": 5
+            }
+          ]
+        }
+      ],
+      "PreCompact": [
+        {
+          "matcher": "",
+          "hooks": [
+            {
+              "type": "command",
+              "command": "bash",
+              "args": [
+                "${CLAUDE_PROJECT_DIR}/scripts/hooks/persist-context.sh"
+              ],
+              "timeout": 5
+            }
+          ]
+        },
+        {
+          "matcher": "",
+          "hooks": [
+            {
+              "type": "command",
+              "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/code-factory/context.cjs\" --project-root \"${CLAUDE_PROJECT_DIR}\" --hook --event checkpoint",
+              "timeout": 10
+            }
+          ]
+        }
+      ],
+      "Stop": [
+        {
+          "matcher": "",
+          "hooks": [
+            {
+              "type": "command",
+              "command": "bash",
+              "args": [
+                "${CLAUDE_PROJECT_DIR}/scripts/hooks/tdd-track.sh"
+              ],
+              "timeout": 5
+            }
+          ]
+        }
+      ],
+      "SessionEnd": [
+        {
+          "matcher": "",
+          "hooks": [
+            {
+              "type": "command",
+              "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/code-factory/context.cjs\" --project-root \"${CLAUDE_PROJECT_DIR}\" --hook --event checkpoint",
+              "timeout": 10
+            }
+          ]
+        }
+      ]
+    },
+    "disableAllHooks": false
+  },
+  {
+    "path": "/Users/haonguyen87/.claude/settings.json",
+    "sha256": "4ded8229c7a587416c3c2d626960ffe73ce0b50ca2736e2d632a8816f6f967da",
+    "hooks": {
+      "SessionStart": [
+        {
+          "hooks": [
+            {
+              "type": "command",
+              "command": "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/ai-harness/work-items/agent-collision-prospective/probe/hook.sh start claude",
+              "timeout": 10,
+              "async": true
+            }
+          ]
+        }
+      ],
+      "SessionEnd": [
+        {
+          "hooks": [
+            {
+              "type": "command",
+              "command": "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/ai-harness/work-items/agent-collision-prospective/probe/hook.sh close claude",
+              "timeout": 10,
+              "async": true
+            }
+          ]
+        }
+      ]
+    },
+    "disableAllHooks": false
+  }
+]

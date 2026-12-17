@@ -4,6 +4,8 @@ language: en
 
 # workflow-bundle Quickstart
 
+> **Candidate v2.11.1 — unpublished.** This patch bounds Claude briefing to 10,000 UTF-16 units and the JSON envelope to 16 KiB, retaining 48 managed skills per harness. The published version remains v2.11.0; installation examples below use that release. See the [candidate record](releases/workflow-bundle-v2.11.1.md) for evidence, selected update scope and rollback.
+
 > Vietnamese: workflow-bundle-quickstart.vi.md
 
 This guide focuses on the `workflow-bundle v2.11.0` release: install `wfc`, install the workflow bundle for Codex or Claude Code, route requests with adaptive governance, resolve legacy workflow state by exact ID, bootstrap a new repo, and run the `agent proposes, human approves` flow. Install the GitHub Release asset; this operation does not publish to the npm registry. The release contains 48 managed skills and preserves independent human authority for every applicable gate.
@@ -507,6 +509,6 @@ creates successful observation evidence. Changed files, sources, versions or evi
 invalidate the result. Native instruction overrides and modified policy/helper files
 are reported independently.
 
-## Known briefing limit
+## Bounded briefing in v2.11.1
 
-Large Claude briefings can still hit the 10,000-character cap. See [limitations and evidence](releases/workflow-bundle-v2.11.0.md#known-limitations).
+The candidate reduces optional context structurally before serializing; it does not slice JSON. It preserves the selected work-item identity and canonical handoff reference within budget, and reports an explicit fallback when even minimal state cannot fit. Direct CLI output and quiet checkpoints keep their existing behavior. The published v2.11.0 helper retains the earlier limit; upgrading the CLI must be followed by an explicit selected-project update and a fresh Claude session. See the [candidate record](releases/workflow-bundle-v2.11.1.md#compatibility).

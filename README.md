@@ -4,7 +4,7 @@ language: en
 
 # AI Agent Ops
 
-> Published **v2.11.0** on 2026-12-08. It integrates A3–A4 execution evidence, A5 tooling corrections and SEC-003–006 source fixes. See the [release record](docs/releases/workflow-bundle-v2.11.0.md) for approval, verification and publication evidence.
+> **Candidate v2.11.1 — unpublished.** This patch bounds Claude briefing to 10,000 UTF-16 units and the JSON envelope to 16 KiB, retaining 48 managed skills per harness. The published version remains v2.11.0; installation examples below use that release. See the [candidate record](docs/releases/workflow-bundle-v2.11.1.md) for evidence, selected update scope and rollback.
 
 > Vietnamese: README.vi.md
 
@@ -482,6 +482,6 @@ npm registry publication is separate.
 
 Claude SessionStart now delivers the briefing through `hookSpecificOutput.additionalContext`, with the 16 KiB limit measured on the serialized hook envelope. Direct CLI/Codex JSON and quiet checkpoint hooks remain unchanged. After installing the new CLI archive, run `wfc update --mode claude --project-root /absolute/path/to/project` for each selected project and open a new Claude session. Updating the CLI alone does not replace installed project helpers. See the [release record](docs/releases/workflow-bundle-v2.10.2.md).
 
-## Known briefing limit
+## Bounded briefing in v2.11.1
 
-Large Claude briefings can still hit the 10,000-character cap. See [limitations and evidence](docs/releases/workflow-bundle-v2.10.2.md#known-limitations).
+The candidate reduces optional context structurally before serializing; it does not slice JSON. It preserves the selected work-item identity and canonical handoff reference within budget, and reports an explicit fallback when even minimal state cannot fit. Direct CLI output and quiet checkpoints keep their existing behavior. The published v2.11.0 helper retains the earlier limit; upgrading the CLI must be followed by an explicit selected-project update and a fresh Claude session. See the [candidate record](docs/releases/workflow-bundle-v2.11.1.md#compatibility).

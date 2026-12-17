@@ -10,7 +10,7 @@ const { execFileSync } = require("child_process");
 
 const repoRoot = path.resolve(__dirname, "..", "..", "..");
 const packageRoot = path.join(repoRoot, "packages", "workflow-bundle");
-const candidateVersion = "2.11.0";
+const candidateVersion = "2.11.1";
 const candidateSkillCount = 48;
 const rollbackVersion = "2.10.2";
 const rollbackSkillCount = 48;

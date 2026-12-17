@@ -1,0 +1,35 @@
+{
+  "checks": [
+    {
+      "gate": "work-item",
+      "status": "VALID",
+      "sha256": null,
+      "artifact": ""
+    },
+    {
+      "gate": "spec",
+      "status": "VALID",
+      "sha256": "4d5f1e17a9a14ca0b67182ed0c6b22078a6cf88b7f6eb28d509736a59fb178af",
+      "artifact": "work-items/publish-claude-briefing-v2-11-1/publish-claude-briefing-v2-11-1.s04.acceptance-criteria.md"
+    },
+    {
+      "gate": "dor",
+      "status": "VALID",
+      "sha256": "4d5f1e17a9a14ca0b67182ed0c6b22078a6cf88b7f6eb28d509736a59fb178af",
+      "artifact": "work-items/publish-claude-briefing-v2-11-1/publish-claude-briefing-v2-11-1.s04.acceptance-criteria.md"
+    },
+    {
+      "gate": "approach",
+      "status": "VALID",
+      "sha256": "269a371bc1937fd6aee16d3ca67f8d5ecd3760b45e45967388fc1f1da92f9ee7",
+      "artifact": "work-items/publish-claude-briefing-v2-11-1/publish-claude-briefing-v2-11-1.s05.technical-approach.md"
+    },
+    {
+      "gate": "task_plan",
+      "status": "VALID",
+      "sha256": "90c1a210b0016a99248fddd5897c8e6a6fcc938c17ab2932b4d147747260184b",
+      "artifact": "work-items/publish-claude-briefing-v2-11-1/publish-claude-briefing-v2-11-1.s06.task-breakdown.md"
+    }
+  ],
+  "gate_errors": []
+}

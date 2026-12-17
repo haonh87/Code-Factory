@@ -1,0 +1,9 @@
+{
+  "packet_sha256": "dcfab6bf386ca7f8914daa5760c981eb9da4cb1c44fa8baf030a4830f6ecdcde",
+  "accepted_at": "2026-12-16T09:17:47.525421+00:00",
+  "phase": "accepted",
+  "recovery": {
+    "source_sha256": "ea2c7380347eaa453609bcd593fd329a6ef61cee8a00b652c7284555e2d19000",
+    "operation_id": "4b96554c-5c15-46f1-9c6d-86921698ee3d"
+  }
+}

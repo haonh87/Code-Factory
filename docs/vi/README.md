@@ -4,6 +4,8 @@ language: vi
 
 # Code-Factory — Hướng dẫn onboarding (Tiếng Việt)
 
+> **Ứng viên v2.11.1 — chưa phát hành.** Bản patch giới hạn briefing Claude ở 10.000 đơn vị UTF-16 và 16 KiB cho JSON envelope, giữ 48 managed skill mỗi harness. Bản đã phát hành vẫn là v2.11.0; các lệnh cài bên dưới dùng bản đó. Xem [hồ sơ candidate](../releases/workflow-bundle-v2.11.1.md) để biết bằng chứng, phạm vi cập nhật và khôi phục.
+
 > Trang này là bản **bổ trợ tiếng Việt** dành cho cộng đồng Việt Nam làm quen với repo.
 > Nội dung nguồn sự thật (operative) bằng **tiếng Anh**. Trang VI này tóm tắt để bạn định hướng,
 > rồi đọc tiếp bản EN chính thức khi cần chi tiết chính xác.
