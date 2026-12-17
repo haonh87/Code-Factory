@@ -1,0 +1,11 @@
+Additional 2.11.0 baseline qualification: two identity constants changed in memory; existing scenario/assertion code unchanged.
+Running exact v2.11.1 -> v2.11.0 rollback transition smoke...
+
+  PASS: codex/global installed_version=2.11.0, managed_skills=48, unmanaged_markers=1
+  PASS: codex/project installed_version=2.11.0, managed_skills=48, unmanaged_markers=2
+  PASS: claude/global installed_version=2.11.0, managed_skills=48, unmanaged_markers=1
+  PASS: claude/project installed_version=2.11.0, managed_skills=48, unmanaged_markers=2
+  PASS: candidate_sha256=9bbb8fb8f8c5c2fbb33fcf9291e2c5f8477f3f8b03d274202fa7a4d6ae9aedaf
+  PASS: rollback_sha256=3ecf6accad18179d1ec1bfecf396aaff45bba836c9d10a09075b733cf973206e
+
+OK: release-rollback-smoke.test.js passed

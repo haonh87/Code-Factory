@@ -4,7 +4,7 @@ language: vi
 
 # AI Agent Ops
 
-> **v2.11.0 đã phát hành** ngày 08/12/2026, tích hợp evidence A3–A4, sửa lỗi A5 và các bản sửa SEC-003–006 trong source. Xem [hồ sơ phát hành](docs/releases/workflow-bundle-v2.11.0.md) để biết bằng chứng phê duyệt, kiểm chứng và công bố.
+> **Ứng viên v2.11.1 — chưa phát hành.** Bản patch giới hạn briefing Claude ở 10.000 đơn vị UTF-16 và 16 KiB cho JSON envelope, giữ 48 managed skill mỗi harness. Bản đã phát hành vẫn là v2.11.0; các lệnh cài bên dưới dùng bản đó. Xem [hồ sơ candidate](docs/releases/workflow-bundle-v2.11.1.md) để biết bằng chứng, phạm vi cập nhật và khôi phục.
 
 > Tiếng Anh / English: README.md
 
@@ -479,6 +479,6 @@ không hỗ trợ contract này. Không tự chuyển đổi hoặc ký lại ar
 
 Claude nhận briefing qua `hookSpecificOutput.additionalContext`; giới hạn 16 KiB được tính trên toàn bộ JSON envelope. JSON của CLI/Codex và hook checkpoint giữ nguyên. Sau khi cài CLI mới, chạy `wfc update --mode claude --project-root /duong/dan/project` cho từng project được chọn rồi mở session Claude mới. Chỉ cập nhật CLI chưa thay helper đã cài trong project.
 
-## Giới hạn briefing đã biết
+## Briefing có giới hạn trong v2.11.1
 
-Briefing Claude lớn vẫn có thể bị cắt bởi giới hạn 10.000 ký tự. Xem [giới hạn và bằng chứng](docs/releases/workflow-bundle-v2.10.2.md#known-limitations).
+Candidate giảm phần context tùy chọn theo cấu trúc trước khi serialize, không cắt chuỗi JSON. Định danh work item được chọn và tham chiếu handoff chính thống được giữ trong ngân sách; nếu trạng thái tối thiểu vẫn không vừa, kết quả báo fallback tường minh. CLI trực tiếp và checkpoint giữ hành vi hiện tại. Helper của bản đã phát hành v2.11.0 còn giới hạn cũ; sau khi nâng CLI phải cập nhật đúng project được chọn rồi mở phiên Claude mới. Xem [hồ sơ candidate](docs/releases/workflow-bundle-v2.11.1.md#compatibility).

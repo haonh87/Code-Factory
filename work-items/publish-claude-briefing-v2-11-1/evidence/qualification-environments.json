@@ -1,0 +1,14 @@
+{
+  "source_commit": "4b67abe5584a03edd4249b23a5bc6444b63a4048",
+  "source_archive": "/private/tmp/cf2111-4b67abe5584a/source.tar",
+  "environments": {
+    "node18": {
+      "root": "/private/tmp/cf2111-4b67abe5584a/node18",
+      "node": "/private/tmp/code-factory-2111-tools/node-v18.20.8-darwin-arm64/bin/node"
+    },
+    "node22": {
+      "root": "/private/tmp/cf2111-4b67abe5584a/node22",
+      "node": "/Users/haonguyen87/.nvm/versions/node/v22.23.2/bin/node"
+    }
+  }
+}

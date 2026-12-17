@@ -1,0 +1,32 @@
+[
+  {
+    "gate": "spec",
+    "artifact": "work-items/bound-claude-briefing-context/bound-claude-briefing-context.s04.acceptance-criteria.md",
+    "sha256": "527ff37b95dc84721693da329ebafd7ad1f2832feb4c4d62f537a08665b75b8f",
+    "status": "VALID"
+  },
+  {
+    "gate": "dor",
+    "artifact": "work-items/bound-claude-briefing-context/bound-claude-briefing-context.s04.acceptance-criteria.md",
+    "sha256": "527ff37b95dc84721693da329ebafd7ad1f2832feb4c4d62f537a08665b75b8f",
+    "status": "VALID"
+  },
+  {
+    "gate": "approach",
+    "artifact": "work-items/bound-claude-briefing-context/bound-claude-briefing-context.s06.task-breakdown.md",
+    "sha256": "6c597d44005966041a37c4e884c37d0a3a6b0b72c812382e6bd05ba41fedec65",
+    "status": "VALID"
+  },
+  {
+    "gate": "task_plan",
+    "artifact": "work-items/bound-claude-briefing-context/bound-claude-briefing-context.s06.task-breakdown.md",
+    "sha256": "6c597d44005966041a37c4e884c37d0a3a6b0b72c812382e6bd05ba41fedec65",
+    "status": "VALID"
+  },
+  {
+    "gate": "dod",
+    "artifact": "work-items/bound-claude-briefing-context/bound-claude-briefing-context.s08.verification.md",
+    "sha256": "494702cfdb5896e530a288f7ea616e0ceda38c493c9adf94225bff8b35ad9e77",
+    "status": "VALID"
+  }
+]

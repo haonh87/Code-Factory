@@ -1,0 +1,10 @@
+Release 2.11.1 admission/readiness review
+
+Source main 9ada64f9f45251b007237646e82d0f73ad27ecb8; approved briefing repair retained.
+Eight acceptance criteria in s04 and Spec Card; six ordered tasks in s06.
+Read s01-s06, especially explicit update scope and fresh-session evidence.
+The preparation-order predecessor is CANCELLED; reuse no earlier approval. Other lexical matches are older DONE/ARCHIVED releases. This successor is the sole live release outcome.
+Admission and readiness authorize candidate preparation, qualification, PR work and the bounded follow-up plan.
+Publication still requires separate exact-artifact QC/Release signatures and green CI.
+Final DONE additionally requires selected rollout and actual fresh Claude evidence.
+No source implementation, gate acceptance or publication has been performed by this authoring script.

@@ -4,17 +4,21 @@ language: en
 
 # Publish Surface
 
+> **Candidate v2.11.1 — unpublished.** This patch bounds Claude briefing to 10,000 UTF-16 units and the JSON envelope to 16 KiB, retaining 48 managed skills per harness. The published version remains v2.11.0; installation examples below use that release. See the [candidate record](releases/workflow-bundle-v2.11.1.md) for evidence, selected update scope and rollback.
+
+Rollback baselines: immutable v2.11.0 and the retained v2.10.2/48 artifact.
+
 > Vietnamese: publish-surface.vi.md
 
-This document pins the public publish surface for `workflow-bundle v2.10.2`.
+This document pins the public publish surface for candidate `workflow-bundle v2.11.1`.
 
-The maintainer has accepted preparation of the v2.10.2 release; publication remains pending verification and terminal approvals. Its public surface provides:
+The maintainer has accepted preparation of the v2.11.1 release; publication remains pending verification and terminal approvals. Its public surface provides:
 - installation into Codex or Claude Code via `wfc install|update|status|skills`
 - workflow authoring with `wfc init|scaffold|validate`
 - proactive agent proposals for `work-item` and `change`
 - continued human approval authority at each gate before delivery proceeds
 
-`v2.0.0` remains the first public release. `v2.10.2` retains the command families and adds no flag. Update deliberately refuses downgrades; use explicit install for an intentional reinstall. Earlier releases:
+`v2.0.0` remains the first public release. `v2.11.1` retains the command families and adds no flag. Update deliberately refuses downgrades; use explicit install for an intentional reinstall. Earlier releases:
 - `v2.2.x` added the harness adapter registry and internal hooks/instincts tooling.
 - `v2.3.x` added the English-first public surface, Vietnamese `*.vi.md` supplements, `sdd_mode=light`, and the `sa`/`ta` architecture-driver skills.
 - `v2.4.0` fixes managed repeat updates and evidence validation, corrects the `sa`/`ta` contracts, and adds `architecture-modeling` to both 41-skill runtimes.
@@ -28,8 +32,8 @@ All of the above are additive — the public promise below is unchanged.
 
 ## Canonical Release Ref
 
-- Tag: `v2.10.2`
-- Publication outcome, verification and immutable artifact digest: [release record](releases/workflow-bundle-v2.10.2.md)
+- Tag: `v2.11.1`
+- Publication outcome, verification and immutable artifact digest: [release record](releases/workflow-bundle-v2.11.1.md)
 
 Publish only the verified artifact under the immutable tag authorized by the maintainer.
 
@@ -52,7 +56,7 @@ This is the document set to use for public onboarding:
 5. [`../skills/orchestration/codex-workflow-chain/references/workflow-overview-author-edition.md`](../skills/orchestration/codex-workflow-chain/references/workflow-overview-author-edition.md)
 6. [`../skills/orchestration/codex-workflow-chain/references/workflow-chain.md`](../skills/orchestration/codex-workflow-chain/references/workflow-chain.md)
 
-## Public Promise Of `v2.10.2`
+## Public Promise Of Candidate `v2.11.1`
 
 - Installable workflow bundle for Codex and Claude Code via `wfc install|update|status|skills`
 - Core authoring CLI via `wfc init`, `wfc scaffold`, `wfc`, `wfc sdd|change|exec|plan`
@@ -75,7 +79,7 @@ This is the document set to use for public onboarding:
   - legacy config `workflow-contracts.config.json`
   - legacy state `.codex-workflow-pack.*`
 
-The two legacy layers above are still kept to make migration smoother, but they should not be treated as the core public story of `v2.10.2`.
+The two legacy layers above are still kept to make migration smoother, but they should not be treated as the core public story of `v2.11.1`.
 
 ## Compatibility And Rollback
 
@@ -111,7 +115,7 @@ The files below are local working assets, not source-of-truth:
 - when talking about the approval model, state clearly `agent proposes, human approves`
 - do not use internal docs or memory-bank as the public onboarding path
 
-### v2.10.2 Source And Package Boundary
+### v2.11.1 Source And Package Boundary
 
 Version 2.9.0 adds optional scenario guidance (A1) and opt-in integer
 `task_contract_version: 1` (A2). The JSON task contract validates task IDs,
@@ -122,13 +126,13 @@ Codex and Claude retain 48 skills, including the five maintenance skills and
 `diagram-design-presentation-adapter` from earlier releases, plus CF-023 validation.
 SEC-01 and SEC-02 remain in tagged source; direct installers and MCP servers are
 outside the workflow tarball. Optional PNG dependencies are provisioned separately.
-See the v2.10.2 release record for checksum, verification, limits and rollback.
+See the v2.11.1 release record for checksum, verification, limits and rollback.
 npm registry publication is separate.
 
 ## SessionStart behavior inherited from 2.10.1
 
-Claude SessionStart now delivers the briefing through `hookSpecificOutput.additionalContext`, with the 16 KiB limit measured on the serialized hook envelope. Direct CLI/Codex JSON and quiet checkpoint hooks remain unchanged. After installing the new CLI archive, run `wfc update --mode claude --project-root /absolute/path/to/project` for each selected project and open a new Claude session. Updating the CLI alone does not replace installed project helpers. See the [release record](releases/workflow-bundle-v2.10.2.md).
+Claude SessionStart now delivers the briefing through `hookSpecificOutput.additionalContext`, with the 16 KiB limit measured on the serialized hook envelope. Direct CLI/Codex JSON and quiet checkpoint hooks remain unchanged. After installing the new CLI archive, run `wfc update --mode claude --project-root /absolute/path/to/project` for each selected project and open a new Claude session. Updating the CLI alone does not replace installed project helpers. See the [release record](releases/workflow-bundle-v2.11.1.md).
 
-## Known briefing limit
+## Bounded briefing in v2.11.1
 
-Large Claude briefings can still hit the 10,000-character cap. See [limitations and evidence](releases/workflow-bundle-v2.10.2.md#known-limitations).
+The candidate reduces optional context structurally before serializing; it does not slice JSON. It preserves the selected work-item identity and canonical handoff reference within budget, and reports an explicit fallback when even minimal state cannot fit. Direct CLI output and quiet checkpoints keep their existing behavior. The published v2.11.0 helper retains the earlier limit; upgrading the CLI must be followed by an explicit selected-project update and a fresh Claude session. See the [candidate record](releases/workflow-bundle-v2.11.1.md#compatibility).

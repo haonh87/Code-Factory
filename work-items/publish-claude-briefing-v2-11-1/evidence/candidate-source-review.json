@@ -1,0 +1,103 @@
+{
+  "protected_sources": "PASS",
+  "new_record_links": [
+    [
+      "README.md",
+      "docs/releases/workflow-bundle-v2.11.1.md"
+    ],
+    [
+      "README.md",
+      "docs/releases/workflow-bundle-v2.11.1.md#compatibility"
+    ],
+    [
+      "README.vi.md",
+      "docs/releases/workflow-bundle-v2.11.1.md"
+    ],
+    [
+      "README.vi.md",
+      "docs/releases/workflow-bundle-v2.11.1.md#compatibility"
+    ],
+    [
+      "docs/publish-surface.md",
+      "releases/workflow-bundle-v2.11.1.md"
+    ],
+    [
+      "docs/publish-surface.md",
+      "releases/workflow-bundle-v2.11.1.md"
+    ],
+    [
+      "docs/publish-surface.md",
+      "releases/workflow-bundle-v2.11.1.md"
+    ],
+    [
+      "docs/publish-surface.md",
+      "releases/workflow-bundle-v2.11.1.md#compatibility"
+    ],
+    [
+      "docs/publish-surface.vi.md",
+      "releases/workflow-bundle-v2.11.1.md"
+    ],
+    [
+      "docs/publish-surface.vi.md",
+      "releases/workflow-bundle-v2.11.1.md#compatibility"
+    ],
+    [
+      "docs/vi/README.md",
+      "../releases/workflow-bundle-v2.11.1.md"
+    ],
+    [
+      "docs/workflow-bundle-quickstart.md",
+      "releases/workflow-bundle-v2.11.1.md"
+    ],
+    [
+      "docs/workflow-bundle-quickstart.md",
+      "releases/workflow-bundle-v2.11.1.md#compatibility"
+    ],
+    [
+      "docs/workflow-bundle-quickstart.vi.md",
+      "releases/workflow-bundle-v2.11.1.md"
+    ],
+    [
+      "docs/workflow-bundle-quickstart.vi.md",
+      "releases/workflow-bundle-v2.11.1.md#compatibility"
+    ],
+    [
+      "docs/workflow-docs-map.md",
+      "releases/workflow-bundle-v2.11.1.md"
+    ],
+    [
+      "docs/workflow-docs-map.vi.md",
+      "releases/workflow-bundle-v2.11.1.md"
+    ],
+    [
+      "packages/workflow-bundle/README.md",
+      "../../docs/releases/workflow-bundle-v2.11.1.md"
+    ],
+    [
+      "packages/workflow-bundle/README.md",
+      "../../docs/releases/workflow-bundle-v2.11.1.md#compatibility"
+    ],
+    [
+      "packages/workflow-bundle/README.vi.md",
+      "../../docs/releases/workflow-bundle-v2.11.1.md"
+    ],
+    [
+      "packages/workflow-bundle/README.vi.md",
+      "../../docs/releases/workflow-bundle-v2.11.1.md#compatibility"
+    ]
+  ],
+  "utf8": "PASS",
+  "source_diff_check": "PASS",
+  "initial_core_node22": {
+    "exit_code": 1,
+    "failed_files": [
+      "diagram-design-presentation-adapter-contract.test.js",
+      "diagram-design-provenance.test.js"
+    ],
+    "cause": "fs.cpSync preserves source capability-locked file modes; fixture mutations fail with EACCES",
+    "observed_source_modes": {
+      "skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/UPSTREAM-SKILL.md": "0o444"
+    },
+    "next_action": "Qualify standard-mode git export without changing source/tests"
+  }
+}

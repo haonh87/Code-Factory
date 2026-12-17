@@ -1,0 +1,110 @@
+{
+  "observed_at": "2026-12-16T08:08:43.221575+00:00",
+  "source_commit": "9ada64f9f45251b007237646e82d0f73ad27ecb8",
+  "worktree": "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/release-v2.11.1",
+  "branch": "release/v2.11.1",
+  "legacy_items": [
+    {
+      "slug": "release-workflow-bundle-v2-10-1",
+      "protocol_status": "DONE",
+      "sha256": "f0a854e0606287377ac59de1dc2f889ddbf02bb38f14af53cec5848ac7e544fc"
+    },
+    {
+      "slug": "release-workflow-bundle-v2-10-2",
+      "protocol_status": "DONE",
+      "sha256": "e210ec520edf735d946071ab16ba6cfd34ba1a8720f1a9dea1c80875ab78308e"
+    },
+    {
+      "slug": "release-workflow-bundle-v2-6-3",
+      "protocol_status": "ARCHIVED",
+      "sha256": "5fe3114104e1575a4587afb833559b7eee1600a93d67fee1d95ed422afe5ce00"
+    },
+    {
+      "slug": "a5-release-integration",
+      "protocol_status": "DONE",
+      "sha256": "3c72587e8349d2abd73b23a07ef06372fd3e139b17c91996a6976958a72cb2a5"
+    },
+    {
+      "slug": "bound-claude-briefing-context",
+      "protocol_status": "DONE",
+      "sha256": "0703b5081f01e8964531c13dc673b708f597b2b6ca5d502e4df0ca94a38d3fdb"
+    }
+  ],
+  "protected": {
+    "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/release-v2.11.1/docs/releases/workflow-bundle-v2.3.2.md": "476b3804e3fb901feb0ede4f817c31475072b1c578de4bdeab8c2d2a10fed98d",
+    "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/release-v2.11.1/docs/releases/workflow-bundle-v2.10.1.md": "d691c574d12d8f133c8cf15864391d08fb59845bd94ce98533d47d2edadfd6b4",
+    "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/release-v2.11.1/docs/releases/workflow-bundle-v2.0.1.md": "fc4bb384e41db5588db47bcd76eb81c4ff82ada9e3344dfe22bb7a3093b11a9e",
+    "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/release-v2.11.1/docs/releases/workflow-bundle-v2.11.0.md": "a25547342ad4164c621efeb8ebfdf4c7ecf19f3faddf184fbad6745e0e5a3824",
+    "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/release-v2.11.1/docs/releases/workflow-bundle-v2.10.0.md": "c4241cf0e1d2d1d9c75422bbb1a0662cd6fdf7094ebd8a02b7a518fd9058fb9a",
+    "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/release-v2.11.1/docs/releases/workflow-bundle-v2.0.0.md": "2305427a8a6aea5e54c046ac3951fcc8a5b93ac5c2201d548b2b8e7d94e317c8",
+    "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/release-v2.11.1/docs/releases/workflow-bundle-v2.7.0.md": "868646449c2ee8c8e53dcc9dbb31f4ca6a3ff2bac5456b6272541aad32da36ce",
+    "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/release-v2.11.1/docs/releases/workflow-bundle-v2.6.1.md": "e5fd05b23ce86184309429e5ad7228cb618c008da215ed96424aff0e59bd6d2d",
+    "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/release-v2.11.1/docs/releases/workflow-bundle-v2.6.4.md": "32f2ba37279141ae0e8aae8ca7e53414481ae4d7bbd06adb5c133475f99843b4",
+    "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/release-v2.11.1/docs/releases/workflow-bundle-v2.6.0.md": "12e2e49d61d7145a71e12eaf6c2c82e7fcdc46d349ce16716daa9b858dc45151",
+    "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/release-v2.11.1/docs/releases/workflow-bundle-v2.5.0.md": "ff383e19db45d43888627c46a332aba85f24aca45eb3edb6e4d3f1cae7b3da4d",
+    "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/release-v2.11.1/docs/releases/workflow-bundle-v2.9.0.md": "278938de73365469e03003f5cc970a41954ece9f804b254e7f57ff1c04e5103b",
+    "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/release-v2.11.1/docs/releases/workflow-bundle-v2.6.3.md": "de44ac6adf73f775b4f1507c5bc2028aa6cf815a931c70c0386f87ff015349af",
+    "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/release-v2.11.1/docs/releases/workflow-bundle-v2.8.0.md": "613910778e8574d5a21e9d6164016d3272a6914f6e45f46d175025408fd8c57d",
+    "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/release-v2.11.1/docs/releases/workflow-bundle-v2.6.2.md": "761a67c18b894f398d2b4c17d0b80d6a9fc7ab1e7fff250494212d1a5bc67769",
+    "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/release-v2.11.1/docs/releases/workflow-bundle-v2.4.0.md": "2b84621cccae1e0126287d9de48fa425dada7fd833b92d722fac33e2c15755a5",
+    "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/release-v2.11.1/docs/releases/workflow-bundle-v2.2.1.md": "a9dccebb33a2b8e63516c59afd98d8f7fb8ec0a2281cb9a2c9aba63f0edccee1",
+    "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/release-v2.11.1/docs/releases/workflow-bundle-v2.3.0.md": "299b4cedd5fcb0fbd9fdf3dd97f17f057e279e6f7904fcf6ef4f617e7185f9a5",
+    "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/release-v2.11.1/docs/releases/workflow-bundle-v2.2.0.md": "887b53947eba084b8ed17dae326d8c4be21238f80bb22a9a0b2b5266db1da97e",
+    "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/release-v2.11.1/docs/releases/workflow-bundle-v2.3.1.md": "8017d38477643d0a9e5eece0299c9595653cc67128ed6505e0ca2cd0d6c1d050",
+    "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/release-v2.11.1/docs/releases/workflow-bundle-v2.10.2.md": "463293b51f36ba7c7d44c88e2684610e5c4be2c4d2445547f23ceb438493d5da",
+    "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/release-v2.11.1/docs/releases/workflow-bundle-v2.0.2.md": "3bad363ef358875311dd67bb29e95704cc88f7458e3903abe2cbf7bf10bc27a4",
+    "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/release-v2.11.1/packages/workflow-bundle/scripts/workflow-session-context.js": "ac8cdb7efe26bc7f622ceb6d0af3c9a41b0b9bb74bc0f0c8e167df289fdeddbe",
+    "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/release-v2.11.1/packages/workflow-bundle/test/project-context-lifecycle.test.js": "e8abf596d332d9f47d1f5a69da166106e44f7b34a9789ebfe2a95c471d2388a0",
+    "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/release-v2.11.1/work-items/bound-claude-briefing-context/bound-claude-briefing-context.s04.acceptance-criteria.md": "527ff37b95dc84721693da329ebafd7ad1f2832feb4c4d62f537a08665b75b8f",
+    "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/release-v2.11.1/work-items/bound-claude-briefing-context/bound-claude-briefing-context.s06.task-breakdown.md": "6c597d44005966041a37c4e884c37d0a3a6b0b72c812382e6bd05ba41fedec65",
+    "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/release-v2.11.1/work-items/bound-claude-briefing-context/bound-claude-briefing-context.s08.verification.md": "494702cfdb5896e530a288f7ea616e0ceda38c493c9adf94225bff8b35ad9e77"
+  },
+  "installed_homes": [
+    {
+      "mode": "codex",
+      "installed_version": "2.11.0",
+      "managed_skill_count": 48,
+      "state_sha256": "bc0b1099eb675b08a403cb211b485809c14f146c428a8eab9f0ed0bb0f559d48",
+      "selected_project": "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory",
+      "registered_project_count": 5
+    },
+    {
+      "mode": "claude",
+      "installed_version": "2.11.0",
+      "managed_skill_count": 48,
+      "state_sha256": "c3e2fe3c868daa45de42331b9885a0c244cfdc2e13db04dbaccba74e86500c90",
+      "selected_project": "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory",
+      "registered_project_count": 5
+    }
+  ],
+  "scope_authorization": "User accept after scope proposal: both personal harnesses and root Code-Factory only",
+  "planned_write_paths": [
+    "workflow-bundle.manifest.json",
+    "packages/workflow-bundle/workflow-bundle.manifest.json",
+    "packages/workflow-bundle/package.json",
+    "packages/workflow-bundle/bin/wfc.js",
+    "packages/workflow-bundle/test/release-surface.test.js",
+    "packages/workflow-bundle/test/release-candidate-artifact-smoke.test.js",
+    "packages/workflow-bundle/test/release-install-all-smoke.test.js",
+    "packages/workflow-bundle/test/release-rollback-smoke.test.js",
+    "README.md",
+    "README.vi.md",
+    "packages/workflow-bundle/README.md",
+    "packages/workflow-bundle/README.vi.md",
+    ".claude/CLAUDE.md",
+    "docs/publish-surface.md",
+    "docs/publish-surface.vi.md",
+    "docs/workflow-docs-map.md",
+    "docs/workflow-docs-map.vi.md",
+    "docs/workflow-bundle-quickstart.md",
+    "docs/workflow-bundle-quickstart.vi.md",
+    "docs/vi/README.md",
+    "docs/release/community-pack-readme.md",
+    "docs/release/community-pack-readme.vi.md",
+    "docs/releases/workflow-bundle-v2.11.1.md",
+    "packages/workflow-bundle/runtime",
+    ".release-candidate/v2.11.1",
+    "work-items/release-workflow-bundle-v2-11-1",
+    "product-specs/cards/release-workflow-bundle-v2-11-1.md"
+  ]
+}

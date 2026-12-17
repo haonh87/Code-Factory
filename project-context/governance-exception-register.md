@@ -44,6 +44,7 @@ notes: ""
 | GOV-EX-001 | none - that is the exception | n/a | Spec/Design Before Code | developer | RESOLVED | 2026-08-28 | Approved by developer; residual debt paid - readStdinByteSync exported and the EAGAIN retry covered by 5 assertions. |
 | GOV-EX-002 | ci-guardrails-parallelisation | s07 | Spec/Design Before Code | devops | RESOLVED | 2026-10-19 | Accepted revised T1-R..T4-R; replacement gate signatures and two signed stale-state dispositions verified. CI implementation/DoD remain separate. |
 | GOV-EX-003 | workflow-pack-security-baseline | s07,s08 | AC-SEC-008 preservation evidence | developer | APPROVED | 2026-10-28 | Human accepted bounded non-access/tracked-hash evidence; historical missing hashes and security findings remain; QC/PO gate receipts separate. |
+| GOV-EX-004 | publish-claude-briefing-v2-11-1 | s07,s08 | Premerge DoD ordering | devops | APPROVED | 2026-12-17 | Conditional exact release only; final operational DoD remains required |
 
 ### `GOV-EX-001`
 
@@ -158,3 +159,31 @@ decision_recorded_at: "2026-10-28T08:31:58.975803+00:00"
 human_decision: "User explicitly replied accept to the proposed limited evidence exception and remediation priority in this conversation. Approval applies to the evidence-method trade-off described in s08, including technical/QC/product authority requirements; it is one human decision, not an assertion of independent reviews."
 limits: ["No historical hashes invented", "No vulnerability waiver", "No DoD or business-acceptance gate receipt created by this record", "No production fix, merge, release or parent closure authorized by this exception"]
 ```
+
+## GOV-EX-004 — Patch 2.11.1 phased release
+
+
+```yaml
+exception_id: "GOV-EX-004"
+work_item_ref: "work-items/publish-claude-briefing-v2-11-1"
+step_ref: "s08"
+principle_ref: "branch-finish-discipline: merge normally requires DoD PASS"
+reason: "The approved task sequence places publication and real selected updates before final operational DoD. AC-R4/R6/R7 can only finish after release. A bounded phase exception is needed to merge/publish without falsely passing those criteria."
+impact: "Permit only reviewed PR32 merge and exact immutable 2.11.1 publication before final DoD. Work item stays open; no criterion is waived and no DoD receipt is issued in this phase."
+mitigation:
+  - "Require all 12 exact-head PR checks and all 12 main checks plus unchanged 950-file payload"
+  - "Require actual human QC review and native DevOps Release receipt bound to the exact archive"
+  - "Verify public downloads then update only accepted scopes and observe fresh Claude"
+  - "Keep AC-R4/R6/R7 PARTIAL and work item not DONE until actual evidence and final QC/DoD"
+  - "Retain immutable prepublication host/receipt snapshots before any later final host and re-sign current Release plus DoD"
+  - "No worktree cleanup, tag overwrite, npm publication or other-project rollout"
+owner: "devops"
+approved_by: "devops,qc"
+status: "APPROVED"
+review_date: "2026-12-17T09:55:17.813938+00:00"
+notes: "The human may approve this release-sequencing exception together with the concrete Release packet. Chat continuation and technical tests do not approve it."
+```
+
+### Actual human phase decision
+
+Accepted at 2026-12-17T09:55:17.813938+00:00. The human reviewed the overall PARTIAL DoD assessment as QC and approved GOV-EX-004 plus the exact Release as DevOps. The dod review metadata records review of remaining gaps, not DoD approval; no DoD receipt is issued. Final operational evidence and a fresh current-host DoD/Release decision remain required before DONE.

@@ -1,0 +1,32 @@
+[
+  {
+    "action": "naming",
+    "exit_code": 0,
+    "output": "OK: validated 8 workflow artifact files under /Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/release-v2.11.1/work-items/publish-claude-briefing-v2-11-1\n"
+  },
+  {
+    "action": "governance",
+    "exit_code": 0,
+    "output": "OK: validated governance for 8 workflow note files under /Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/release-v2.11.1/work-items/publish-claude-briefing-v2-11-1\n"
+  },
+  {
+    "action": "plan",
+    "exit_code": 0,
+    "output": "OK: validated planning track for 8 workflow note files under /Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/release-v2.11.1/work-items/publish-claude-briefing-v2-11-1\n"
+  },
+  {
+    "action": "sdd",
+    "exit_code": 0,
+    "output": "OK: validated SDD for 0 workflow note files under /Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/release-v2.11.1/work-items/publish-claude-briefing-v2-11-1\n"
+  },
+  {
+    "action": "change",
+    "exit_code": 0,
+    "output": "OK: validated change layer for 0 workflow note files under /Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/release-v2.11.1/work-items/publish-claude-briefing-v2-11-1\n"
+  },
+  {
+    "action": "exec",
+    "exit_code": 0,
+    "output": "OK: validated execution runtime for 8 workflow note files under /Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/release-v2.11.1/work-items/publish-claude-briefing-v2-11-1\n"
+  }
+]

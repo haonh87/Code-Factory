@@ -4,13 +4,15 @@ language: en
 
 # Workflow Docs Map
 
+> **Candidate v2.11.1 — unpublished.** This patch bounds Claude briefing to 10,000 UTF-16 units and the JSON envelope to 16 KiB, retaining 48 managed skills per harness. The published version remains v2.11.0; installation examples below use that release. See the [candidate record](releases/workflow-bundle-v2.11.1.md) for evidence, selected update scope and rollback.
+
 > Vietnamese: workflow-docs-map.vi.md
 
 This document separates the public onboarding path of `workflow-bundle v2.10.2` from the deep-dive docs and the maintainer context.
 
 ## Public Onboarding Docs
 
-This is the set to read when reviewing the `v2.10.2` release candidate.
+This is the set to read when reviewing the `v2.11.1` release candidate.
 
 1. [`../README.md`](../README.md)
 2. [`publish-surface.md`](publish-surface.md)

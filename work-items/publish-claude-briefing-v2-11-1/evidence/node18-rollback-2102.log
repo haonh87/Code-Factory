@@ -1,0 +1,10 @@
+Running exact v2.11.1 -> v2.10.2 rollback transition smoke...
+
+  PASS: codex/global installed_version=2.10.2, managed_skills=48, unmanaged_markers=1
+  PASS: codex/project installed_version=2.10.2, managed_skills=48, unmanaged_markers=2
+  PASS: claude/global installed_version=2.10.2, managed_skills=48, unmanaged_markers=1
+  PASS: claude/project installed_version=2.10.2, managed_skills=48, unmanaged_markers=2
+  PASS: candidate_sha256=9bbb8fb8f8c5c2fbb33fcf9291e2c5f8477f3f8b03d274202fa7a4d6ae9aedaf
+  PASS: rollback_sha256=b846fa659cd8d1526631efe4cd0fb1dc9e29e45582b9ea294d28c437084cd2d0
+
+OK: release-rollback-smoke.test.js passed

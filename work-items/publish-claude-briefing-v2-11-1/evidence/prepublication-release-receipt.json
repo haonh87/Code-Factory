@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "kind": "gate",
+  "project_root": "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/release-v2.11.1",
+  "work_item_slug": "publish-claude-briefing-v2-11-1",
+  "change_id": "",
+  "gate": "release",
+  "approval_status": "APPROVED",
+  "reviewed_by": "devops",
+  "reviewed_at": "2026-12-17T09:55:17.813938+00:00",
+  "note": "Human approved exact archive 9bbb8fb8f8c5c2fbb33fcf9291e2c5f8477f3f8b03d274202fa7a4d6ae9aedaf and GOV-EX-004: conditional PR32 merge/publication before final operational DoD; all three postpublication criteria remain required. No DoD approval in this phase.",
+  "artifact_ref": "work-items/publish-claude-briefing-v2-11-1/publish-claude-briefing-v2-11-1.s08.verification.md",
+  "artifact_sha256": "eb4f1cda8c8c772def89c5b728b490669c39d8ef42052735de68436f1376f002",
+  "recorded_at": "2026-12-17T09:55:18.298Z",
+  "signature": "fEVyX63M23Q3q5hDAMdwFgFPtO7wY4InuiAwWAp7RB3MwOQ4z1kp0H1MKqVGddUEtobEY2IajfscIqPn9MdTBw=="
+}

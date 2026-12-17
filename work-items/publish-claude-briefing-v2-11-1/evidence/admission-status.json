@@ -1,0 +1,151 @@
+{
+  "materialization_status": "PROPOSED",
+  "protocol_status": "PROPOSED",
+  "decision_owner": "agent",
+  "protocol_owner": "",
+  "raw_request_summary": "Publish the approved bounded Claude briefing repair in workflow-bundle patch 2.11.1 from main 9ada64f, qualify one immutable archive, update only personal Codex and Claude homes plus root Code-Factory, and observe a fresh project Claude session.",
+  "request_source": "user",
+  "candidate_count": 1,
+  "split_decision": "single",
+  "dedup_result": "needs_review",
+  "work_items": [
+    {
+      "work_item_slug": "publish-claude-briefing-v2-11-1",
+      "work_item_title": "Publish Claude Briefing V2 11 1",
+      "work_item_type": "CHANGE",
+      "scope_summary": "Publish the approved bounded Claude briefing repair in workflow-bundle patch 2.11.1 from main 9ada64f, qualify one immutable archive, update only personal Codex and Claude homes plus root Code-Factory, and observe a fresh project Claude session.",
+      "primary_outcome": "Publish the approved bounded Claude briefing repair in workflow-bundle patch 2.11.1 from main 9ada64f, qualify one immutable archive, update only personal Codex and Claude homes plus root Code-Factory, and observe a fresh project Claude session.",
+      "in_scope": [],
+      "out_of_scope": [],
+      "planning_track": "full",
+      "delivery_context": "brownfield",
+      "sdd_mode": "none",
+      "selected_profile": "strict",
+      "sdd_reasons": [
+        "planning-track-not-quick",
+        "governance-profile-not-default"
+      ],
+      "sdd_preset": "auto",
+      "sdd_light_profile": "preview",
+      "governance_profile": "strict",
+      "execution_mode": "agentic",
+      "existing_refs": [
+        "work-items/release-workflow-bundle-v2-11-1",
+        "work-items/release-workflow-bundle-v2-10-1",
+        "work-items/release-workflow-bundle-v2-10-2"
+      ],
+      "collision_notes": [
+        "release-workflow-bundle-v2-11-1 (score=4)",
+        "release-workflow-bundle-v2-10-1 (score=3)",
+        "release-workflow-bundle-v2-10-2 (score=3)"
+      ],
+      "change_strategy": "none",
+      "change_id": "",
+      "change_reason": "Scope ch\u01b0a c\u1ea7n change layer ri\u00eang.",
+      "change_refs": [],
+      "scaffold_actions": [
+        "npm run scaffold:workflow -- --work-item publish-claude-briefing-v2-11-1 --planning-track full --delivery-context brownfield --governance-profile strict",
+        "npm run validate:workflow -- --workflow-root work-items/publish-claude-briefing-v2-11-1 --project-root /Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/release-v2.11.1"
+      ],
+      "blockers": [
+        {
+          "id": "se:b4d5d271172b5aef8ad4475988655f3f9269101f02b513758bdd9eb88c87967d",
+          "kind": "delivery_blocker",
+          "text": "C\u00f3 work item g\u1ea7n ngh\u0129a c\u1ea7n review: release-workflow-bundle-v2-11-1, release-workflow-bundle-v2-10-1, release-workflow-bundle-v2-10-2"
+        }
+      ]
+    }
+  ],
+  "decision_log": [
+    "split_decision=single",
+    "work_item_type=CHANGE",
+    "delivery_context=brownfield",
+    "dedup_result=needs_review",
+    "change_strategy=none",
+    "planning_track=full",
+    "governance_profile=strict",
+    "sdd_preset=auto",
+    "selected_profile=strict",
+    "sdd_mode=none",
+    "sdd_escalation_reasons=planning-track-not-quick|governance-profile-not-default"
+  ],
+  "work_item_slug": "publish-claude-briefing-v2-11-1",
+  "work_item_type": "CHANGE",
+  "delivery_context": "brownfield",
+  "workflow_root": "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/release-v2.11.1/work-items/publish-claude-briefing-v2-11-1",
+  "current_step": "",
+  "granted_write_paths": [],
+  "change_strategy": "none",
+  "change_id": "",
+  "handoff_target": "human-clarify",
+  "required_actions": [
+    {
+      "id": "se:a535088199550640abc730ed30584738935b339cfadc24a2a6d78ccbb5ee87a3",
+      "kind": "workflow_followup",
+      "text": "L\u00e0m r\u00f5 scope \u0111\u1ec3 ch\u1ed1t single hay split."
+    },
+    {
+      "id": "se:50e988699d2a3d6b55dd40c6a360da75512ddd43dee86aa3c057e2dec3f3714e",
+      "kind": "workflow_followup",
+      "text": "Review existing work-items/changes tr\u01b0\u1edbc khi scaffold."
+    }
+  ],
+  "blockers": [
+    {
+      "id": "se:b4d5d271172b5aef8ad4475988655f3f9269101f02b513758bdd9eb88c87967d",
+      "kind": "delivery_blocker",
+      "text": "C\u00f3 work item g\u1ea7n ngh\u0129a c\u1ea7n review: release-workflow-bundle-v2-11-1, release-workflow-bundle-v2-10-1, release-workflow-bundle-v2-10-2"
+    }
+  ],
+  "refs": [
+    "work-items/release-workflow-bundle-v2-11-1",
+    "work-items/release-workflow-bundle-v2-10-1",
+    "work-items/release-workflow-bundle-v2-10-2"
+  ],
+  "audit_events": [
+    "REQUEST_CAPTURED",
+    "CANDIDATE_PROPOSED",
+    "SLUG_LOCKED"
+  ],
+  "review_required": true,
+  "approval_status": "PENDING_REVIEW",
+  "reviewed_by": "",
+  "reviewed_at": "",
+  "review_notes": [],
+  "bootstrap_gate_status": "NOT_REQUIRED",
+  "bootstrap_gate_ref": "",
+  "bootstrap_reviewed_by": "",
+  "bootstrap_reviewed_at": "",
+  "protocol_events": [
+    {
+      "timestamp": "2026-12-16T09:19:16.841Z",
+      "action": "propose",
+      "actor": "agent",
+      "from_status": "INTAKE",
+      "to_status": "PROPOSED",
+      "note": "Initial work item materialization decision."
+    }
+  ],
+  "disposition_targets": [
+    {
+      "state_id": "di:b2b32b3e04f42852311ed397073686b77f033fd6674549611d2e0d5fe1be98db",
+      "collection": "blockers",
+      "kind": "delivery_blocker",
+      "text": "C\u00f3 work item g\u1ea7n ngh\u0129a c\u1ea7n review: release-workflow-bundle-v2-11-1, release-workflow-bundle-v2-10-1, release-workflow-bundle-v2-10-2"
+    },
+    {
+      "state_id": "di:5a218c99e7fcd489279983bd7bc705e34adee930986ad7e4ef9f751ae239744d",
+      "collection": "required_actions",
+      "kind": "workflow_followup",
+      "text": "L\u00e0m r\u00f5 scope \u0111\u1ec3 ch\u1ed1t single hay split."
+    },
+    {
+      "state_id": "di:73b86fa1d90717698bc70b2077f231c3f46fc57964a10b98ee97281c6f7e1f44",
+      "collection": "required_actions",
+      "kind": "workflow_followup",
+      "text": "Review existing work-items/changes tr\u01b0\u1edbc khi scaffold."
+    }
+  ],
+  "trusted_receipt_path": "/Users/haonguyen87/.workflow-bundle/trusted-approvals/code-factory-916d1d6e915b/work-items/publish-claude-briefing-v2-11-1.json",
+  "trusted_receipt": null
+}
