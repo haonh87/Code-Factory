@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "reviewed_at": "2026-12-17T09:55:17.813938+00:00",
+  "reviewed_by": "devops",
+  "host_sha256": "eb4f1cda8c8c772def89c5b728b490669c39d8ef42052735de68436f1376f002",
+  "exception": "GOV-EX-004 APPROVED",
+  "dod": "MISSING as intended; actual operational acceptance remains pending",
+  "archive_sha256": "9bbb8fb8f8c5c2fbb33fcf9291e2c5f8477f3f8b03d274202fa7a4d6ae9aedaf"
+}

@@ -245,3 +245,7 @@ Candidate 9bbb8fb8f8c5c2fbb33fcf9291e2c5f8477f3f8b03d274202fa7a4d6ae9aedaf conta
 ### Actual human phase decision
 
 Accepted at 2026-12-17T09:55:17.813938+00:00. The human reviewed the overall PARTIAL DoD assessment as QC and approved GOV-EX-004 plus the exact Release as DevOps. The dod review metadata records review of remaining gaps, not DoD approval; no DoD receipt is issued. Final operational evidence and a fresh current-host DoD/Release decision remain required before DONE.
+
+### Human Release and phase decision verified — 2026-12-17T09:56:33.085211+00:00
+
+Actual acceptance at2026-12-17T09:55:17.813938+00:00 approved exact archive9bbb8fb8f8c5c2fbb33fcf9291e2c5f8477f3f8b03d274202fa7a4d6ae9aedaf and GOV-EX-004. Native DevOps Release signed at09:55:20.689946+00:00; independent signature/current-host verification passes. Finalized host commit04429cff95480700db5404b2b3e85db87a1c91b6. Prepublication signed-host/receipt snapshots are retained in evidence. No DoD receipt exists, as intended. Next: push retained evidence, pass final-head CI, merge exact head, pass main CI and payload parity, publish retained bytes and verify downloads, then selected updates and actual Claude observation. No publication or real update has occurred yet.
