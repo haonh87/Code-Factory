@@ -1,0 +1,7 @@
+Running exact v2.11.1 package-artifact smoke...
+
+  PASS: tarball=/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/release-v2.11.1/.release-candidate/v2.11.1/workflow-bundle-2.11.1.tgz
+  PASS: sha256=9bbb8fb8f8c5c2fbb33fcf9291e2c5f8477f3f8b03d274202fa7a4d6ae9aedaf
+  PASS: wfc version=2.11.1; Codex/Claude x global/project=4/4
+
+OK: release-candidate-artifact-smoke.test.js passed

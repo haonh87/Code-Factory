@@ -14,7 +14,7 @@ Node 18 or newer remains required. No CLI flag, schema migration, skill inventor
 
 ## Verification
 
-Owner: `work-items/publish-claude-briefing-v2-11-1`. The approved plan requires one retained archive, recorded SHA256, Node18/22 core regression and exact-archive Codex/Claude global/project installation, update, upgrade and intentional restore. Required PR/main checks and archive payload parity must pass. No candidate digest or test PASS is claimed before execution.
+Owner: `work-items/publish-claude-briefing-v2-11-1`. The approved plan requires one retained archive, recorded SHA256, Node18/22 core regression and exact-archive Codex/Claude global/project installation, update, upgrade and intentional restore. Required PR/main checks and archive payload parity must pass. Qualification completed on source `4b67abe5584a03edd4249b23a5bc6444b63a4048`. The retained archive has SHA256 `9bbb8fb8f8c5c2fbb33fcf9291e2c5f8477f3f8b03d274202fa7a4d6ae9aedaf`, 1681197 bytes and 950 files. Both Node18/22 pass 57 core test files and all exact-archive install/update/upgrade/rollback checks. [PR32 CI](https://github.com/haonh87/Code-Factory/actions/runs/49974135163) passes 12/12; its archive is byte-identical. Human Release and the explicitly recorded GOV-EX-004 phased integration decision remain pending. Final operational DoD is not passed.
 
 ## Known Limitations
 

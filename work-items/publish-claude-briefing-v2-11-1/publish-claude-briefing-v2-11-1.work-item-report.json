@@ -1,6 +1,6 @@
 {
   "materialization_status": "READY",
-  "protocol_status": "ACTIVE",
+  "protocol_status": "VERIFIED",
   "decision_owner": "agent",
   "protocol_owner": "maintainer",
   "raw_request_summary": "Publish the approved bounded Claude briefing repair in workflow-bundle patch 2.11.1 from main 9ada64f, qualify one immutable archive, update only personal Codex and Claude homes plus root Code-Factory, and observe a fresh project Claude session.",
@@ -73,7 +73,7 @@
   "work_item_type": "CHANGE",
   "delivery_context": "brownfield",
   "workflow_root": "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/release-v2.11.1/work-items/publish-claude-briefing-v2-11-1",
-  "current_step": "s07",
+  "current_step": "s08",
   "granted_write_paths": [
     "workflow-bundle.manifest.json",
     "packages/workflow-bundle/workflow-bundle.manifest.json",
@@ -105,12 +105,12 @@
   ],
   "change_strategy": "none",
   "change_id": "",
-  "handoff_target": "step-s07-owner",
+  "handoff_target": "definition-of-done",
   "required_actions": [
     {
-      "id": "se:3b78aef13689794c0113489b6598df168ab02f58f6c7ec3576dd0f0820aef594",
+      "id": "se:0e201a5382779d8db7bf49767818f8a0083004936ca3a7c8f0762ae0c36d1658",
       "kind": "workflow_followup",
-      "text": "Continue active execution from step 7 onward."
+      "text": "Collect DoD evidence and close the work item when ready."
     }
   ],
   "blockers": [],
@@ -129,7 +129,8 @@
     "STEP_OPENED",
     "WORK_ITEM_APPROVED",
     "READINESS_BUNDLE_APPROVED",
-    "WORK_ITEM_ACTIVATED"
+    "WORK_ITEM_ACTIVATED",
+    "VERIFICATION_CONFIRMED"
   ],
   "review_required": true,
   "approval_status": "APPROVED",
@@ -191,6 +192,14 @@
       "from_status": "MATERIALIZED",
       "to_status": "ACTIVE",
       "note": "Work item moved into active workflow execution."
+    },
+    {
+      "timestamp": "2026-12-17T08:56:51.479Z",
+      "action": "verify",
+      "actor": "qc",
+      "from_status": "ACTIVE",
+      "to_status": "VERIFIED",
+      "note": "Prepublication technical qualification complete: Node18/22 57-file suites and exact archive matrix PASS; CI49974135163 12/12 and identical archive. Overall acceptance remains PARTIAL; Release/GOV-EX-004, publication and selected live operations remain pending. No DoD approval or closure."
     }
   ],
   "resolved_state_history": [

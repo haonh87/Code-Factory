@@ -1,0 +1,17 @@
+[
+  {
+    "name": "core",
+    "argv": [
+      "/Users/haonguyen87/.nvm/versions/node/v22.23.2/bin/node",
+      "packages/workflow-bundle/test/run-all.js"
+    ],
+    "cwd": "/private/tmp/cf2111-4b67abe5584a/node22",
+    "node": "/Users/haonguyen87/.nvm/versions/node/v22.23.2/bin/node",
+    "started_at": "2026-12-17T01:54:24.856141+00:00",
+    "finished_at": "2026-12-17T01:55:08.162131+00:00",
+    "exit_code": 1,
+    "log": "node22-core.log",
+    "log_sha256": "6e80987c58f664f848212338d4510fa86b29dc7c86ea17b980bb23deb6f17676",
+    "candidate_sha256": null
+  }
+]

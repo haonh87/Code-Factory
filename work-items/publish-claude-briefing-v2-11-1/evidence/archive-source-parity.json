@@ -1,0 +1,9 @@
+{
+  "helper_sha256": "ac8cdb7efe26bc7f622ceb6d0af3c9a41b0b9bb74bc0f0c8e167df289fdeddbe",
+  "managed_skills": {
+    "codex": 48,
+    "claude": 48
+  },
+  "candidate_sha256": "9bbb8fb8f8c5c2fbb33fcf9291e2c5f8477f3f8b03d274202fa7a4d6ae9aedaf",
+  "status": "PASS"
+}

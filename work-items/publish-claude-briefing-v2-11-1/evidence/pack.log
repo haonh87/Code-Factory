@@ -1,0 +1,4771 @@
+OK: bundled workflow bundle runtime | package_root=/private/tmp/cf2111-4b67abe5584a/node22/packages/workflow-bundle | bundle_version=2.11.1 | modes=claude,codex | skills=96 | manifest=/private/tmp/cf2111-4b67abe5584a/node22/packages/workflow-bundle/workflow-bundle.manifest.json
+[
+  {
+    "id": "workflow-bundle@2.11.1",
+    "name": "workflow-bundle",
+    "version": "2.11.1",
+    "size": 1681197,
+    "unpackedSize": 9425847,
+    "shasum": "cd1f5ce5a5787e368715bf42484c0bd10d220c40",
+    "integrity": "sha512-I1emFGgtc2F2LC4p49/svRHFoiL1PUHYXQqXW2DRgiWReucHTG85qy4idHkTpqDiYoNpyMpoCJmkdeQisOhjSQ==",
+    "filename": "workflow-bundle-2.11.1.tgz",
+    "files": [
+      {
+        "path": "README.md",
+        "size": 30050,
+        "mode": 420
+      },
+      {
+        "path": "README.vi.md",
+        "size": 21351,
+        "mode": 420
+      },
+      {
+        "path": "bin/wfc.js",
+        "size": 16050,
+        "mode": 493
+      },
+      {
+        "path": "package.json",
+        "size": 612,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/AGENTS.global.md",
+        "size": 48482,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/policies/codex/workflow-artifact-naming.md",
+        "size": 5169,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/analysis/brainstorming/agents/openai.yaml",
+        "size": 336,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/analysis/brainstorming/SKILL.md",
+        "size": 6212,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/analysis/brainstorming/SKILL.vi.md",
+        "size": 6873,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/analysis/product-thinking/SKILL.md",
+        "size": 4267,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/analysis/product-thinking/SKILL.vi.md",
+        "size": 4870,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/analysis/requirement-analysis/references/example.md",
+        "size": 1280,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/analysis/requirement-analysis/references/example.vi.md",
+        "size": 1508,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/analysis/requirement-analysis/SKILL.md",
+        "size": 8681,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/analysis/requirement-analysis/SKILL.vi.md",
+        "size": 9243,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/analysis/sa/agents/openai.yaml",
+        "size": 508,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/analysis/sa/references/block-ownership.md",
+        "size": 3921,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/analysis/sa/references/block-ownership.vi.md",
+        "size": 4651,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/analysis/sa/references/design-readiness-checklist.md",
+        "size": 23986,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/analysis/sa/references/design-readiness-checklist.vi.md",
+        "size": 26662,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/analysis/sa/references/example.md",
+        "size": 12854,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/analysis/sa/references/example.vi.md",
+        "size": 13208,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/analysis/sa/references/invocation-rules.md",
+        "size": 5501,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/analysis/sa/references/invocation-rules.vi.md",
+        "size": 6331,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/analysis/sa/references/landscape-quality-bar.md",
+        "size": 12397,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/analysis/sa/references/landscape-quality-bar.vi.md",
+        "size": 15131,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/analysis/sa/references/metric-table.md",
+        "size": 5375,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/analysis/sa/references/metric-table.vi.md",
+        "size": 6226,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/analysis/sa/references/output-schema.md",
+        "size": 6461,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/analysis/sa/references/output-schema.vi.md",
+        "size": 7218,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/analysis/sa/references/presentation-intent.md",
+        "size": 1120,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/analysis/sa/references/presentation-intent.vi.md",
+        "size": 1170,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/analysis/sa/references/visual-encoding.md",
+        "size": 9221,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/analysis/sa/references/visual-encoding.vi.md",
+        "size": 10863,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/analysis/sa/SKILL.md",
+        "size": 15086,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/analysis/sa/SKILL.vi.md",
+        "size": 17791,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/analysis/system-design/agents/openai.yaml",
+        "size": 411,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/analysis/system-design/SKILL.md",
+        "size": 7904,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/analysis/system-design/SKILL.vi.md",
+        "size": 8290,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/analysis/ta/agents/openai.yaml",
+        "size": 512,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/analysis/ta/references/block-ownership.md",
+        "size": 3921,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/analysis/ta/references/block-ownership.vi.md",
+        "size": 4651,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/analysis/ta/references/design-readiness-checklist.md",
+        "size": 23986,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/analysis/ta/references/design-readiness-checklist.vi.md",
+        "size": 26662,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/analysis/ta/references/example.md",
+        "size": 9786,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/analysis/ta/references/example.vi.md",
+        "size": 10308,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/analysis/ta/references/invocation-rules.md",
+        "size": 5501,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/analysis/ta/references/invocation-rules.vi.md",
+        "size": 6331,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/analysis/ta/references/landscape-quality-bar.md",
+        "size": 12397,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/analysis/ta/references/landscape-quality-bar.vi.md",
+        "size": 15131,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/analysis/ta/references/metric-table.md",
+        "size": 5375,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/analysis/ta/references/metric-table.vi.md",
+        "size": 6226,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/analysis/ta/references/output-schema.md",
+        "size": 6461,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/analysis/ta/references/output-schema.vi.md",
+        "size": 7218,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/analysis/ta/references/presentation-intent.md",
+        "size": 1120,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/analysis/ta/references/presentation-intent.vi.md",
+        "size": 1170,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/analysis/ta/references/visual-encoding.md",
+        "size": 9221,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/analysis/ta/references/visual-encoding.vi.md",
+        "size": 10863,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/analysis/ta/SKILL.md",
+        "size": 14659,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/analysis/ta/SKILL.vi.md",
+        "size": 16922,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/architecture-modeling/agents/openai.yaml",
+        "size": 297,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/architecture-modeling/references/model-contract.md",
+        "size": 4266,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/architecture-modeling/references/model-contract.vi.md",
+        "size": 4388,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/architecture-modeling/references/presentation-derivative-contract.md",
+        "size": 1822,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/architecture-modeling/references/presentation-derivative-contract.vi.md",
+        "size": 1851,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/architecture-modeling/references/quality-contract.md",
+        "size": 2745,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/architecture-modeling/references/quality-contract.vi.md",
+        "size": 2875,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/architecture-modeling/references/render-routing.md",
+        "size": 4206,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/architecture-modeling/references/render-routing.vi.md",
+        "size": 4265,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/architecture-modeling/scripts/drawio-layout.js",
+        "size": 10988,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/architecture-modeling/scripts/render-drawio.js",
+        "size": 7614,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/architecture-modeling/scripts/validate-drawio.js",
+        "size": 2689,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/architecture-modeling/SKILL.md",
+        "size": 7915,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/architecture-modeling/SKILL.vi.md",
+        "size": 8426,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/database-design/SKILL.md",
+        "size": 6159,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/database-design/SKILL.vi.md",
+        "size": 6654,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/agents/openai.yaml",
+        "size": 270,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/references/output-contract.md",
+        "size": 2960,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/references/output-contract.vi.md",
+        "size": 2563,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/references/primitive-annotation.md",
+        "size": 498,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/references/request-result-contract.md",
+        "size": 2560,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/references/request-result-contract.vi.md",
+        "size": 2443,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/references/style-guide.md",
+        "size": 480,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/references/upstream-provenance.md",
+        "size": 1681,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/codex-plugin.json",
+        "size": 2341,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-architecture-dark.html",
+        "size": 12036,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-architecture-full.html",
+        "size": 14987,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-architecture.html",
+        "size": 12089,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-bar-dark.html",
+        "size": 9122,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-bar-full.html",
+        "size": 11254,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-bar.html",
+        "size": 8919,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-data-flow-dark.html",
+        "size": 12966,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-data-flow-full.html",
+        "size": 15835,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-data-flow.html",
+        "size": 12803,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-datalake-dark.html",
+        "size": 25137,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-datalake-full.html",
+        "size": 28649,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-datalake.html",
+        "size": 26680,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-dp-integration-dark.html",
+        "size": 14746,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-dp-integration-full.html",
+        "size": 17263,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-dp-integration.html",
+        "size": 14715,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-dp-security-matrix-dark.html",
+        "size": 10279,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-dp-security-matrix-full.html",
+        "size": 12602,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-dp-security-matrix.html",
+        "size": 10906,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-er-dark.html",
+        "size": 14198,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-er-full.html",
+        "size": 17128,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-er.html",
+        "size": 14139,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-flowchart-dark.html",
+        "size": 9221,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-flowchart-full.html",
+        "size": 12199,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-flowchart.html",
+        "size": 9171,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-gantt-dark.html",
+        "size": 10331,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-gantt-full.html",
+        "size": 11897,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-gantt.html",
+        "size": 10074,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-high-level-dark.html",
+        "size": 24210,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-high-level-full.html",
+        "size": 28494,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-high-level-vertical-dark.html",
+        "size": 24980,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-high-level-vertical-full.html",
+        "size": 28749,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-high-level-vertical.html",
+        "size": 30457,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-high-level.html",
+        "size": 26976,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-import-drawio.html",
+        "size": 12130,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-import-mermaid.html",
+        "size": 8107,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-it-state-dark.html",
+        "size": 11992,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-it-state-full.html",
+        "size": 14225,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-it-state.html",
+        "size": 12500,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-layers-dark.html",
+        "size": 6913,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-layers-full.html",
+        "size": 10024,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-layers.html",
+        "size": 6876,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-line-dark.html",
+        "size": 7610,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-line-full.html",
+        "size": 10052,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-line.html",
+        "size": 7441,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-loop-dark.html",
+        "size": 6821,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-loop-full.html",
+        "size": 9965,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-loop-terminal.html",
+        "size": 9993,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-loop.html",
+        "size": 6790,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-medallion-dark.html",
+        "size": 13052,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-medallion-full.html",
+        "size": 15897,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-medallion.html",
+        "size": 12864,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-nested-dark.html",
+        "size": 6720,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-nested-full.html",
+        "size": 9824,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-nested.html",
+        "size": 6840,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-org-chart-dark.html",
+        "size": 11599,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-org-chart-full.html",
+        "size": 12052,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-org-chart.html",
+        "size": 11530,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-paved-road-animated.html",
+        "size": 28277,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-policy-trace-animated.html",
+        "size": 25468,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-process-dark.html",
+        "size": 15034,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-process-full.html",
+        "size": 17471,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-process.html",
+        "size": 15001,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-pyramid-dark.html",
+        "size": 6682,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-pyramid-full.html",
+        "size": 9733,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-pyramid.html",
+        "size": 6578,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-quadrant-consultant.html",
+        "size": 11884,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-quadrant-dark.html",
+        "size": 6606,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-quadrant-full.html",
+        "size": 9621,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-quadrant.html",
+        "size": 6574,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-queue-animated.html",
+        "size": 29875,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-radar-dark.html",
+        "size": 7687,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-radar-full.html",
+        "size": 10431,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-radar.html",
+        "size": 7865,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-scatter-dark.html",
+        "size": 9666,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-scatter-full.html",
+        "size": 11579,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-scatter.html",
+        "size": 9425,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-sequence-dark.html",
+        "size": 13794,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-sequence-full.html",
+        "size": 18217,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-sequence-oauth-dark.html",
+        "size": 12113,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-sequence-oauth-full.html",
+        "size": 16586,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-sequence-oauth.html",
+        "size": 14366,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-sequence.html",
+        "size": 13727,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-slopegraph-dark.html",
+        "size": 10421,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-slopegraph-full.html",
+        "size": 13961,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-slopegraph.html",
+        "size": 10339,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-state-dark.html",
+        "size": 8698,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-state-full.html",
+        "size": 11625,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-state.html",
+        "size": 8664,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-swimlane-dark.html",
+        "size": 10520,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-swimlane-full.html",
+        "size": 13466,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-swimlane.html",
+        "size": 10476,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-timeline-dark.html",
+        "size": 7390,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-timeline-full.html",
+        "size": 10391,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-timeline.html",
+        "size": 7338,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-tree-dark.html",
+        "size": 11029,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-tree-full.html",
+        "size": 13993,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-tree.html",
+        "size": 10916,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-treemap-dark.html",
+        "size": 7500,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-treemap-full.html",
+        "size": 10577,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-treemap.html",
+        "size": 7430,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-venn-dark.html",
+        "size": 6699,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-venn-full.html",
+        "size": 9903,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-venn.html",
+        "size": 5080,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/icons.html",
+        "size": 108775,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/index.html",
+        "size": 13684,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/template-dark.html",
+        "size": 3130,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/template-full.html",
+        "size": 22518,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/template-motion.html",
+        "size": 19863,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/template-terminal.html",
+        "size": 4934,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/template.html",
+        "size": 3253,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/references/animation.md",
+        "size": 11815,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/references/export.md",
+        "size": 7894,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/references/import-drawio.md",
+        "size": 13066,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/references/import-mermaid.md",
+        "size": 8913,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/references/onboarding.md",
+        "size": 13454,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/references/output-spec.md",
+        "size": 10951,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/references/primitive-annotation.md",
+        "size": 1708,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/references/primitive-icons.md",
+        "size": 106768,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/references/primitive-sketchy.md",
+        "size": 1700,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/references/primitive-terminal.md",
+        "size": 3915,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/references/profiles.md",
+        "size": 14221,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/references/semantic-patterns.md",
+        "size": 10296,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/references/style-guide.md",
+        "size": 8677,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/references/type-architecture.md",
+        "size": 5001,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/references/type-bar.md",
+        "size": 13576,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/references/type-data-flow.md",
+        "size": 21284,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/references/type-dp-integration.md",
+        "size": 22247,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/references/type-dp-security-matrix.md",
+        "size": 19086,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/references/type-er.md",
+        "size": 1119,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/references/type-flowchart.md",
+        "size": 1079,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/references/type-gantt.md",
+        "size": 2468,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/references/type-high-level.md",
+        "size": 26685,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/references/type-it-state.md",
+        "size": 29984,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/references/type-layers.md",
+        "size": 1535,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/references/type-line.md",
+        "size": 17407,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/references/type-loop.md",
+        "size": 12609,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/references/type-medallion.md",
+        "size": 22226,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/references/type-nested.md",
+        "size": 1392,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/references/type-org-chart.md",
+        "size": 3082,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/references/type-process.md",
+        "size": 28588,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/references/type-pyramid.md",
+        "size": 1783,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/references/type-quadrant.md",
+        "size": 6254,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/references/type-radar.md",
+        "size": 5592,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/references/type-scatter.md",
+        "size": 2299,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/references/type-sequence.md",
+        "size": 6686,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/references/type-state.md",
+        "size": 1112,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/references/type-swimlane.md",
+        "size": 991,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/references/type-timeline.md",
+        "size": 1065,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/references/type-tree.md",
+        "size": 1248,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/references/type-treemap.md",
+        "size": 6813,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/references/type-venn.md",
+        "size": 1654,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/scripts/drawio_extract.py",
+        "size": 31072,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/scripts/mermaid_extract.py",
+        "size": 47358,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/scripts/self_check.py",
+        "size": 16772,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/UPSTREAM-SKILL.md",
+        "size": 37778,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/resources/upstream/LICENSE",
+        "size": 1071,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/scripts/export-png.py",
+        "size": 2856,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/scripts/export-svg.js",
+        "size": 8670,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/scripts/validate-output.js",
+        "size": 893,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/scripts/validate-request.js",
+        "size": 8429,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/scripts/verify-upstream-provenance.js",
+        "size": 2819,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/SKILL.md",
+        "size": 2378,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/diagram-design-presentation-adapter/SKILL.vi.md",
+        "size": 2464,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/domain-architecture/references/dod-pattern.md",
+        "size": 4833,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/domain-architecture/references/dod-pattern.vi.md",
+        "size": 5308,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/domain-architecture/SKILL.md",
+        "size": 7220,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/domain-architecture/SKILL.vi.md",
+        "size": 7764,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/frontend-architecture/agents/openai.yaml",
+        "size": 294,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/frontend-architecture/references/module-first-pattern.md",
+        "size": 3447,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/frontend-architecture/references/module-first-pattern.vi.md",
+        "size": 3666,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/frontend-architecture/SKILL.md",
+        "size": 8415,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/frontend-architecture/SKILL.vi.md",
+        "size": 8837,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/frontend-experience-design/agents/openai.yaml",
+        "size": 342,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/frontend-experience-design/SKILL.md",
+        "size": 8436,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/architecture/frontend-experience-design/SKILL.vi.md",
+        "size": 8903,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/delivery/branch-finish-discipline/agents/openai.yaml",
+        "size": 345,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/delivery/branch-finish-discipline/SKILL.md",
+        "size": 4626,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/delivery/branch-finish-discipline/SKILL.vi.md",
+        "size": 4788,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/delivery/ci-cd-release/references/pipeline-stages.md",
+        "size": 1123,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/delivery/ci-cd-release/references/pipeline-stages.vi.md",
+        "size": 1099,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/delivery/ci-cd-release/references/promotion-controls.md",
+        "size": 1470,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/delivery/ci-cd-release/references/promotion-controls.vi.md",
+        "size": 1675,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/delivery/ci-cd-release/SKILL.md",
+        "size": 4330,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/delivery/ci-cd-release/SKILL.vi.md",
+        "size": 4498,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/delivery/code-scan-review/references/go.md",
+        "size": 1124,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/delivery/code-scan-review/references/go.vi.md",
+        "size": 1182,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/delivery/code-scan-review/references/java.md",
+        "size": 1195,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/delivery/code-scan-review/references/java.vi.md",
+        "size": 1245,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/delivery/code-scan-review/references/php.md",
+        "size": 1712,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/delivery/code-scan-review/references/php.vi.md",
+        "size": 1730,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/delivery/code-scan-review/references/python.md",
+        "size": 1182,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/delivery/code-scan-review/references/python.vi.md",
+        "size": 1209,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/delivery/code-scan-review/references/typescript-javascript.md",
+        "size": 1592,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/delivery/code-scan-review/references/typescript-javascript.vi.md",
+        "size": 1648,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/delivery/code-scan-review/SKILL.md",
+        "size": 13106,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/delivery/code-scan-review/SKILL.vi.md",
+        "size": 13773,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/delivery/containerization-packaging/references/language-stacks.md",
+        "size": 1976,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/delivery/containerization-packaging/references/language-stacks.vi.md",
+        "size": 1935,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/delivery/containerization-packaging/references/workload-profiles.md",
+        "size": 1264,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/delivery/containerization-packaging/references/workload-profiles.vi.md",
+        "size": 1276,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/delivery/containerization-packaging/SKILL.md",
+        "size": 4845,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/delivery/containerization-packaging/SKILL.vi.md",
+        "size": 5042,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/delivery/database-change-review/references/mongodb.md",
+        "size": 1938,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/delivery/database-change-review/references/mongodb.vi.md",
+        "size": 2120,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/delivery/database-change-review/references/mysql.md",
+        "size": 1927,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/delivery/database-change-review/references/mysql.vi.md",
+        "size": 2201,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/delivery/database-change-review/references/postgresql.md",
+        "size": 1859,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/delivery/database-change-review/references/postgresql.vi.md",
+        "size": 2031,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/delivery/database-change-review/SKILL.md",
+        "size": 5695,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/delivery/database-change-review/SKILL.vi.md",
+        "size": 6359,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/delivery/delegation-discipline/agents/openai.yaml",
+        "size": 358,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/delivery/delegation-discipline/SKILL.md",
+        "size": 4933,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/delivery/delegation-discipline/SKILL.vi.md",
+        "size": 5122,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/delivery/deployment-devops/references/devops-skill-map.md",
+        "size": 1302,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/delivery/deployment-devops/references/devops-skill-map.vi.md",
+        "size": 1359,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/delivery/deployment-devops/references/local-docker.md",
+        "size": 2127,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/delivery/deployment-devops/references/local-docker.vi.md",
+        "size": 2206,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/delivery/deployment-devops/references/promotion-flow.md",
+        "size": 2180,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/delivery/deployment-devops/references/promotion-flow.vi.md",
+        "size": 2407,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/delivery/deployment-devops/references/runtime-targets.md",
+        "size": 2449,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/delivery/deployment-devops/references/runtime-targets.vi.md",
+        "size": 2600,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/delivery/deployment-devops/SKILL.md",
+        "size": 6572,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/delivery/deployment-devops/SKILL.vi.md",
+        "size": 7021,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/delivery/frontend-quality-review/agents/openai.yaml",
+        "size": 352,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/delivery/frontend-quality-review/SKILL.md",
+        "size": 8641,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/delivery/frontend-quality-review/SKILL.vi.md",
+        "size": 9248,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/delivery/implementation/agents/openai.yaml",
+        "size": 416,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/delivery/implementation/SKILL.md",
+        "size": 8003,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/delivery/implementation/SKILL.vi.md",
+        "size": 8372,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/delivery/platform-runtime-deployment/references/runtime-platforms.md",
+        "size": 1489,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/delivery/platform-runtime-deployment/references/runtime-platforms.vi.md",
+        "size": 1541,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/delivery/platform-runtime-deployment/references/stateful-networking.md",
+        "size": 1379,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/delivery/platform-runtime-deployment/references/stateful-networking.vi.md",
+        "size": 1406,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/delivery/platform-runtime-deployment/SKILL.md",
+        "size": 4316,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/delivery/platform-runtime-deployment/SKILL.vi.md",
+        "size": 4551,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/delivery/react-best-practices-review/agents/openai.yaml",
+        "size": 376,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/delivery/react-best-practices-review/SKILL.md",
+        "size": 9187,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/delivery/react-best-practices-review/SKILL.vi.md",
+        "size": 9676,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/delivery/react-web-implementation/agents/openai.yaml",
+        "size": 360,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/delivery/react-web-implementation/SKILL.md",
+        "size": 7509,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/delivery/react-web-implementation/SKILL.vi.md",
+        "size": 7800,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/delivery/review-discipline/agents/openai.yaml",
+        "size": 341,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/delivery/review-discipline/SKILL.md",
+        "size": 6565,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/delivery/review-discipline/SKILL.vi.md",
+        "size": 6802,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/delivery/task-breakdown-planner/agents/openai.yaml",
+        "size": 358,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/delivery/task-breakdown-planner/SKILL.md",
+        "size": 8266,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/delivery/task-breakdown-planner/SKILL.vi.md",
+        "size": 8628,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/delivery/testing/agents/openai.yaml",
+        "size": 401,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/delivery/testing/SKILL.md",
+        "size": 11862,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/delivery/testing/SKILL.vi.md",
+        "size": 12800,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/delivery/worktree-discipline/agents/openai.yaml",
+        "size": 345,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/delivery/worktree-discipline/SKILL.md",
+        "size": 5794,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/delivery/worktree-discipline/SKILL.vi.md",
+        "size": 6271,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/guardrails/artifact-governance/references/ownership-table.md",
+        "size": 8270,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/guardrails/artifact-governance/references/worked-example.md",
+        "size": 8895,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/guardrails/artifact-governance/SKILL.md",
+        "size": 7909,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/guardrails/artifact-governance/SKILL.vi.md",
+        "size": 9252,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/guardrails/definition-of-done-gate/SKILL.md",
+        "size": 5106,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/guardrails/definition-of-done-gate/SKILL.vi.md",
+        "size": 5388,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/guardrails/definition-of-ready-gate/SKILL.md",
+        "size": 3904,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/guardrails/definition-of-ready-gate/SKILL.vi.md",
+        "size": 4176,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/guardrails/input-readiness-assessor/SKILL.md",
+        "size": 3820,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/guardrails/input-readiness-assessor/SKILL.vi.md",
+        "size": 4272,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/guardrails/karpathy-coding-discipline/SKILL.md",
+        "size": 5016,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/guardrails/karpathy-coding-discipline/SKILL.vi.md",
+        "size": 5083,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/guardrails/step-goal-auditor/SKILL.md",
+        "size": 3983,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/guardrails/step-goal-auditor/SKILL.vi.md",
+        "size": 4340,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/guardrails/step-goal-contract/SKILL.md",
+        "size": 4252,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/guardrails/step-goal-contract/SKILL.vi.md",
+        "size": 4613,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/guardrails/workflow-pack-audit/agents/openai.yaml",
+        "size": 343,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/guardrails/workflow-pack-audit/references/checklist.md",
+        "size": 5082,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/guardrails/workflow-pack-audit/references/checklist.vi.md",
+        "size": 5392,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/guardrails/workflow-pack-audit/scripts/audit-workflow-pack.ps1",
+        "size": 6568,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/guardrails/workflow-pack-audit/SKILL.md",
+        "size": 4808,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/guardrails/workflow-pack-audit/SKILL.vi.md",
+        "size": 4978,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/guardrails/workflow-pack-audit/templates/audit-report.sample.md",
+        "size": 3222,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/maintenance/bug-triage/agents/openai.yaml",
+        "size": 635,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/maintenance/bug-triage/references/eval-seeds.md",
+        "size": 2163,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/maintenance/bug-triage/SKILL.md",
+        "size": 8584,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/maintenance/bug-triage/SKILL.vi.md",
+        "size": 10460,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/maintenance/evidence-handoff/agents/openai.yaml",
+        "size": 524,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/maintenance/evidence-handoff/references/eval-seeds.md",
+        "size": 3259,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/maintenance/evidence-handoff/SKILL.md",
+        "size": 7839,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/maintenance/evidence-handoff/SKILL.vi.md",
+        "size": 8952,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/maintenance/log-investigation/agents/openai.yaml",
+        "size": 622,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/maintenance/log-investigation/references/eval-seeds.md",
+        "size": 2079,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/maintenance/log-investigation/references/query-examples.md",
+        "size": 2786,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/maintenance/log-investigation/SKILL.md",
+        "size": 8397,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/maintenance/log-investigation/SKILL.vi.md",
+        "size": 9617,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/maintenance/metric-correlation/agents/openai.yaml",
+        "size": 755,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/maintenance/metric-correlation/references/eval-seeds.md",
+        "size": 1917,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/maintenance/metric-correlation/references/query-examples.md",
+        "size": 2392,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/maintenance/metric-correlation/SKILL.md",
+        "size": 7902,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/maintenance/metric-correlation/SKILL.vi.md",
+        "size": 9461,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/maintenance/root-cause-analysis/agents/openai.yaml",
+        "size": 628,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/maintenance/root-cause-analysis/references/eval-seeds.md",
+        "size": 2974,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/maintenance/root-cause-analysis/SKILL.md",
+        "size": 8123,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/maintenance/root-cause-analysis/SKILL.vi.md",
+        "size": 9427,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/notebooklm/SKILL.md",
+        "size": 5216,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/obsidian/json-canvas/references/examples.md",
+        "size": 6746,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/obsidian/json-canvas/SKILL.md",
+        "size": 8286,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/obsidian/obsidian-bases/references/examples.md",
+        "size": 3295,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/obsidian/obsidian-bases/references/functions.md",
+        "size": 6546,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/obsidian/obsidian-bases/SKILL.md",
+        "size": 8747,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/obsidian/obsidian-markdown/references/callouts.md",
+        "size": 1008,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/obsidian/obsidian-markdown/references/diagrams-and-extras.md",
+        "size": 2382,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/obsidian/obsidian-markdown/SKILL.md",
+        "size": 8586,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/orchestration/codex-workflow-chain/references/adaptive-planning.md",
+        "size": 7080,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/orchestration/codex-workflow-chain/references/adaptive-planning.vi.md",
+        "size": 7290,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/orchestration/codex-workflow-chain/references/end-to-end-examples.md",
+        "size": 14468,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/orchestration/codex-workflow-chain/references/end-to-end-examples.vi.md",
+        "size": 14995,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/orchestration/codex-workflow-chain/references/execution-runtime.md",
+        "size": 12845,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/orchestration/codex-workflow-chain/references/execution-runtime.vi.md",
+        "size": 13443,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/orchestration/codex-workflow-chain/references/implementation-blueprint.md",
+        "size": 12515,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/orchestration/codex-workflow-chain/references/implementation-blueprint.vi.md",
+        "size": 13174,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/orchestration/codex-workflow-chain/references/role-aware-workflow.md",
+        "size": 12731,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/orchestration/codex-workflow-chain/references/role-aware-workflow.vi.md",
+        "size": 13174,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/orchestration/codex-workflow-chain/references/sdd-merge-strategy.md",
+        "size": 8166,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/orchestration/codex-workflow-chain/references/sdd-merge-strategy.vi.md",
+        "size": 8424,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/orchestration/codex-workflow-chain/references/spec-driven-development.md",
+        "size": 16749,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/orchestration/codex-workflow-chain/references/spec-driven-development.vi.md",
+        "size": 14393,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/orchestration/codex-workflow-chain/references/target-architecture.md",
+        "size": 11836,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/orchestration/codex-workflow-chain/references/target-architecture.vi.md",
+        "size": 12384,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/orchestration/codex-workflow-chain/references/work-item-materialization.md",
+        "size": 27311,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/orchestration/codex-workflow-chain/references/work-item-materialization.vi.md",
+        "size": 27065,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/orchestration/codex-workflow-chain/references/work-item-protocol.md",
+        "size": 24836,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/orchestration/codex-workflow-chain/references/work-item-protocol.vi.md",
+        "size": 23426,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/orchestration/codex-workflow-chain/references/workflow-chain.md",
+        "size": 143544,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/orchestration/codex-workflow-chain/references/workflow-chain.vi.md",
+        "size": 141630,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/orchestration/codex-workflow-chain/references/workflow-ci-enforcement.md",
+        "size": 13964,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/orchestration/codex-workflow-chain/references/workflow-ci-enforcement.vi.md",
+        "size": 14458,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/orchestration/codex-workflow-chain/references/workflow-overview-author-edition.md",
+        "size": 24272,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/orchestration/codex-workflow-chain/references/workflow-overview-author-edition.vi.md",
+        "size": 25613,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/orchestration/codex-workflow-chain/references/workflow-overview.md",
+        "size": 16067,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/orchestration/codex-workflow-chain/references/workflow-overview.vi.md",
+        "size": 16746,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/orchestration/codex-workflow-chain/references/workflow-versioning.md",
+        "size": 3616,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/orchestration/codex-workflow-chain/references/workflow-versioning.vi.md",
+        "size": 3642,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/orchestration/codex-workflow-chain/SKILL.md",
+        "size": 35325,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/orchestration/codex-workflow-chain/SKILL.vi.md",
+        "size": 37353,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/orchestration/goal-griller/references/claude-code.md",
+        "size": 4581,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/orchestration/goal-griller/references/codex.md",
+        "size": 4232,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/orchestration/goal-griller/references/generic.md",
+        "size": 2539,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/orchestration/goal-griller/references/opencode.md",
+        "size": 4575,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/orchestration/goal-griller/references/pi.md",
+        "size": 4269,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/orchestration/goal-griller/SKILL.md",
+        "size": 5253,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/orchestration/workflow-governance-router/agents/openai.yaml",
+        "size": 565,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/orchestration/workflow-governance-router/SKILL.md",
+        "size": 11195,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/orchestration/workflow-governance-router/SKILL.vi.md",
+        "size": 12396,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/README.md",
+        "size": 2261,
+        "mode": 420
+      },
+      {
+        "path": "runtime/claude/skills/README.vi.md",
+        "size": 2326,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/AGENTS.global.md",
+        "size": 48482,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/policies/codex/workflow-artifact-naming.md",
+        "size": 5169,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/analysis/brainstorming/agents/openai.yaml",
+        "size": 336,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/analysis/brainstorming/SKILL.md",
+        "size": 6212,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/analysis/brainstorming/SKILL.vi.md",
+        "size": 6873,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/analysis/product-thinking/SKILL.md",
+        "size": 4267,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/analysis/product-thinking/SKILL.vi.md",
+        "size": 4870,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/analysis/requirement-analysis/references/example.md",
+        "size": 1280,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/analysis/requirement-analysis/references/example.vi.md",
+        "size": 1508,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/analysis/requirement-analysis/SKILL.md",
+        "size": 8681,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/analysis/requirement-analysis/SKILL.vi.md",
+        "size": 9243,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/analysis/sa/agents/openai.yaml",
+        "size": 508,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/analysis/sa/references/block-ownership.md",
+        "size": 3921,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/analysis/sa/references/block-ownership.vi.md",
+        "size": 4651,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/analysis/sa/references/design-readiness-checklist.md",
+        "size": 23986,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/analysis/sa/references/design-readiness-checklist.vi.md",
+        "size": 26662,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/analysis/sa/references/example.md",
+        "size": 12854,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/analysis/sa/references/example.vi.md",
+        "size": 13208,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/analysis/sa/references/invocation-rules.md",
+        "size": 5501,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/analysis/sa/references/invocation-rules.vi.md",
+        "size": 6331,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/analysis/sa/references/landscape-quality-bar.md",
+        "size": 12397,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/analysis/sa/references/landscape-quality-bar.vi.md",
+        "size": 15131,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/analysis/sa/references/metric-table.md",
+        "size": 5375,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/analysis/sa/references/metric-table.vi.md",
+        "size": 6226,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/analysis/sa/references/output-schema.md",
+        "size": 6461,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/analysis/sa/references/output-schema.vi.md",
+        "size": 7218,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/analysis/sa/references/presentation-intent.md",
+        "size": 1120,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/analysis/sa/references/presentation-intent.vi.md",
+        "size": 1170,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/analysis/sa/references/visual-encoding.md",
+        "size": 9221,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/analysis/sa/references/visual-encoding.vi.md",
+        "size": 10863,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/analysis/sa/SKILL.md",
+        "size": 15086,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/analysis/sa/SKILL.vi.md",
+        "size": 17791,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/analysis/system-design/agents/openai.yaml",
+        "size": 411,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/analysis/system-design/SKILL.md",
+        "size": 7904,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/analysis/system-design/SKILL.vi.md",
+        "size": 8290,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/analysis/ta/agents/openai.yaml",
+        "size": 512,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/analysis/ta/references/block-ownership.md",
+        "size": 3921,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/analysis/ta/references/block-ownership.vi.md",
+        "size": 4651,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/analysis/ta/references/design-readiness-checklist.md",
+        "size": 23986,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/analysis/ta/references/design-readiness-checklist.vi.md",
+        "size": 26662,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/analysis/ta/references/example.md",
+        "size": 9786,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/analysis/ta/references/example.vi.md",
+        "size": 10308,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/analysis/ta/references/invocation-rules.md",
+        "size": 5501,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/analysis/ta/references/invocation-rules.vi.md",
+        "size": 6331,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/analysis/ta/references/landscape-quality-bar.md",
+        "size": 12397,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/analysis/ta/references/landscape-quality-bar.vi.md",
+        "size": 15131,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/analysis/ta/references/metric-table.md",
+        "size": 5375,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/analysis/ta/references/metric-table.vi.md",
+        "size": 6226,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/analysis/ta/references/output-schema.md",
+        "size": 6461,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/analysis/ta/references/output-schema.vi.md",
+        "size": 7218,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/analysis/ta/references/presentation-intent.md",
+        "size": 1120,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/analysis/ta/references/presentation-intent.vi.md",
+        "size": 1170,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/analysis/ta/references/visual-encoding.md",
+        "size": 9221,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/analysis/ta/references/visual-encoding.vi.md",
+        "size": 10863,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/analysis/ta/SKILL.md",
+        "size": 14659,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/analysis/ta/SKILL.vi.md",
+        "size": 16922,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/architecture-modeling/agents/openai.yaml",
+        "size": 297,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/architecture-modeling/references/model-contract.md",
+        "size": 4266,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/architecture-modeling/references/model-contract.vi.md",
+        "size": 4388,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/architecture-modeling/references/presentation-derivative-contract.md",
+        "size": 1822,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/architecture-modeling/references/presentation-derivative-contract.vi.md",
+        "size": 1851,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/architecture-modeling/references/quality-contract.md",
+        "size": 2745,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/architecture-modeling/references/quality-contract.vi.md",
+        "size": 2875,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/architecture-modeling/references/render-routing.md",
+        "size": 4206,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/architecture-modeling/references/render-routing.vi.md",
+        "size": 4265,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/architecture-modeling/scripts/drawio-layout.js",
+        "size": 10988,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/architecture-modeling/scripts/render-drawio.js",
+        "size": 7614,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/architecture-modeling/scripts/validate-drawio.js",
+        "size": 2689,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/architecture-modeling/SKILL.md",
+        "size": 7915,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/architecture-modeling/SKILL.vi.md",
+        "size": 8426,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/database-design/SKILL.md",
+        "size": 6159,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/database-design/SKILL.vi.md",
+        "size": 6654,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/agents/openai.yaml",
+        "size": 270,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/references/output-contract.md",
+        "size": 2960,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/references/output-contract.vi.md",
+        "size": 2563,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/references/primitive-annotation.md",
+        "size": 498,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/references/request-result-contract.md",
+        "size": 2560,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/references/request-result-contract.vi.md",
+        "size": 2443,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/references/style-guide.md",
+        "size": 480,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/references/upstream-provenance.md",
+        "size": 1681,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/codex-plugin.json",
+        "size": 2341,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-architecture-dark.html",
+        "size": 12036,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-architecture-full.html",
+        "size": 14987,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-architecture.html",
+        "size": 12089,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-bar-dark.html",
+        "size": 9122,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-bar-full.html",
+        "size": 11254,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-bar.html",
+        "size": 8919,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-data-flow-dark.html",
+        "size": 12966,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-data-flow-full.html",
+        "size": 15835,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-data-flow.html",
+        "size": 12803,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-datalake-dark.html",
+        "size": 25137,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-datalake-full.html",
+        "size": 28649,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-datalake.html",
+        "size": 26680,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-dp-integration-dark.html",
+        "size": 14746,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-dp-integration-full.html",
+        "size": 17263,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-dp-integration.html",
+        "size": 14715,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-dp-security-matrix-dark.html",
+        "size": 10279,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-dp-security-matrix-full.html",
+        "size": 12602,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-dp-security-matrix.html",
+        "size": 10906,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-er-dark.html",
+        "size": 14198,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-er-full.html",
+        "size": 17128,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-er.html",
+        "size": 14139,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-flowchart-dark.html",
+        "size": 9221,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-flowchart-full.html",
+        "size": 12199,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-flowchart.html",
+        "size": 9171,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-gantt-dark.html",
+        "size": 10331,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-gantt-full.html",
+        "size": 11897,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-gantt.html",
+        "size": 10074,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-high-level-dark.html",
+        "size": 24210,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-high-level-full.html",
+        "size": 28494,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-high-level-vertical-dark.html",
+        "size": 24980,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-high-level-vertical-full.html",
+        "size": 28749,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-high-level-vertical.html",
+        "size": 30457,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-high-level.html",
+        "size": 26976,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-import-drawio.html",
+        "size": 12130,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-import-mermaid.html",
+        "size": 8107,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-it-state-dark.html",
+        "size": 11992,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-it-state-full.html",
+        "size": 14225,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-it-state.html",
+        "size": 12500,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-layers-dark.html",
+        "size": 6913,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-layers-full.html",
+        "size": 10024,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-layers.html",
+        "size": 6876,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-line-dark.html",
+        "size": 7610,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-line-full.html",
+        "size": 10052,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-line.html",
+        "size": 7441,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-loop-dark.html",
+        "size": 6821,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-loop-full.html",
+        "size": 9965,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-loop-terminal.html",
+        "size": 9993,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-loop.html",
+        "size": 6790,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-medallion-dark.html",
+        "size": 13052,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-medallion-full.html",
+        "size": 15897,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-medallion.html",
+        "size": 12864,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-nested-dark.html",
+        "size": 6720,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-nested-full.html",
+        "size": 9824,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-nested.html",
+        "size": 6840,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-org-chart-dark.html",
+        "size": 11599,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-org-chart-full.html",
+        "size": 12052,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-org-chart.html",
+        "size": 11530,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-paved-road-animated.html",
+        "size": 28277,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-policy-trace-animated.html",
+        "size": 25468,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-process-dark.html",
+        "size": 15034,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-process-full.html",
+        "size": 17471,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-process.html",
+        "size": 15001,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-pyramid-dark.html",
+        "size": 6682,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-pyramid-full.html",
+        "size": 9733,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-pyramid.html",
+        "size": 6578,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-quadrant-consultant.html",
+        "size": 11884,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-quadrant-dark.html",
+        "size": 6606,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-quadrant-full.html",
+        "size": 9621,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-quadrant.html",
+        "size": 6574,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-queue-animated.html",
+        "size": 29875,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-radar-dark.html",
+        "size": 7687,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-radar-full.html",
+        "size": 10431,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-radar.html",
+        "size": 7865,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-scatter-dark.html",
+        "size": 9666,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-scatter-full.html",
+        "size": 11579,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-scatter.html",
+        "size": 9425,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-sequence-dark.html",
+        "size": 13794,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-sequence-full.html",
+        "size": 18217,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-sequence-oauth-dark.html",
+        "size": 12113,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-sequence-oauth-full.html",
+        "size": 16586,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-sequence-oauth.html",
+        "size": 14366,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-sequence.html",
+        "size": 13727,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-slopegraph-dark.html",
+        "size": 10421,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-slopegraph-full.html",
+        "size": 13961,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-slopegraph.html",
+        "size": 10339,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-state-dark.html",
+        "size": 8698,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-state-full.html",
+        "size": 11625,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-state.html",
+        "size": 8664,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-swimlane-dark.html",
+        "size": 10520,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-swimlane-full.html",
+        "size": 13466,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-swimlane.html",
+        "size": 10476,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-timeline-dark.html",
+        "size": 7390,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-timeline-full.html",
+        "size": 10391,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-timeline.html",
+        "size": 7338,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-tree-dark.html",
+        "size": 11029,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-tree-full.html",
+        "size": 13993,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-tree.html",
+        "size": 10916,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-treemap-dark.html",
+        "size": 7500,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-treemap-full.html",
+        "size": 10577,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-treemap.html",
+        "size": 7430,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-venn-dark.html",
+        "size": 6699,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-venn-full.html",
+        "size": 9903,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/example-venn.html",
+        "size": 5080,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/icons.html",
+        "size": 108775,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/index.html",
+        "size": 13684,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/template-dark.html",
+        "size": 3130,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/template-full.html",
+        "size": 22518,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/template-motion.html",
+        "size": 19863,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/template-terminal.html",
+        "size": 4934,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/assets/template.html",
+        "size": 3253,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/references/animation.md",
+        "size": 11815,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/references/export.md",
+        "size": 7894,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/references/import-drawio.md",
+        "size": 13066,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/references/import-mermaid.md",
+        "size": 8913,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/references/onboarding.md",
+        "size": 13454,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/references/output-spec.md",
+        "size": 10951,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/references/primitive-annotation.md",
+        "size": 1708,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/references/primitive-icons.md",
+        "size": 106768,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/references/primitive-sketchy.md",
+        "size": 1700,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/references/primitive-terminal.md",
+        "size": 3915,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/references/profiles.md",
+        "size": 14221,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/references/semantic-patterns.md",
+        "size": 10296,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/references/style-guide.md",
+        "size": 8677,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/references/type-architecture.md",
+        "size": 5001,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/references/type-bar.md",
+        "size": 13576,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/references/type-data-flow.md",
+        "size": 21284,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/references/type-dp-integration.md",
+        "size": 22247,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/references/type-dp-security-matrix.md",
+        "size": 19086,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/references/type-er.md",
+        "size": 1119,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/references/type-flowchart.md",
+        "size": 1079,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/references/type-gantt.md",
+        "size": 2468,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/references/type-high-level.md",
+        "size": 26685,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/references/type-it-state.md",
+        "size": 29984,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/references/type-layers.md",
+        "size": 1535,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/references/type-line.md",
+        "size": 17407,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/references/type-loop.md",
+        "size": 12609,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/references/type-medallion.md",
+        "size": 22226,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/references/type-nested.md",
+        "size": 1392,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/references/type-org-chart.md",
+        "size": 3082,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/references/type-process.md",
+        "size": 28588,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/references/type-pyramid.md",
+        "size": 1783,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/references/type-quadrant.md",
+        "size": 6254,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/references/type-radar.md",
+        "size": 5592,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/references/type-scatter.md",
+        "size": 2299,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/references/type-sequence.md",
+        "size": 6686,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/references/type-state.md",
+        "size": 1112,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/references/type-swimlane.md",
+        "size": 991,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/references/type-timeline.md",
+        "size": 1065,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/references/type-tree.md",
+        "size": 1248,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/references/type-treemap.md",
+        "size": 6813,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/references/type-venn.md",
+        "size": 1654,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/scripts/drawio_extract.py",
+        "size": 31072,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/scripts/mermaid_extract.py",
+        "size": 47358,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/scripts/self_check.py",
+        "size": 16772,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/diagram-design/UPSTREAM-SKILL.md",
+        "size": 37778,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/resources/upstream/LICENSE",
+        "size": 1071,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/scripts/export-png.py",
+        "size": 2856,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/scripts/export-svg.js",
+        "size": 8670,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/scripts/validate-output.js",
+        "size": 893,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/scripts/validate-request.js",
+        "size": 8429,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/scripts/verify-upstream-provenance.js",
+        "size": 2819,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/SKILL.md",
+        "size": 2378,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/diagram-design-presentation-adapter/SKILL.vi.md",
+        "size": 2464,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/domain-architecture/references/dod-pattern.md",
+        "size": 4833,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/domain-architecture/references/dod-pattern.vi.md",
+        "size": 5308,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/domain-architecture/SKILL.md",
+        "size": 7220,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/domain-architecture/SKILL.vi.md",
+        "size": 7764,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/frontend-architecture/agents/openai.yaml",
+        "size": 294,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/frontend-architecture/references/module-first-pattern.md",
+        "size": 3447,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/frontend-architecture/references/module-first-pattern.vi.md",
+        "size": 3666,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/frontend-architecture/SKILL.md",
+        "size": 8415,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/frontend-architecture/SKILL.vi.md",
+        "size": 8837,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/frontend-experience-design/agents/openai.yaml",
+        "size": 342,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/frontend-experience-design/SKILL.md",
+        "size": 8436,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/architecture/frontend-experience-design/SKILL.vi.md",
+        "size": 8903,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/delivery/branch-finish-discipline/agents/openai.yaml",
+        "size": 345,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/delivery/branch-finish-discipline/SKILL.md",
+        "size": 4626,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/delivery/branch-finish-discipline/SKILL.vi.md",
+        "size": 4788,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/delivery/ci-cd-release/references/pipeline-stages.md",
+        "size": 1123,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/delivery/ci-cd-release/references/pipeline-stages.vi.md",
+        "size": 1099,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/delivery/ci-cd-release/references/promotion-controls.md",
+        "size": 1470,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/delivery/ci-cd-release/references/promotion-controls.vi.md",
+        "size": 1675,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/delivery/ci-cd-release/SKILL.md",
+        "size": 4330,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/delivery/ci-cd-release/SKILL.vi.md",
+        "size": 4498,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/delivery/code-scan-review/references/go.md",
+        "size": 1124,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/delivery/code-scan-review/references/go.vi.md",
+        "size": 1182,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/delivery/code-scan-review/references/java.md",
+        "size": 1195,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/delivery/code-scan-review/references/java.vi.md",
+        "size": 1245,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/delivery/code-scan-review/references/php.md",
+        "size": 1712,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/delivery/code-scan-review/references/php.vi.md",
+        "size": 1730,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/delivery/code-scan-review/references/python.md",
+        "size": 1182,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/delivery/code-scan-review/references/python.vi.md",
+        "size": 1209,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/delivery/code-scan-review/references/typescript-javascript.md",
+        "size": 1592,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/delivery/code-scan-review/references/typescript-javascript.vi.md",
+        "size": 1648,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/delivery/code-scan-review/SKILL.md",
+        "size": 13106,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/delivery/code-scan-review/SKILL.vi.md",
+        "size": 13773,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/delivery/containerization-packaging/references/language-stacks.md",
+        "size": 1976,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/delivery/containerization-packaging/references/language-stacks.vi.md",
+        "size": 1935,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/delivery/containerization-packaging/references/workload-profiles.md",
+        "size": 1264,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/delivery/containerization-packaging/references/workload-profiles.vi.md",
+        "size": 1276,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/delivery/containerization-packaging/SKILL.md",
+        "size": 4845,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/delivery/containerization-packaging/SKILL.vi.md",
+        "size": 5042,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/delivery/database-change-review/references/mongodb.md",
+        "size": 1938,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/delivery/database-change-review/references/mongodb.vi.md",
+        "size": 2120,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/delivery/database-change-review/references/mysql.md",
+        "size": 1927,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/delivery/database-change-review/references/mysql.vi.md",
+        "size": 2201,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/delivery/database-change-review/references/postgresql.md",
+        "size": 1859,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/delivery/database-change-review/references/postgresql.vi.md",
+        "size": 2031,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/delivery/database-change-review/SKILL.md",
+        "size": 5695,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/delivery/database-change-review/SKILL.vi.md",
+        "size": 6359,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/delivery/delegation-discipline/agents/openai.yaml",
+        "size": 358,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/delivery/delegation-discipline/SKILL.md",
+        "size": 4933,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/delivery/delegation-discipline/SKILL.vi.md",
+        "size": 5122,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/delivery/deployment-devops/references/devops-skill-map.md",
+        "size": 1302,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/delivery/deployment-devops/references/devops-skill-map.vi.md",
+        "size": 1359,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/delivery/deployment-devops/references/local-docker.md",
+        "size": 2127,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/delivery/deployment-devops/references/local-docker.vi.md",
+        "size": 2206,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/delivery/deployment-devops/references/promotion-flow.md",
+        "size": 2180,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/delivery/deployment-devops/references/promotion-flow.vi.md",
+        "size": 2407,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/delivery/deployment-devops/references/runtime-targets.md",
+        "size": 2449,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/delivery/deployment-devops/references/runtime-targets.vi.md",
+        "size": 2600,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/delivery/deployment-devops/SKILL.md",
+        "size": 6572,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/delivery/deployment-devops/SKILL.vi.md",
+        "size": 7021,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/delivery/frontend-quality-review/agents/openai.yaml",
+        "size": 352,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/delivery/frontend-quality-review/SKILL.md",
+        "size": 8641,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/delivery/frontend-quality-review/SKILL.vi.md",
+        "size": 9248,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/delivery/implementation/agents/openai.yaml",
+        "size": 416,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/delivery/implementation/SKILL.md",
+        "size": 8003,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/delivery/implementation/SKILL.vi.md",
+        "size": 8372,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/delivery/platform-runtime-deployment/references/runtime-platforms.md",
+        "size": 1489,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/delivery/platform-runtime-deployment/references/runtime-platforms.vi.md",
+        "size": 1541,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/delivery/platform-runtime-deployment/references/stateful-networking.md",
+        "size": 1379,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/delivery/platform-runtime-deployment/references/stateful-networking.vi.md",
+        "size": 1406,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/delivery/platform-runtime-deployment/SKILL.md",
+        "size": 4316,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/delivery/platform-runtime-deployment/SKILL.vi.md",
+        "size": 4551,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/delivery/react-best-practices-review/agents/openai.yaml",
+        "size": 376,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/delivery/react-best-practices-review/SKILL.md",
+        "size": 9187,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/delivery/react-best-practices-review/SKILL.vi.md",
+        "size": 9676,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/delivery/react-web-implementation/agents/openai.yaml",
+        "size": 360,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/delivery/react-web-implementation/SKILL.md",
+        "size": 7509,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/delivery/react-web-implementation/SKILL.vi.md",
+        "size": 7800,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/delivery/review-discipline/agents/openai.yaml",
+        "size": 341,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/delivery/review-discipline/SKILL.md",
+        "size": 6565,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/delivery/review-discipline/SKILL.vi.md",
+        "size": 6802,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/delivery/task-breakdown-planner/agents/openai.yaml",
+        "size": 358,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/delivery/task-breakdown-planner/SKILL.md",
+        "size": 8266,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/delivery/task-breakdown-planner/SKILL.vi.md",
+        "size": 8628,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/delivery/testing/agents/openai.yaml",
+        "size": 401,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/delivery/testing/SKILL.md",
+        "size": 11862,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/delivery/testing/SKILL.vi.md",
+        "size": 12800,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/delivery/worktree-discipline/agents/openai.yaml",
+        "size": 345,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/delivery/worktree-discipline/SKILL.md",
+        "size": 5794,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/delivery/worktree-discipline/SKILL.vi.md",
+        "size": 6271,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/guardrails/artifact-governance/references/ownership-table.md",
+        "size": 8270,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/guardrails/artifact-governance/references/worked-example.md",
+        "size": 8895,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/guardrails/artifact-governance/SKILL.md",
+        "size": 7909,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/guardrails/artifact-governance/SKILL.vi.md",
+        "size": 9252,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/guardrails/definition-of-done-gate/SKILL.md",
+        "size": 5106,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/guardrails/definition-of-done-gate/SKILL.vi.md",
+        "size": 5388,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/guardrails/definition-of-ready-gate/SKILL.md",
+        "size": 3904,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/guardrails/definition-of-ready-gate/SKILL.vi.md",
+        "size": 4176,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/guardrails/input-readiness-assessor/SKILL.md",
+        "size": 3820,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/guardrails/input-readiness-assessor/SKILL.vi.md",
+        "size": 4272,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/guardrails/karpathy-coding-discipline/SKILL.md",
+        "size": 5016,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/guardrails/karpathy-coding-discipline/SKILL.vi.md",
+        "size": 5083,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/guardrails/step-goal-auditor/SKILL.md",
+        "size": 3983,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/guardrails/step-goal-auditor/SKILL.vi.md",
+        "size": 4340,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/guardrails/step-goal-contract/SKILL.md",
+        "size": 4252,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/guardrails/step-goal-contract/SKILL.vi.md",
+        "size": 4613,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/guardrails/workflow-pack-audit/agents/openai.yaml",
+        "size": 343,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/guardrails/workflow-pack-audit/references/checklist.md",
+        "size": 5082,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/guardrails/workflow-pack-audit/references/checklist.vi.md",
+        "size": 5392,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/guardrails/workflow-pack-audit/scripts/audit-workflow-pack.ps1",
+        "size": 6568,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/guardrails/workflow-pack-audit/SKILL.md",
+        "size": 4808,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/guardrails/workflow-pack-audit/SKILL.vi.md",
+        "size": 4978,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/guardrails/workflow-pack-audit/templates/audit-report.sample.md",
+        "size": 3222,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/maintenance/bug-triage/agents/openai.yaml",
+        "size": 635,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/maintenance/bug-triage/references/eval-seeds.md",
+        "size": 2163,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/maintenance/bug-triage/SKILL.md",
+        "size": 8584,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/maintenance/bug-triage/SKILL.vi.md",
+        "size": 10460,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/maintenance/evidence-handoff/agents/openai.yaml",
+        "size": 524,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/maintenance/evidence-handoff/references/eval-seeds.md",
+        "size": 3259,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/maintenance/evidence-handoff/SKILL.md",
+        "size": 7839,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/maintenance/evidence-handoff/SKILL.vi.md",
+        "size": 8952,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/maintenance/log-investigation/agents/openai.yaml",
+        "size": 622,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/maintenance/log-investigation/references/eval-seeds.md",
+        "size": 2079,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/maintenance/log-investigation/references/query-examples.md",
+        "size": 2786,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/maintenance/log-investigation/SKILL.md",
+        "size": 8397,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/maintenance/log-investigation/SKILL.vi.md",
+        "size": 9617,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/maintenance/metric-correlation/agents/openai.yaml",
+        "size": 755,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/maintenance/metric-correlation/references/eval-seeds.md",
+        "size": 1917,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/maintenance/metric-correlation/references/query-examples.md",
+        "size": 2392,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/maintenance/metric-correlation/SKILL.md",
+        "size": 7902,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/maintenance/metric-correlation/SKILL.vi.md",
+        "size": 9461,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/maintenance/root-cause-analysis/agents/openai.yaml",
+        "size": 628,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/maintenance/root-cause-analysis/references/eval-seeds.md",
+        "size": 2974,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/maintenance/root-cause-analysis/SKILL.md",
+        "size": 8123,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/maintenance/root-cause-analysis/SKILL.vi.md",
+        "size": 9427,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/notebooklm/SKILL.md",
+        "size": 5216,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/obsidian/json-canvas/references/examples.md",
+        "size": 6746,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/obsidian/json-canvas/SKILL.md",
+        "size": 8286,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/obsidian/obsidian-bases/references/examples.md",
+        "size": 3295,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/obsidian/obsidian-bases/references/functions.md",
+        "size": 6546,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/obsidian/obsidian-bases/SKILL.md",
+        "size": 8747,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/obsidian/obsidian-markdown/references/callouts.md",
+        "size": 1008,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/obsidian/obsidian-markdown/references/diagrams-and-extras.md",
+        "size": 2382,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/obsidian/obsidian-markdown/SKILL.md",
+        "size": 8586,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/orchestration/codex-workflow-chain/references/adaptive-planning.md",
+        "size": 7080,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/orchestration/codex-workflow-chain/references/adaptive-planning.vi.md",
+        "size": 7290,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/orchestration/codex-workflow-chain/references/end-to-end-examples.md",
+        "size": 14468,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/orchestration/codex-workflow-chain/references/end-to-end-examples.vi.md",
+        "size": 14995,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/orchestration/codex-workflow-chain/references/execution-runtime.md",
+        "size": 12845,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/orchestration/codex-workflow-chain/references/execution-runtime.vi.md",
+        "size": 13443,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/orchestration/codex-workflow-chain/references/implementation-blueprint.md",
+        "size": 12515,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/orchestration/codex-workflow-chain/references/implementation-blueprint.vi.md",
+        "size": 13174,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/orchestration/codex-workflow-chain/references/role-aware-workflow.md",
+        "size": 12731,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/orchestration/codex-workflow-chain/references/role-aware-workflow.vi.md",
+        "size": 13174,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/orchestration/codex-workflow-chain/references/sdd-merge-strategy.md",
+        "size": 8166,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/orchestration/codex-workflow-chain/references/sdd-merge-strategy.vi.md",
+        "size": 8424,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/orchestration/codex-workflow-chain/references/spec-driven-development.md",
+        "size": 16749,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/orchestration/codex-workflow-chain/references/spec-driven-development.vi.md",
+        "size": 14393,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/orchestration/codex-workflow-chain/references/target-architecture.md",
+        "size": 11836,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/orchestration/codex-workflow-chain/references/target-architecture.vi.md",
+        "size": 12384,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/orchestration/codex-workflow-chain/references/work-item-materialization.md",
+        "size": 27311,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/orchestration/codex-workflow-chain/references/work-item-materialization.vi.md",
+        "size": 27065,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/orchestration/codex-workflow-chain/references/work-item-protocol.md",
+        "size": 24836,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/orchestration/codex-workflow-chain/references/work-item-protocol.vi.md",
+        "size": 23426,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/orchestration/codex-workflow-chain/references/workflow-chain.md",
+        "size": 143544,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/orchestration/codex-workflow-chain/references/workflow-chain.vi.md",
+        "size": 141630,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/orchestration/codex-workflow-chain/references/workflow-ci-enforcement.md",
+        "size": 13964,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/orchestration/codex-workflow-chain/references/workflow-ci-enforcement.vi.md",
+        "size": 14458,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/orchestration/codex-workflow-chain/references/workflow-overview-author-edition.md",
+        "size": 24272,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/orchestration/codex-workflow-chain/references/workflow-overview-author-edition.vi.md",
+        "size": 25613,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/orchestration/codex-workflow-chain/references/workflow-overview.md",
+        "size": 16067,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/orchestration/codex-workflow-chain/references/workflow-overview.vi.md",
+        "size": 16746,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/orchestration/codex-workflow-chain/references/workflow-versioning.md",
+        "size": 3616,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/orchestration/codex-workflow-chain/references/workflow-versioning.vi.md",
+        "size": 3642,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/orchestration/codex-workflow-chain/SKILL.md",
+        "size": 35325,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/orchestration/codex-workflow-chain/SKILL.vi.md",
+        "size": 37353,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/orchestration/goal-griller/references/claude-code.md",
+        "size": 4581,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/orchestration/goal-griller/references/codex.md",
+        "size": 4232,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/orchestration/goal-griller/references/generic.md",
+        "size": 2539,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/orchestration/goal-griller/references/opencode.md",
+        "size": 4575,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/orchestration/goal-griller/references/pi.md",
+        "size": 4269,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/orchestration/goal-griller/SKILL.md",
+        "size": 5253,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/orchestration/workflow-governance-router/agents/openai.yaml",
+        "size": 565,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/orchestration/workflow-governance-router/SKILL.md",
+        "size": 11195,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/orchestration/workflow-governance-router/SKILL.vi.md",
+        "size": 12396,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/README.md",
+        "size": 2261,
+        "mode": 420
+      },
+      {
+        "path": "runtime/codex/skills/README.vi.md",
+        "size": 2326,
+        "mode": 420
+      },
+      {
+        "path": "scripts/audit-workflow-pack.js",
+        "size": 17497,
+        "mode": 420
+      },
+      {
+        "path": "scripts/bump-version.js",
+        "size": 7626,
+        "mode": 420
+      },
+      {
+        "path": "scripts/capture-workflow-execution.js",
+        "size": 12374,
+        "mode": 420
+      },
+      {
+        "path": "scripts/change-item-utils.js",
+        "size": 14523,
+        "mode": 420
+      },
+      {
+        "path": "scripts/change-item.js",
+        "size": 12115,
+        "mode": 420
+      },
+      {
+        "path": "scripts/cr-aggregate-reconcile.js",
+        "size": 17149,
+        "mode": 420
+      },
+      {
+        "path": "scripts/init-workflow-bundle.js",
+        "size": 5717,
+        "mode": 420
+      },
+      {
+        "path": "scripts/materialize-work-item.js",
+        "size": 75746,
+        "mode": 420
+      },
+      {
+        "path": "scripts/run-workflow-authoring-smoke.js",
+        "size": 53970,
+        "mode": 420
+      },
+      {
+        "path": "scripts/run-workflow-bundle-smoke.js",
+        "size": 18136,
+        "mode": 420
+      },
+      {
+        "path": "scripts/run-workflow-governance-fixtures.js",
+        "size": 3320,
+        "mode": 420
+      },
+      {
+        "path": "scripts/scaffold-change-package.js",
+        "size": 15252,
+        "mode": 420
+      },
+      {
+        "path": "scripts/scaffold-workflow.js",
+        "size": 30180,
+        "mode": 420
+      },
+      {
+        "path": "scripts/sync-workflow-bundle-runtime.js",
+        "size": 9502,
+        "mode": 420
+      },
+      {
+        "path": "scripts/validate-work-item-protocol.js",
+        "size": 25951,
+        "mode": 420
+      },
+      {
+        "path": "scripts/validate-workflow-artifact-names.js",
+        "size": 5227,
+        "mode": 420
+      },
+      {
+        "path": "scripts/validate-workflow-change.js",
+        "size": 12271,
+        "mode": 420
+      },
+      {
+        "path": "scripts/validate-workflow-execution.js",
+        "size": 11855,
+        "mode": 420
+      },
+      {
+        "path": "scripts/validate-workflow-governance.js",
+        "size": 42809,
+        "mode": 420
+      },
+      {
+        "path": "scripts/validate-workflow-planning.js",
+        "size": 19493,
+        "mode": 420
+      },
+      {
+        "path": "scripts/validate-workflow-sdd.js",
+        "size": 17344,
+        "mode": 420
+      },
+      {
+        "path": "scripts/validate-workflow.js",
+        "size": 1096,
+        "mode": 420
+      },
+      {
+        "path": "scripts/work-item-protocol-utils.js",
+        "size": 36727,
+        "mode": 420
+      },
+      {
+        "path": "scripts/work-item-protocol.js",
+        "size": 43928,
+        "mode": 420
+      },
+      {
+        "path": "scripts/workflow-adaptive-governance.js",
+        "size": 11841,
+        "mode": 420
+      },
+      {
+        "path": "scripts/workflow-approval-transaction.js",
+        "size": 16391,
+        "mode": 420
+      },
+      {
+        "path": "scripts/workflow-bundle-cli.js",
+        "size": 30328,
+        "mode": 420
+      },
+      {
+        "path": "scripts/workflow-bundle-utils.js",
+        "size": 34881,
+        "mode": 420
+      },
+      {
+        "path": "scripts/workflow-capability-control.js",
+        "size": 13088,
+        "mode": 420
+      },
+      {
+        "path": "scripts/workflow-change-definitions.js",
+        "size": 4398,
+        "mode": 420
+      },
+      {
+        "path": "scripts/workflow-execution-definitions.js",
+        "size": 9958,
+        "mode": 420
+      },
+      {
+        "path": "scripts/workflow-execution-evidence.js",
+        "size": 20968,
+        "mode": 420
+      },
+      {
+        "path": "scripts/workflow-gate-evidence-utils.js",
+        "size": 45915,
+        "mode": 420
+      },
+      {
+        "path": "scripts/workflow-gate-review.js",
+        "size": 27585,
+        "mode": 420
+      },
+      {
+        "path": "scripts/workflow-governance-definitions.js",
+        "size": 1731,
+        "mode": 420
+      },
+      {
+        "path": "scripts/workflow-planning-definitions.js",
+        "size": 761,
+        "mode": 420
+      },
+      {
+        "path": "scripts/workflow-project-context.js",
+        "size": 26338,
+        "mode": 420
+      },
+      {
+        "path": "scripts/workflow-reference-path.js",
+        "size": 1516,
+        "mode": 420
+      },
+      {
+        "path": "scripts/workflow-sdd-definitions.js",
+        "size": 8558,
+        "mode": 420
+      },
+      {
+        "path": "scripts/workflow-session-context.js",
+        "size": 12947,
+        "mode": 420
+      },
+      {
+        "path": "scripts/workflow-step-definitions.js",
+        "size": 28224,
+        "mode": 420
+      },
+      {
+        "path": "scripts/workflow-telemetry.js",
+        "size": 17020,
+        "mode": 420
+      },
+      {
+        "path": "scripts/workflow-trusted-approval-utils.js",
+        "size": 22527,
+        "mode": 420
+      },
+      {
+        "path": "scripts/workflow-validator-utils.js",
+        "size": 7880,
+        "mode": 420
+      },
+      {
+        "path": "tests/fixtures/workflow-governance/contradictory-protocol-state.json",
+        "size": 448,
+        "mode": 420
+      },
+      {
+        "path": "tests/fixtures/workflow-governance/deduplicated-role-output.s06.md",
+        "size": 206,
+        "mode": 420
+      },
+      {
+        "path": "tests/fixtures/workflow-governance/duplicate-acceptance-coverage.s06.md",
+        "size": 151,
+        "mode": 420
+      },
+      {
+        "path": "tests/fixtures/workflow-governance/duplicate-human-review-points.s06.md",
+        "size": 161,
+        "mode": 420
+      },
+      {
+        "path": "tests/fixtures/workflow-governance/duplicate-path-map.s06.md",
+        "size": 180,
+        "mode": 420
+      },
+      {
+        "path": "tests/fixtures/workflow-governance/duplicate-tdd-targets.s06.md",
+        "size": 191,
+        "mode": 420
+      },
+      {
+        "path": "tests/fixtures/workflow-governance/duplicate-technical-sequence.s06.md",
+        "size": 164,
+        "mode": 420
+      },
+      {
+        "path": "tests/fixtures/workflow-governance/exemption-with-reason.md",
+        "size": 227,
+        "mode": 420
+      },
+      {
+        "path": "tests/fixtures/workflow-governance/exemption-without-reason.md",
+        "size": 152,
+        "mode": 420
+      },
+      {
+        "path": "tests/fixtures/workflow-governance/invalid-checklist-mismatch/workflow/billing-export.s06.task-breakdown.md",
+        "size": 2045,
+        "mode": 420
+      },
+      {
+        "path": "tests/fixtures/workflow-governance/invalid-coverage-total.s08.md",
+        "size": 237,
+        "mode": 420
+      },
+      {
+        "path": "tests/fixtures/workflow-governance/invalid-empty-required-evidence.s04.md",
+        "size": 368,
+        "mode": 420
+      },
+      {
+        "path": "tests/fixtures/workflow-governance/invalid-missing-block/workflow/search-filters.s01.restate.md",
+        "size": 1497,
+        "mode": 420
+      },
+      {
+        "path": "tests/fixtures/workflow-governance/invalid-option-count/workflow/stack-choice.s05.technical-approach.md",
+        "size": 2561,
+        "mode": 420
+      },
+      {
+        "path": "tests/fixtures/workflow-governance/invalid-placeholder-evidence.s04.md",
+        "size": 680,
+        "mode": 420
+      },
+      {
+        "path": "tests/fixtures/workflow-governance/invalid-reviewed-gate-pending/workflow/gate-pending.s04.acceptance-criteria.md",
+        "size": 2126,
+        "mode": 420
+      },
+      {
+        "path": "tests/fixtures/workflow-governance/invalid-s07-rule-evidence/workflow/search-impl.s07.implementation.md",
+        "size": 2342,
+        "mode": 420
+      },
+      {
+        "path": "tests/fixtures/workflow-governance/invalid-waiver-missing-approval/workflow/payment-cutover.s08.verification.md",
+        "size": 2349,
+        "mode": 420
+      },
+      {
+        "path": "tests/fixtures/workflow-governance/invalid-waiver-wrong-authority/workflow/approval-authority.s08.verification.md",
+        "size": 2525,
+        "mode": 420
+      },
+      {
+        "path": "tests/fixtures/workflow-governance/project-context/checklists/default.md",
+        "size": 204,
+        "mode": 420
+      },
+      {
+        "path": "tests/fixtures/workflow-governance/project-context/checklists/design-review.md",
+        "size": 184,
+        "mode": 420
+      },
+      {
+        "path": "tests/fixtures/workflow-governance/project-context/checklists/regulated.md",
+        "size": 170,
+        "mode": 420
+      },
+      {
+        "path": "tests/fixtures/workflow-governance/project-context/checklists/strict.md",
+        "size": 195,
+        "mode": 420
+      },
+      {
+        "path": "tests/fixtures/workflow-governance/project-context/custom/design-review.md",
+        "size": 140,
+        "mode": 420
+      },
+      {
+        "path": "tests/fixtures/workflow-governance/project-context/governance-exception-register.md",
+        "size": 646,
+        "mode": 420
+      },
+      {
+        "path": "tests/fixtures/workflow-governance/project-context/project-context.md",
+        "size": 352,
+        "mode": 420
+      },
+      {
+        "path": "tests/fixtures/workflow-governance/README.md",
+        "size": 3496,
+        "mode": 420
+      },
+      {
+        "path": "tests/fixtures/workflow-governance/stale-gate-receipt.json",
+        "size": 394,
+        "mode": 420
+      },
+      {
+        "path": "tests/fixtures/workflow-governance/unplaced-artifact.md",
+        "size": 97,
+        "mode": 420
+      },
+      {
+        "path": "tests/fixtures/workflow-governance/valid-custom/workflow/design-refresh.s05.technical-approach.md",
+        "size": 3497,
+        "mode": 420
+      },
+      {
+        "path": "tests/fixtures/workflow-governance/valid-default/workflow/customer-search.s01.restate.md",
+        "size": 2976,
+        "mode": 420
+      },
+      {
+        "path": "tests/fixtures/workflow-governance/valid-default/workflow/customer-search.s04.acceptance-criteria.md",
+        "size": 4339,
+        "mode": 420
+      },
+      {
+        "path": "tests/fixtures/workflow-governance/valid-default/workflow/customer-search.s06.task-breakdown.md",
+        "size": 3520,
+        "mode": 420
+      },
+      {
+        "path": "tests/fixtures/workflow-governance/valid-default/workflow/customer-search.s07.implementation.md",
+        "size": 3101,
+        "mode": 420
+      },
+      {
+        "path": "tests/fixtures/workflow-governance/valid-default/workflow/customer-search.s08.verification.md",
+        "size": 3638,
+        "mode": 420
+      },
+      {
+        "path": "tests/fixtures/workflow-governance/valid-regulated-waiver/workflow/payment-cutover.s05.technical-approach.md",
+        "size": 3090,
+        "mode": 420
+      },
+      {
+        "path": "tests/fixtures/workflow-governance/valid-regulated-waiver/workflow/payment-cutover.s08.verification.md",
+        "size": 3667,
+        "mode": 420
+      },
+      {
+        "path": "tests/fixtures/workflow-governance/valid-semantic-evidence.s04.md",
+        "size": 733,
+        "mode": 420
+      },
+      {
+        "path": "tests/fixtures/workflow-governance/workflow-contracts.config.json",
+        "size": 185,
+        "mode": 420
+      },
+      {
+        "path": "workflow-bundle.manifest.json",
+        "size": 1423,
+        "mode": 420
+      }
+    ],
+    "entryCount": 950,
+    "bundled": []
+  }
+]
+
+> workflow-bundle@2.11.1 prepack
+> node scripts/sync-workflow-bundle-runtime.js
+

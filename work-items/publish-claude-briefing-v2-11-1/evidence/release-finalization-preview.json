@@ -1,0 +1,21 @@
+{
+  "scope": "Synthetic finalization preview in temporary copy only; no human acceptance or native signature",
+  "preview_root": "/var/folders/w2/l4tbcf3d0_196pvyvzsdm81h0000gn/T/cf2111-release-review-cgsm0rj2",
+  "checks": [
+    {
+      "action": "naming",
+      "exit_code": 0,
+      "output": "OK: validated 8 workflow artifact files under /var/folders/w2/l4tbcf3d0_196pvyvzsdm81h0000gn/T/cf2111-release-review-cgsm0rj2/work-items/publish-claude-briefing-v2-11-1\n"
+    },
+    {
+      "action": "governance",
+      "exit_code": 0,
+      "output": "OK: validated governance for 8 workflow note files under /var/folders/w2/l4tbcf3d0_196pvyvzsdm81h0000gn/T/cf2111-release-review-cgsm0rj2/work-items/publish-claude-briefing-v2-11-1\n"
+    },
+    {
+      "action": "plan",
+      "exit_code": 0,
+      "output": "OK: validated planning track for 8 workflow note files under /var/folders/w2/l4tbcf3d0_196pvyvzsdm81h0000gn/T/cf2111-release-review-cgsm0rj2/work-items/publish-claude-briefing-v2-11-1\n"
+    }
+  ]
+}

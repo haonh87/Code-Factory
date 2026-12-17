@@ -1,0 +1,18 @@
+{
+  "source_commit": "4b67abe5584a03edd4249b23a5bc6444b63a4048",
+  "artifact": "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/release-v2.11.1/.release-candidate/v2.11.1/workflow-bundle-2.11.1.tgz",
+  "sha256": "9bbb8fb8f8c5c2fbb33fcf9291e2c5f8477f3f8b03d274202fa7a4d6ae9aedaf",
+  "size": 1681197,
+  "file_count": 950,
+  "checksums": "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/release-v2.11.1/.release-candidate/v2.11.1/SHA256SUMS",
+  "checksums_sha256": "e6bde24c6ef011700e6c971859ee783241b514dfafb25a9910f453be08c309a5",
+  "pack_command": [
+    "npm",
+    "pack",
+    "./packages/workflow-bundle",
+    "--pack-destination",
+    "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/release-v2.11.1/.release-candidate/v2.11.1",
+    "--json"
+  ],
+  "pack_node": "22.23.2"
+}

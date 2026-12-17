@@ -1,0 +1,11 @@
+Patch2.11.1 Release review
+
+Archive SHA256: 9bbb8fb8f8c5c2fbb33fcf9291e2c5f8477f3f8b03d274202fa7a4d6ae9aedaf
+Source4b67abe; 950 files; Node18/22 each57 core files PASS; exact archive and two rollback baselines PASS; CI12/12 and identical tarball.
+
+Decision requested: exact-artifact Release plus GOV-EX-004, authorizing PR32 merge/publication before final operational DoD. This resolves the approved sequence's post-publication evidence dependency. No criterion, test, rollback check or signature is waived.
+
+Overall delivery remains PARTIAL: AC-R4 public verification, AC-R6 selected real update and AC-R7 fresh Claude are not yet executed. No DoD receipt is requested now. Keep work item open and preserve the prepublication host before final operational review/DoD.
+
+Promotion conditions: reviewed head,12/12 final PR and main checks, unchanged archive, absent immutable tag/assets. No npm publication, other-project rollout or cleanup.
+Selected scopes: existing CLI, personal Codex/Claude homes and root Code-Factory only. The actual operational evidence and final current-host DoD remain required.

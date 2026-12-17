@@ -1,0 +1,19 @@
+{
+  "cause": "Corpus protocol test requires git ls-files; archive-only export lacks Git metadata",
+  "source_changes": false,
+  "test_changes": false,
+  "environments": [
+    {
+      "node": "node18",
+      "head": "4b67abe5584a03edd4249b23a5bc6444b63a4048",
+      "git_metadata": true,
+      "retained_initial_export": "/private/tmp/cf2111-4b67abe5584a/node18-without-git"
+    },
+    {
+      "node": "node22",
+      "head": "4b67abe5584a03edd4249b23a5bc6444b63a4048",
+      "git_metadata": true,
+      "retained_initial_export": "/private/tmp/cf2111-4b67abe5584a/node22-without-git"
+    }
+  ]
+}

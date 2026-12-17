@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "run_id": 49974135163,
+  "head_sha": "4b67abe5584a03edd4249b23a5bc6444b63a4048",
+  "checks": 12,
+  "payload_files": 950,
+  "comparison": [
+    "path",
+    "size",
+    "mode",
+    "sha256"
+  ],
+  "local_sha256": "9bbb8fb8f8c5c2fbb33fcf9291e2c5f8477f3f8b03d274202fa7a4d6ae9aedaf",
+  "ci_sha256": "9bbb8fb8f8c5c2fbb33fcf9291e2c5f8477f3f8b03d274202fa7a4d6ae9aedaf",
+  "ci_archive": "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/release-v2.11.1/.release-candidate/v2.11.1/ci-49974135163/workflow-bundle-2.11.1.tgz"
+}

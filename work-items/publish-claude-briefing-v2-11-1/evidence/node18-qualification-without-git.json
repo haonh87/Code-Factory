@@ -1,0 +1,17 @@
+[
+  {
+    "name": "core",
+    "argv": [
+      "/private/tmp/code-factory-2111-tools/node-v18.20.8-darwin-arm64/bin/node",
+      "packages/workflow-bundle/test/run-all.js"
+    ],
+    "cwd": "/private/tmp/cf2111-4b67abe5584a/node18",
+    "node": "/private/tmp/code-factory-2111-tools/node-v18.20.8-darwin-arm64/bin/node",
+    "started_at": "2026-12-17T01:54:24.856254+00:00",
+    "finished_at": "2026-12-17T02:04:45.896046+00:00",
+    "exit_code": 1,
+    "log": "node18-core.log",
+    "log_sha256": "5ef79c8bc46b6915caed89ff62e198ed7e7a980c51e8354cb4e947e04ff06e08",
+    "candidate_sha256": null
+  }
+]

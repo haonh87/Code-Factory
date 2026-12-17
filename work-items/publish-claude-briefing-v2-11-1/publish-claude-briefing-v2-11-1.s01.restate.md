@@ -181,14 +181,14 @@ delegation: "none"
 
 ## Work Item Protocol
 ```yaml
-protocol_status: ACTIVE
+protocol_status: VERIFIED
 approval_status: APPROVED
 review_required: true
 work_item_slug: "publish-claude-briefing-v2-11-1"
 work_item_type: CHANGE
 delivery_context: brownfield
 workflow_root: "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/release-v2.11.1/work-items/publish-claude-briefing-v2-11-1"
-current_step: "s07"
+current_step: "s08"
 granted_write_paths:
   - "workflow-bundle.manifest.json"
   - "packages/workflow-bundle/workflow-bundle.manifest.json"
@@ -228,11 +228,11 @@ decision_owner: "agent"
 protocol_owner: "maintainer"
 reviewed_by: "maintainer"
 reviewed_at: "2026-12-16T09:28:15.944Z"
-handoff_target: "step-s07-owner"
-last_transition_action: "activate"
-last_transition_at: "2026-12-16T09:29:09.559Z"
+handoff_target: "definition-of-done"
+last_transition_action: "verify"
+last_transition_at: "2026-12-17T08:56:51.479Z"
 required_actions:
-  - {"id":"se:3b78aef13689794c0113489b6598df168ab02f58f6c7ec3576dd0f0820aef594","kind":"workflow_followup","text":"Continue active execution from step 7 onward."}
+  - {"id":"se:0e201a5382779d8db7bf49767818f8a0083004936ca3a7c8f0762ae0c36d1658","kind":"workflow_followup","text":"Collect DoD evidence and close the work item when ready."}
 blockers: []
 review_notes:
   - "Human accepted patch 2.11.1 Card, exact admission dispositions, eight ACs and T1-T6; selected scope is personal Codex/Claude and root Code-Factory; final publication remains gated."
@@ -251,6 +251,7 @@ audit_events:
   - "WORK_ITEM_APPROVED"
   - "READINESS_BUNDLE_APPROVED"
   - "WORK_ITEM_ACTIVATED"
+  - "VERIFICATION_CONFIRMED"
 ```
 
 ## Traceability

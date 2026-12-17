@@ -1,0 +1,96 @@
+[
+  {
+    "name": "core",
+    "argv": [
+      "/private/tmp/code-factory-2111-tools/node-v18.20.8-darwin-arm64/bin/node",
+      "packages/workflow-bundle/test/run-all.js"
+    ],
+    "cwd": "/private/tmp/cf2111-4b67abe5584a/node18",
+    "node": "/private/tmp/code-factory-2111-tools/node-v18.20.8-darwin-arm64/bin/node",
+    "started_at": "2026-12-17T04:13:22.814487+00:00",
+    "finished_at": "2026-12-17T04:14:14.276867+00:00",
+    "exit_code": 0,
+    "log": "node18-core.log",
+    "log_sha256": "20d8f5f2cf990ed07996bc90c68412db061daeeeee2201c132ca95f3cca29c28",
+    "candidate_sha256": null
+  },
+  {
+    "name": "pack-audit",
+    "argv": [
+      "/private/tmp/code-factory-2111-tools/node-v18.20.8-darwin-arm64/bin/node",
+      "packages/workflow-bundle/scripts/audit-workflow-pack.js",
+      "--repo-root",
+      "."
+    ],
+    "cwd": "/private/tmp/cf2111-4b67abe5584a/node18",
+    "node": "/private/tmp/code-factory-2111-tools/node-v18.20.8-darwin-arm64/bin/node",
+    "started_at": "2026-12-17T04:14:14.278214+00:00",
+    "finished_at": "2026-12-17T04:14:14.347662+00:00",
+    "exit_code": 0,
+    "log": "node18-pack-audit.log",
+    "log_sha256": "077ee060fccb636c64b9c0036b548319c194613ffcdef1573925656604b22470",
+    "candidate_sha256": null
+  },
+  {
+    "name": "bundle-smoke",
+    "argv": [
+      "/private/tmp/code-factory-2111-tools/node-v18.20.8-darwin-arm64/bin/node",
+      "packages/workflow-bundle/bin/wfc.js",
+      "bundle-smoke"
+    ],
+    "cwd": "/private/tmp/cf2111-4b67abe5584a/node18",
+    "node": "/private/tmp/code-factory-2111-tools/node-v18.20.8-darwin-arm64/bin/node",
+    "started_at": "2026-12-17T04:14:14.349002+00:00",
+    "finished_at": "2026-12-17T04:14:16.157376+00:00",
+    "exit_code": 0,
+    "log": "node18-bundle-smoke.log",
+    "log_sha256": "2f5efdc037810db9ac1e8dde14b787dc56111e8b4b776a2b9806243da78f3639",
+    "candidate_sha256": null
+  },
+  {
+    "name": "exact-candidate",
+    "argv": [
+      "/private/tmp/code-factory-2111-tools/node-v18.20.8-darwin-arm64/bin/node",
+      "packages/workflow-bundle/test/release-candidate-artifact-smoke.test.js"
+    ],
+    "cwd": "/private/tmp/cf2111-4b67abe5584a/node18",
+    "node": "/private/tmp/code-factory-2111-tools/node-v18.20.8-darwin-arm64/bin/node",
+    "started_at": "2026-12-17T04:14:16.158601+00:00",
+    "finished_at": "2026-12-17T04:14:20.775410+00:00",
+    "exit_code": 0,
+    "log": "node18-exact-candidate.log",
+    "log_sha256": "d6c53ee7b41bbeebbb07f69e932430763aedea31caa7394bde50610cf707c4cc",
+    "candidate_sha256": "9bbb8fb8f8c5c2fbb33fcf9291e2c5f8477f3f8b03d274202fa7a4d6ae9aedaf"
+  },
+  {
+    "name": "rollback-2102",
+    "argv": [
+      "/private/tmp/code-factory-2111-tools/node-v18.20.8-darwin-arm64/bin/node",
+      "packages/workflow-bundle/test/release-rollback-smoke.test.js"
+    ],
+    "cwd": "/private/tmp/cf2111-4b67abe5584a/node18",
+    "node": "/private/tmp/code-factory-2111-tools/node-v18.20.8-darwin-arm64/bin/node",
+    "started_at": "2026-12-17T04:14:20.777231+00:00",
+    "finished_at": "2026-12-17T04:14:35.995617+00:00",
+    "exit_code": 0,
+    "log": "node18-rollback-2102.log",
+    "log_sha256": "136aeb9653a99213c84e5a1e2a15ee9fe499429840cc54a809f691e84c2c36f8",
+    "candidate_sha256": "9bbb8fb8f8c5c2fbb33fcf9291e2c5f8477f3f8b03d274202fa7a4d6ae9aedaf"
+  },
+  {
+    "name": "rollback-2110",
+    "argv": [
+      "/private/tmp/code-factory-2111-tools/node-v18.20.8-darwin-arm64/bin/node",
+      "/Users/haonguyen87/Documents/workspaces/personal/projects/RnD-AI/Code-Factory/.worktrees/release-v2.11.1/work-items/publish-claude-briefing-v2-11-1/evidence/qualify-2110-baseline.cjs",
+      "/private/tmp/cf2111-4b67abe5584a/node18/packages/workflow-bundle/test/release-rollback-smoke.test.js"
+    ],
+    "cwd": "/private/tmp/cf2111-4b67abe5584a/node18",
+    "node": "/private/tmp/code-factory-2111-tools/node-v18.20.8-darwin-arm64/bin/node",
+    "started_at": "2026-12-17T04:14:35.997510+00:00",
+    "finished_at": "2026-12-17T04:14:49.652955+00:00",
+    "exit_code": 0,
+    "log": "node18-rollback-2110.log",
+    "log_sha256": "4a0e5b68c49a4576e5a64607a4b0d64e9fc2ec5138657149c603d45302571f9d",
+    "candidate_sha256": "9bbb8fb8f8c5c2fbb33fcf9291e2c5f8477f3f8b03d274202fa7a4d6ae9aedaf"
+  }
+]
