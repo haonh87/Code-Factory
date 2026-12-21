@@ -4,7 +4,7 @@ language: en
 
 # Workflow Docs Map
 
-> **Candidate v2.11.1 — unpublished.** This patch bounds Claude briefing to 10,000 UTF-16 units and the JSON envelope to 16 KiB, retaining 48 managed skills per harness. The published version remains v2.11.0; installation examples below use that release. See the [candidate record](releases/workflow-bundle-v2.11.1.md) for evidence, selected update scope and rollback.
+> **v2.11.2** — Claude can compact a session from a subdirectory of the same project. Update both the CLI and each project’s hooks. [Upgrade and rollback instructions](https://github.com/haonh87/Code-Factory/releases/tag/v2.11.2)
 
 > Vietnamese: workflow-docs-map.vi.md
 
@@ -12,7 +12,7 @@ This document separates the public onboarding path of `workflow-bundle v2.10.2` 
 
 ## Public Onboarding Docs
 
-This is the set to read when reviewing the `v2.11.1` release candidate.
+This is the set to read when reviewing the `v2.11.2` release.
 
 1. [`../README.md`](../README.md)
 2. [`publish-surface.md`](publish-surface.md)

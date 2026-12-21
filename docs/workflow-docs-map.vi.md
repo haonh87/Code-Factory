@@ -4,7 +4,7 @@ language: vi
 
 # Workflow Docs Map
 
-> **Ứng viên v2.11.1 — chưa phát hành.** Bản patch giới hạn briefing Claude ở 10.000 đơn vị UTF-16 và 16 KiB cho JSON envelope, giữ 48 managed skill mỗi harness. Bản đã phát hành vẫn là v2.11.0; các lệnh cài bên dưới dùng bản đó. Xem [hồ sơ candidate](releases/workflow-bundle-v2.11.1.md) để biết bằng chứng, phạm vi cập nhật và khôi phục.
+> **v2.11.2** — Claude có thể nén phiên từ thư mục con trong cùng dự án. Hãy cập nhật cả CLI và hook của từng dự án. [Chi tiết và hướng dẫn nâng cấp](https://github.com/haonh87/Code-Factory/releases/tag/v2.11.2)
 
 > Tiếng Anh / English: workflow-docs-map.md
 
@@ -12,7 +12,7 @@ Tài liệu này tách rõ đâu là public onboarding path của `workflow-bund
 
 ## Public Onboarding Docs
 
-Đây là bộ nên đọc khi review ứng viên phát hành `workflow-bundle v2.11.1`.
+Đây là bộ nên đọc khi review bản phát hành `workflow-bundle v2.11.2`.
 
 1. [`../README.md`](../README.md)
 2. [`publish-surface.md`](publish-surface.md)

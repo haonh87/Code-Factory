@@ -4,11 +4,11 @@ language: vi
 
 # workflow-bundle
 
-> **Ứng viên v2.11.1 — chưa phát hành.** Bản patch giới hạn briefing Claude ở 10.000 đơn vị UTF-16 và 16 KiB cho JSON envelope, giữ 48 managed skill mỗi harness. Bản đã phát hành vẫn là v2.11.0; các lệnh cài bên dưới dùng bản đó. Xem [hồ sơ candidate](../../docs/releases/workflow-bundle-v2.11.1.md) để biết bằng chứng, phạm vi cập nhật và khôi phục.
+> **v2.11.2** — Claude có thể nén phiên từ thư mục con trong cùng dự án. Hãy cập nhật cả CLI và hook của từng dự án. [Chi tiết và hướng dẫn nâng cấp](https://github.com/haonh87/Code-Factory/releases/tag/v2.11.2)
 
 > Tiếng Anh / English: README.md
 
-`workflow-bundle` là package CLI của ứng viên `v2.11.1`. Package cài workflow bundle cho Codex hoặc Claude Code, định tuyến request vào governance lane phù hợp, scaffold hoặc validate delivery workflow, hỗ trợ human approval bundle có transaction journal và cung cấp workflow-state disposition chính xác. Gate nào áp dụng vẫn phải có đúng human reviewer có thẩm quyền và một trusted receipt độc lập. Maintainer đã yêu cầu phát hành; kết quả publication được ghi trong release record.
+`workflow-bundle` là package CLI của `v2.11.2`. Package cài workflow bundle cho Codex hoặc Claude Code, định tuyến request vào governance lane phù hợp, scaffold hoặc validate delivery workflow, hỗ trợ human approval bundle có transaction journal và cung cấp workflow-state disposition chính xác. Gate nào áp dụng vẫn phải có đúng human reviewer có thẩm quyền và một trusted receipt độc lập. Maintainer đã yêu cầu phát hành; kết quả publication được ghi trong release record.
 
 Quickstart chi tiết: [`docs/workflow-bundle-quickstart.md`](../../docs/workflow-bundle-quickstart.md)
 
@@ -34,7 +34,7 @@ Khi chủ đích hạ version, kiểm tra backup rồi dùng CLI/source đã ch�
 `update --rollback-context` vẫn chỉ khôi phục integration project trước đó.
 Giữ nguyên project context, handoff và receipt đã ký.
 
-Cài CLI đã phát hành v2.11.0 trước khi cập nhật các bản cài managed. Nếu còn dùng CLI cũ, truyền
+Cài CLI v2.11.2 trước khi cập nhật các bản cài managed. Nếu còn dùng CLI cũ, truyền
 `--repo-root` trỏ tới package đang cài và kiểm tra version source/installed trước
 khi update từ checkout cũ.
 
@@ -50,7 +50,7 @@ khi update từ checkout cũ.
 Cài package publish:
 
 ```bash
-npm install -g /absolute/path/to/workflow-bundle-2.11.0.tgz
+npm install -g /absolute/path/to/workflow-bundle-2.11.2.tgz
 wfc help
 wfc version
 ```
@@ -59,7 +59,7 @@ Nâng từ package legacy:
 
 ```bash
 npm uninstall -g workflow-contracts
-npm install -g /absolute/path/to/workflow-bundle-2.11.0.tgz
+npm install -g /absolute/path/to/workflow-bundle-2.11.2.tgz
 wfc version
 ```
 
@@ -84,7 +84,7 @@ Không chạy installer cũ lên instructions đã tùy chỉnh vì nó ghi đè
 Ghi lại status và giữ backup; hạ package và khôi phục tích hợp project là hai thao tác
 riêng. Thử trên project tạm trước khi áp dụng.
 
-## What candidate `v2.11.1` Includes
+## What `v2.11.2` Includes
 
 - workflow bundle install surface qua `wfc install|update|status|skills`
 - core authoring CLI qua `wfc init|scaffold|validate`
@@ -318,7 +318,7 @@ npm pack
 
 ## Khôi Phục Proposal Đã Lưu
 
-Candidate v2.11.1 giữ `materialize --resume-proposal` từ v2.6.4 cho proposal brownfield đơn chưa được duyệt, hỗ trợ `change_strategy=none` hoặc `create_new` (create_new chỉ dùng template full). Recovery cần hash report hiện tại, UUID operation và disposition có chữ ký Maintainer khi admission còn yêu cầu review. Thành công trả về MATERIALIZED/PENDING_REVIEW, không tự phê duyệt hay cấp quyền ghi.
+Phiên bản v2.11.2 giữ `materialize --resume-proposal` từ v2.6.4 cho proposal brownfield đơn chưa được duyệt, hỗ trợ `change_strategy=none` hoặc `create_new` (create_new chỉ dùng template full). Recovery cần hash report hiện tại, UUID operation và disposition có chữ ký Maintainer khi admission còn yêu cầu review. Thành công trả về MATERIALIZED/PENDING_REVIEW, không tự phê duyệt hay cấp quyền ghi.
 
 Change mới dùng template chuẩn, lock theo change ID và manifest recovery. Retry cùng identity có tính idempotent hoặc sửa projection bị gián đoạn; hash cũ, file đã sửa, identity xung đột và symlink bị từ chối. Không retry sau khi đã author hoặc duyệt, không dùng writer cũ có thể làm mất `materialization_recovery`. Kiểm tra cả tên CHANGE/CR trước khi chọn ID mới vì collision giữa hai cách viết vẫn là hạn chế đã biết.
 
@@ -342,4 +342,4 @@ Claude nhận briefing qua `hookSpecificOutput.additionalContext`; giới hạn 
 
 ## Briefing có giới hạn trong v2.11.1
 
-Candidate giảm phần context tùy chọn theo cấu trúc trước khi serialize, không cắt chuỗi JSON. Định danh work item được chọn và tham chiếu handoff chính thống được giữ trong ngân sách; nếu trạng thái tối thiểu vẫn không vừa, kết quả báo fallback tường minh. CLI trực tiếp và checkpoint giữ hành vi hiện tại. Helper của bản đã phát hành v2.11.0 còn giới hạn cũ; sau khi nâng CLI phải cập nhật đúng project được chọn rồi mở phiên Claude mới. Xem [hồ sơ candidate](../../docs/releases/workflow-bundle-v2.11.1.md#compatibility).
+Claude giữ thông tin công việc và đường dẫn bàn giao trong giới hạn 10.000 đơn vị UTF-16 và 16 KiB cho JSON. Khi cần, hook lược bỏ phần tùy chọn trước khi tạo JSON.
