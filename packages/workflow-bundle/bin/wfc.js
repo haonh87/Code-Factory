@@ -74,6 +74,10 @@ const commandTable = {
     script: "workflow-bundle-cli.js",
     injectArgs: ["status"]
   },
+  doctor: {
+    script: "workflow-doctor.js",
+    discoverConfig: false
+  },
   skills: {
     script: "workflow-bundle-cli.js",
     injectArgs: ["skills"]
@@ -308,6 +312,7 @@ function printHelp() {
       "  install         Install the published workflow bundle into Codex or Claude Code home/project",
       "  update          Update installed workflow bundle from current package bundle",
       "  status          Show installed workflow bundle status",
+      "  doctor          Inspect local versions, Node, managed files and Claude hooks (read-only)",
       "  skills          List/add/remove managed workflow skills",
       "  materialize     Propose or scaffold a work item from a raw request",
       "  change-item     Manage human approval for change packages",
@@ -323,7 +328,7 @@ function printHelp() {
       "  version bump    Bump bundle version across all files",
       "  help            Show this help",
       "",
-      "Public v2.11.2 Flow:",
+      "Public v2.11.3 Flow:",
       "  1. wfc install --mode codex --scope global",
       "  2. wfc init",
       "  3. choose one:",
@@ -368,6 +373,7 @@ function printHelp() {
       "  - wfc install --mode codex|claude --scope global|project|both",
       "  - wfc update --mode codex|claude",
       "  - wfc status --mode codex|claude",
+      "  - wfc doctor [--mode codex|claude] [--project-root PATH] [--runtime-home PATH] [--json]",
       "  - wfc skills list|add|remove --mode codex|claude",
       "",
       "Bundle CLI Recommended Usage:",
@@ -432,8 +438,10 @@ function run() {
     process.exit(1);
   }
 
-  const config = loadConfig(resolved.args);
-  const scriptArgs = applyDefaultArgs(command, resolved.args, config);
+  // Diagnostics must work even when project configuration cannot be parsed.
+  const scriptArgs = command.discoverConfig === false
+    ? resolved.args
+    : applyDefaultArgs(command, resolved.args, loadConfig(resolved.args));
   const scriptPath = path.join(packageRoot, "scripts", command.script);
 
   try {

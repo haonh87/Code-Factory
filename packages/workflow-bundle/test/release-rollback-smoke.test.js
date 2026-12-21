@@ -10,11 +10,11 @@ const { execFileSync } = require("child_process");
 
 const repoRoot = path.resolve(__dirname, "..", "..", "..");
 const packageRoot = path.join(repoRoot, "packages", "workflow-bundle");
-const candidateVersion = "2.11.2";
+const candidateVersion = "2.11.3";
 const candidateSkillCount = 48;
-const rollbackVersion = "2.11.1";
+const rollbackVersion = "2.11.2";
 const rollbackSkillCount = 48;
-const retainedRollbackDigest = "9bbb8fb8f8c5c2fbb33fcf9291e2c5f8477f3f8b03d274202fa7a4d6ae9aedaf";
+const retainedRollbackDigest = "f5a4834300c99689c9e2dab8d0d31de351b016d3d7802064110e401e9fe7813b";
 
 function assert(condition, message) {
   if (!condition) throw new Error(message);

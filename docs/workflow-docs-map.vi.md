@@ -4,6 +4,8 @@ language: vi
 
 # Workflow Docs Map
 
+> **Ứng viên v2.11.3** — Chạy `wfc doctor` để kiểm tra phiên bản, Node.js, tệp do Code Factory quản lý và hook Claude. Lệnh chỉ đọc dữ liệu. Các lệnh cài đặt bên dưới vẫn dùng bản đã phát hành v2.11.2.
+
 > **v2.11.2** — Claude có thể nén phiên từ thư mục con trong cùng dự án. Hãy cập nhật cả CLI và hook của từng dự án. [Chi tiết và hướng dẫn nâng cấp](https://github.com/haonh87/Code-Factory/releases/tag/v2.11.2)
 
 > Tiếng Anh / English: workflow-docs-map.md

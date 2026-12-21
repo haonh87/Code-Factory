@@ -371,6 +371,7 @@ test("Claude hook rejects linked canonical context without emitting outside cont
   assert.equal(result.status, 1);
   assert.equal(result.stdout, "");
   assert.match(result.stderr, /linked context path/);
+  assert.match(result.stderr, /WFC_CONTEXT_LINK/);
   assert.ok(!result.stderr.includes("outside content"));
 });
 
@@ -449,6 +450,62 @@ test("Claude compact rejects unrelated directories and nested project boundaries
     }
   }
   assert.ok(!fs.readdirSync(path.dirname(helper)).some((name) => name.startsWith("session-")));
+});
+
+test("Claude lifecycle diagnostics distinguish nested worktrees, repositories and escaped directories", (t) => {
+  const { project, invoke, helper } = claudeInstalled(t);
+  const child = path.join(project, "packages", "team");
+  fs.mkdirSync(child, { recursive: true });
+  const other = path.join(project, "worktree");
+  fs.mkdirSync(other);
+  fs.writeFileSync(path.join(other, ".git"), "gitdir: ../.git/worktrees/another\n");
+  const repo = path.join(project, "repo");
+  fs.mkdirSync(path.join(repo, ".git"), { recursive: true });
+  const outside = path.dirname(project);
+  for (const source of ["startup", "resume", "compact", "clear"]) {
+    const input = { source, hook_event_name: "SessionStart" };
+    assert.equal(hookBrief(invoke(["--hook"], { ...input, cwd: child })).project_root, fs.realpathSync(project));
+    for (const [cwd, code] of [[other, "WFC_CWD_WORKTREE"], [repo, "WFC_CWD_REPOSITORY"], [outside, "WFC_CWD_OUTSIDE"]]) {
+      const result = invoke(["--hook"], { ...input, cwd, session_id: "private-session" });
+      assert.equal(result.status, 1);
+      assert.equal(result.stdout, "");
+      assert.ok(result.stderr.includes(code), result.stderr);
+      assert.ok(result.stderr.includes(JSON.stringify(cwd)));
+      assert.ok(result.stderr.includes(JSON.stringify(fs.realpathSync(project))));
+      assert.match(result.stderr, /wfc doctor/);
+      assert.doesNotMatch(result.stderr, /private-session/);
+    }
+  }
+  for (const hook_event_name of ["PreCompact", "SessionEnd"]) {
+    const denied = invoke(["--hook", "--event", "checkpoint"], { hook_event_name, cwd: other });
+    assert.equal(denied.status, 1);
+    assert.match(denied.stderr, /WFC_CWD_WORKTREE/);
+    assert.equal(denied.stdout, "");
+  }
+  assert.ok(!fs.readdirSync(path.dirname(helper)).some((n) => n.startsWith("session-")));
+  const bad = require("node:child_process").spawnSync(process.execPath,
+    [helper, "--project-root", project, "--hook"], { input: "private-invalid-json", encoding: "utf8" });
+  assert.equal(bad.status, 1);
+  assert.match(bad.stderr, /WFC_HOOK_INPUT_INVALID/);
+  assert.doesNotMatch(bad.stderr, /private-invalid-json/);
+  assert.equal(bad.stdout, "");
+  const nested = path.join(child, ".codex/code-factory");
+  fs.mkdirSync(nested, { recursive: true });
+  fs.writeFileSync(path.join(nested, "install.json"), "{}");
+  for (const [cwd, code] of [[child, "WFC_CWD_INSTALLATION"], ["relative", "WFC_CWD_INVALID"],
+    [path.join(project, "deleted"), "WFC_CWD_UNAVAILABLE"]]) {
+    const rejected = invoke(["--hook"], { cwd });
+    assert.equal(rejected.stdout, "");
+    assert.equal(rejected.status, 1);
+    assert.ok(rejected.stderr.includes(code), rejected.stderr);
+  }
+  item(project);
+  fs.writeFileSync(path.join(project, "work-items/repair/repair.work-item-report.json"), "private-marker");
+  const broken = invoke(["--hook"]);
+  assert.equal(broken.status, 1);
+  assert.equal(broken.stdout, "");
+  assert.match(broken.stderr, /WFC_REPORT_INVALID/);
+  assert.doesNotMatch(broken.stderr, /private-marker/);
 });
 
 test("Claude checkpoint hooks stay silent and rejected hook input emits no context", (t) => {
