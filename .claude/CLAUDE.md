@@ -1,9 +1,8 @@
 # Code-Factory - Project Context
 
 Repository: AI Agent Ops - policy, workflow, skill and adapter for AI agent tasks.
-Source candidate: `workflow-bundle v2.11.1` (48 skills per harness), not yet published.
-Published release remains `v2.11.0`; candidate evidence is in `docs/releases/workflow-bundle-v2.11.1.md`.
-Verification and publication status are recorded in `docs/releases/workflow-bundle-v2.11.0.md` for the verified outcome.
+Source version `workflow-bundle v2.11.2` includes 48 skills per harness.
+Claude hooks accept working directories within the same project. See `docs/releases/workflow-bundle-v2.11.2.md`.
 Core rollback: immutable `v2.10.2/48`. Session Search companion 0.2.0 remains at release v2.10.0 and is not rebuilt for this release.
 
 ## Commands

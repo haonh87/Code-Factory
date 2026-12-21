@@ -4,11 +4,11 @@ language: en
 
 # workflow-bundle
 
-> **Candidate v2.11.1 — unpublished.** This patch bounds Claude briefing to 10,000 UTF-16 units and the JSON envelope to 16 KiB, retaining 48 managed skills per harness. The published version remains v2.11.0; installation examples below use that release. See the [candidate record](../../docs/releases/workflow-bundle-v2.11.1.md) for evidence, selected update scope and rollback.
+> **v2.11.2** — Claude can compact a session from a subdirectory of the same project. Update both the CLI and each project’s hooks. [Upgrade and rollback instructions](https://github.com/haonh87/Code-Factory/releases/tag/v2.11.2)
 
 > Vietnamese: README.vi.md
 
-`workflow-bundle` is the CLI package for candidate `v2.11.1`. It installs the workflow bundle for Codex or Claude Code, routes requests into an applicable governance lane, scaffolds or validates delivery workflows, supports journaled human approval bundles, and provides exact workflow-state disposition. Applicable gates still require their authorized human reviewers and independent trusted receipts. Candidate evidence is recorded in the v2.11.1 release record; v2.11.0 remains the published version until approval.
+`workflow-bundle` is the CLI package for `v2.11.2`. It installs the workflow bundle for Codex or Claude Code, routes requests into an applicable governance lane, scaffolds or validates delivery workflows, supports journaled human approval bundles, and provides exact workflow-state disposition. Applicable gates still require their authorized human reviewers and independent trusted receipts. See the v2.11.2 release record for verification details.
 
 Detailed quickstart: [`docs/workflow-bundle-quickstart.md`](../../docs/workflow-bundle-quickstart.md)
 
@@ -34,7 +34,7 @@ For a deliberate downgrade, review backups and use the chosen CLI/source with
 and targets explicitly. `update --rollback-context` still restores only the
 previous project integration. Keep canonical context, handoffs and signed receipts.
 
-Install the published v2.11.0 CLI before updating managed installations. When using an older
+Install the v2.11.2 CLI before updating managed installations. When using an older
 CLI, select its installed package explicitly with `--repo-root` and inspect source
 and installed versions before updating from an old checkout.
 
@@ -47,10 +47,10 @@ and installed versions before updating from an old checkout.
 
 ## Install
 
-Download `workflow-bundle-2.11.0.tgz` and `SHA256SUMS` from the GitHub Release, verify the SHA-256, then install the local artifact:
+Download `workflow-bundle-2.11.2.tgz` and `SHA256SUMS` from the GitHub Release, verify the SHA-256, then install the local artifact:
 
 ```bash
-npm install -g /absolute/path/to/workflow-bundle-2.11.0.tgz
+npm install -g /absolute/path/to/workflow-bundle-2.11.2.tgz
 wfc help
 wfc version
 ```
@@ -59,7 +59,7 @@ Upgrade from the legacy package:
 
 ```bash
 npm uninstall -g workflow-contracts
-npm install -g /absolute/path/to/workflow-bundle-2.11.0.tgz
+npm install -g /absolute/path/to/workflow-bundle-2.11.2.tgz
 wfc version
 ```
 
@@ -84,7 +84,7 @@ Do not run the old overwrite-based installer over customized native instructions
 Record status and preserve managed backups before downgrade; package rollback and
 project integration rollback are separate. Rehearse on a temporary project first.
 
-## What candidate `v2.11.1` Includes
+## What `v2.11.2` Includes
 
 - workflow bundle install surface via `wfc install|update|status|skills`
 - core authoring CLI via `wfc init|scaffold|validate`
@@ -324,7 +324,7 @@ npm pack
 
 ## Persisted Proposal Recovery
 
-The v2.11.1 candidate retains explicit `materialize --resume-proposal` from v2.6.4 for eligible unapproved single brownfield proposals, with `change_strategy=none` or `create_new` (full template profile only for `create_new`). Ordinary materialization refuses to overwrite existing reports. Recovery requires either READY/no_conflict with original scaffold actions, or valid Maintainer-signed disposition of all admission concerns. It never signs or approves on the user's behalf.
+Version 2.11.2 retains explicit `materialize --resume-proposal` from v2.6.4 for eligible unapproved single brownfield proposals, with `change_strategy=none` or `create_new` (full template profile only for `create_new`). Ordinary materialization refuses to overwrite existing reports. Recovery requires either READY/no_conflict with original scaffold actions, or valid Maintainer-signed disposition of all admission concerns. It never signs or approves on the user's behalf.
 
 Read `wfc work-item status`, resolve applicable concerns in their owning lane, then hash the current report with `shasum -a 256 work-items/<slug>/<slug>.work-item-report.json`. Pass that hash and a new canonical UUID:
 
@@ -348,7 +348,7 @@ Codex and Claude retain 48 skills, including the five maintenance skills and
 `diagram-design-presentation-adapter` from earlier releases, plus CF-023 validation.
 SEC-01 and SEC-02 remain in tagged source; direct installers and MCP servers are
 outside the workflow tarball. Optional PNG dependencies are provisioned separately.
-See the v2.11.1 candidate record for qualification and release status; v2.11.0 remains the published fallback.
+See the v2.11.2 release record for verification and rollback.
 npm registry publication is separate.
 
 ## Project lifecycle repair in 2.10.0
@@ -358,7 +358,7 @@ The candidate delivers native project instructions, a portable context reader, c
 After downloading the **published** artifacts and checking SHA256SUMS, install the core tarball, then run from the target project's root:
 
 ```bash
-npm install -g ./workflow-bundle-2.11.0.tgz
+npm install -g ./workflow-bundle-2.11.2.tgz
 wfc install --mode codex --scope both --project-root "$PWD"
 wfc install --mode claude --scope both --project-root "$PWD"
 wfc status --mode codex --project-root "$PWD" --json
@@ -411,7 +411,7 @@ Claude SessionStart now delivers the briefing through `hookSpecificOutput.additi
 
 ## Bounded briefing in v2.11.1
 
-The candidate reduces optional context structurally before serializing; it does not slice JSON. It preserves the selected work-item identity and canonical handoff reference within budget, and reports an explicit fallback when even minimal state cannot fit. Direct CLI output and quiet checkpoints keep their existing behavior. The published v2.11.0 helper retains the earlier limit; upgrading the CLI must be followed by an explicit selected-project update and a fresh Claude session. See the [candidate record](../../docs/releases/workflow-bundle-v2.11.1.md#compatibility).
+Claude briefings preserve selected work and handoff references within 10,000 UTF-16 units and a 16 KiB JSON envelope. The helper drops optional fields before serialization when needed.
 
 ## Spec-reference file boundary
 

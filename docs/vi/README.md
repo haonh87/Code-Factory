@@ -4,7 +4,7 @@ language: vi
 
 # Code-Factory — Hướng dẫn onboarding (Tiếng Việt)
 
-> **Ứng viên v2.11.1 — chưa phát hành.** Bản patch giới hạn briefing Claude ở 10.000 đơn vị UTF-16 và 16 KiB cho JSON envelope, giữ 48 managed skill mỗi harness. Bản đã phát hành vẫn là v2.11.0; các lệnh cài bên dưới dùng bản đó. Xem [hồ sơ candidate](../releases/workflow-bundle-v2.11.1.md) để biết bằng chứng, phạm vi cập nhật và khôi phục.
+> **v2.11.2** — Claude có thể nén phiên từ thư mục con trong cùng dự án. Hãy cập nhật cả CLI và hook của từng dự án. [Chi tiết và hướng dẫn nâng cấp](https://github.com/haonh87/Code-Factory/releases/tag/v2.11.2)
 
 > Trang này là bản **bổ trợ tiếng Việt** dành cho cộng đồng Việt Nam làm quen với repo.
 > Nội dung nguồn sự thật (operative) bằng **tiếng Anh**. Trang VI này tóm tắt để bạn định hướng,
@@ -15,9 +15,9 @@ language: vi
 ## Repo này là gì
 
 Code-Factory (repo "AI Agent Ops") lưu trữ **policy, workflow, skill và adapter** cho các tác vụ AI agent.
-Public release hiện tại là `workflow-bundle v2.11.0`: một workflow bundle cài được cho Codex và Claude Code,
+Phiên bản vá là `workflow-bundle v2.11.2`: một workflow bundle cài được cho Codex và Claude Code,
 cho phép agent chủ động đề xuất `work-item` và `change`, còn **human giữ quyền approve** ở các gate
-trước khi delivery tiếp tục. Xem [hồ sơ phát hành v2.11.0](../releases/workflow-bundle-v2.11.0.md)
+trước khi delivery tiếp tục. Xem [hồ sơ phát hành v2.11.2](../releases/workflow-bundle-v2.11.2.md)
 để kiểm tra artifact, checksum, giới hạn và rollback.
 
 Tagline cộng đồng: **"The Charter for Governed AI Delivery"**.

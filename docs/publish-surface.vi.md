@@ -4,21 +4,21 @@ language: vi
 
 # Publish Surface
 
-> **Ứng viên v2.11.1 — chưa phát hành.** Bản patch giới hạn briefing Claude ở 10.000 đơn vị UTF-16 và 16 KiB cho JSON envelope, giữ 48 managed skill mỗi harness. Bản đã phát hành vẫn là v2.11.0; các lệnh cài bên dưới dùng bản đó. Xem [hồ sơ candidate](releases/workflow-bundle-v2.11.1.md) để biết bằng chứng, phạm vi cập nhật và khôi phục.
+> **v2.11.2** — Claude có thể nén phiên từ thư mục con trong cùng dự án. Hãy cập nhật cả CLI và hook của từng dự án. [Chi tiết và hướng dẫn nâng cấp](https://github.com/haonh87/Code-Factory/releases/tag/v2.11.2)
 
-Baseline khôi phục: v2.11.0 bất biến và artifact v2.10.2/48 được giữ lại.
+Có thể khôi phục về v2.11.1 hoặc dùng gói v2.10.2/48 đã lưu.
 
 > Tiếng Anh / English: publish-surface.md
 
-Tài liệu này ghim bề mặt phát hành công khai dự kiến cho `workflow-bundle v2.11.1`.
+Tài liệu này ghim bề mặt phát hành công khai dự kiến cho `workflow-bundle v2.11.2`.
 
-Maintainer đã yêu cầu chuẩn bị `v2.11.1`; publication cần kiểm chứng và phê duyệt cuối. Public surface cung cấp:
+CLI v2.11.2 hỗ trợ các thao tác sau.
 - khả năng cài vào Codex hoặc Claude Code bằng `wfc install|update|status|skills`
 - khả năng author workflow bằng `wfc init|scaffold|validate`
 - khả năng để agent chủ động đề xuất `work-item` và `change`
 - quyền phê duyệt tiếp tục thuộc về human ở từng gate trước khi delivery tiếp diễn
 
-`v2.0.0` vẫn là first public release. `v2.11.1` giữ các nhóm lệnh và không thêm flag. Update chủ động từ chối hạ version; dùng install với source rõ ràng khi muốn cài lại bản cũ. Các phiên bản trước:
+`v2.0.0` vẫn là first public release. `v2.11.2` giữ các nhóm lệnh và không thêm flag. Update chủ động từ chối hạ version; dùng install với source rõ ràng khi muốn cài lại bản cũ. Các phiên bản trước:
 
 - `v2.2.x` thêm harness adapter registry và hooks/instincts tooling nội bộ.
 - `v2.3.x` thêm English-first public surface, Vietnamese `*.vi.md`, `sdd_mode=light` và hai architecture-driver skill `sa`/`ta`.
@@ -33,8 +33,8 @@ Tất cả thay đổi trên đều additive; public promise bên dưới không
 
 ## Canonical Release Ref
 
-- Tag: `v2.11.1`
-- Kết quả publication và immutable tarball digest: `docs/releases/workflow-bundle-v2.11.1.md`
+- Tag: `v2.11.2`
+- Kết quả publication và immutable tarball digest: `docs/releases/workflow-bundle-v2.11.2.md`
 
 Chỉ publish artifact đã kiểm chứng theo chỉ thị phát hành của maintainer.
 
@@ -57,7 +57,7 @@ Chỉ publish artifact đã kiểm chứng theo chỉ thị phát hành của ma
 5. [`../skills/orchestration/codex-workflow-chain/references/workflow-overview-author-edition.md`](../skills/orchestration/codex-workflow-chain/references/workflow-overview-author-edition.md)
 6. [`../skills/orchestration/codex-workflow-chain/references/workflow-chain.md`](../skills/orchestration/codex-workflow-chain/references/workflow-chain.md)
 
-## Public Promise Of Candidate `v2.11.1`
+## Public Promise Of `v2.11.2`
 
 - Installable workflow bundle cho Codex và Claude Code qua `wfc install|update|status|skills`
 - Core authoring CLI qua `wfc init`, `wfc scaffold`, `wfc`, `wfc sdd|change|exec|plan`
@@ -80,7 +80,7 @@ Chỉ publish artifact đã kiểm chứng theo chỉ thị phát hành của ma
   - legacy config `workflow-contracts.config.json`
   - legacy state `.codex-workflow-pack.*`
 
-Hai lớp legacy trên hiện vẫn được giữ để migration êm hơn, nhưng không nên coi đó là core public story của `v2.11.1`.
+Hai lớp legacy trên hiện vẫn được giữ để migration êm hơn, nhưng không nên coi đó là core public story của `v2.11.2`.
 
 ## Tương Thích Và Hoàn Tác
 
@@ -112,7 +112,7 @@ Các file dưới đây là working assets cục bộ, không phải source-of-t
 
 ## Publish Rule
 
-- cho tới khi Release được phê duyệt, gọi `v2.11.1` là ứng viên phát hành thay vì public release hiện tại
+- cho tới khi Release được phê duyệt, gọi `v2.11.2` là bản phát hành thay vì public release hiện tại
 - nếu nói về approval model, phải nêu rõ `agent proposes, human approves`
 - không dùng tài liệu internal hoặc memory-bank làm public onboarding path
 
@@ -125,7 +125,7 @@ không thực thi các lệnh được ghi. YAML và scaffold mặc định vẫ
 Giữ 48 skill cho mỗi runtime, năm skill bảo trì, presentation adapter và CF-023.
 SEC-01/SEC-02 nằm trong source Git; MCP và installer trực tiếp ngoài tarball workflow.
 Tải tarball cùng SHA256SUMS trên GitHub Release; npm registry là kênh riêng.
-Xem `docs/releases/workflow-bundle-v2.11.1.md` để biết bằng chứng và trạng thái phát hành.
+Xem `docs/releases/workflow-bundle-v2.11.2.md` để biết bằng chứng và trạng thái phát hành.
 Rollback dùng đúng gói 2.9.0/48 đã phát hành. Giữ nguyên artifact v1 và receipt đã ký.
 Không dùng installer cũ ghi đè instructions đã tùy chỉnh. Bản 2.8.0
 không hỗ trợ contract này. Không tự chuyển đổi hoặc ký lại artifact khi hạ cấp.
@@ -136,4 +136,4 @@ Claude nhận briefing qua `hookSpecificOutput.additionalContext`; giới hạn 
 
 ## Briefing có giới hạn trong v2.11.1
 
-Candidate giảm phần context tùy chọn theo cấu trúc trước khi serialize, không cắt chuỗi JSON. Định danh work item được chọn và tham chiếu handoff chính thống được giữ trong ngân sách; nếu trạng thái tối thiểu vẫn không vừa, kết quả báo fallback tường minh. CLI trực tiếp và checkpoint giữ hành vi hiện tại. Helper của bản đã phát hành v2.11.0 còn giới hạn cũ; sau khi nâng CLI phải cập nhật đúng project được chọn rồi mở phiên Claude mới. Xem [hồ sơ candidate](releases/workflow-bundle-v2.11.1.md#compatibility).
+Claude giữ thông tin công việc và đường dẫn bàn giao trong giới hạn 10.000 đơn vị UTF-16 và 16 KiB cho JSON. Khi cần, hook lược bỏ phần tùy chọn trước khi tạo JSON.
