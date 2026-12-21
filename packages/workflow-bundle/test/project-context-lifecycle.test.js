@@ -404,6 +404,53 @@ for (const [label, text] of [
   });
 }
 
+test("Claude compact from a project subdirectory keeps the installed root and checkpoint", (t) => {
+  const { project, invoke } = claudeInstalled(t);
+  item(project);
+  const cwd = path.join(project, "packages", "thư mục con");
+  fs.mkdirSync(cwd, { recursive: true });
+  fs.writeFileSync(path.join(cwd, "package.json"), "{}");
+  const start = () => hookBrief(invoke(["--hook", "--event", "start"], {
+    cwd, hook_event_name: "SessionStart", source: "compact",
+  }));
+  assert.equal(start().project_root, fs.realpathSync(project));
+  for (const hook_event_name of ["PreCompact", "SessionEnd"]) {
+    const result = invoke(["--hook", "--event", "checkpoint"], { cwd, hook_event_name });
+    assert.equal(result.status, 0, result.stderr);
+    assert.equal(result.stdout, "");
+    assert.equal(result.stderr, "");
+    const briefing = start();
+    assert.equal(briefing.cache.status, "fresh");
+    assert.equal(briefing.selected_work_item, "repair");
+    assert.ok(!fs.existsSync(path.join(cwd, ".claude")));
+  }
+});
+
+test("Claude compact rejects unrelated directories and nested project boundaries before reading or writing", (t) => {
+  const { project, helper, invoke } = claudeInstalled(t);
+  const sibling = project + "-other";
+  fs.mkdirSync(sibling);
+  const escape = path.join(project, "escape");
+  fs.symlinkSync(sibling, escape, "junction");
+  const repo = path.join(project, "repo");
+  const worktree = path.join(project, "worktree");
+  const other = path.join(project, "other");
+  fs.mkdirSync(path.join(repo, ".git"), { recursive: true });
+  fs.mkdirSync(path.join(worktree, "src"), { recursive: true });
+  fs.writeFileSync(path.join(worktree, ".git"), "gitdir: ../.git/worktrees/other\n");
+  fs.mkdirSync(path.join(other, ".claude", "code-factory"), { recursive: true });
+  fs.writeFileSync(path.join(other, ".claude", "code-factory", "install.json"), "{}");
+  for (const cwd of [sibling, escape, repo, path.join(worktree, "src"), other, helper]) {
+    for (const event of ["start", "checkpoint"]) {
+      const result = invoke(["--hook", "--event", event], { cwd, source: "compact" });
+      assert.equal(result.status, 1, cwd);
+      assert.match(result.stderr, /Hook project mismatch/);
+      assert.equal(result.stdout, "");
+    }
+  }
+  assert.ok(!fs.readdirSync(path.dirname(helper)).some((name) => name.startsWith("session-")));
+});
+
 test("Claude checkpoint hooks stay silent and rejected hook input emits no context", (t) => {
   const { project, helper, invoke } = claudeInstalled(t);
   for (const event of ["PreCompact", "SessionEnd"]) {

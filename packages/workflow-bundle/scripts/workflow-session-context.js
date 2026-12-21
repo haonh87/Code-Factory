@@ -308,6 +308,29 @@ function render({ projectRoot, workItem, cacheDir, sessionId = "default", hook =
     },
   };
 }
+function isHookProjectDirectory(root, cwd) {
+  if (typeof cwd !== "string" || !path.isAbsolute(cwd)) return false;
+  const dir = fs.realpathSync(cwd);
+  const relative = path.relative(root, dir);
+  if (!relative) return true;
+  if (path.isAbsolute(relative) || relative === ".." || relative.startsWith(".." + path.sep))
+    return false;
+  if (!fs.statSync(dir).isDirectory()) return false;
+
+  // Compact can run below the launch directory. Never switch context roots
+  // or cross a nested repository, linked worktree or separate installation.
+  let current = root;
+  for (const part of relative.split(path.sep)) {
+    current = path.join(current, part);
+    if (fs.lstatSync(path.join(current, ".git"), { throwIfNoEntry: false }))
+      return false;
+    for (const harness of [".claude", ".codex"]) {
+      const manifest = contained(current, harness + "/code-factory/install.json");
+      if (fs.existsSync(manifest)) return false;
+    }
+  }
+  return true;
+}
 function main() {
   const args = {};
   for (let i = 2; i < process.argv.length; i++) {
@@ -339,7 +362,7 @@ function main() {
     if (length > 65536) throw new Error("Oversized hook input");
     if (length) {
       const input = JSON.parse(buf.subarray(0, length).toString("utf8"));
-      if (input.cwd && fs.realpathSync(input.cwd) !== root)
+      if (input.cwd && !isHookProjectDirectory(root, input.cwd))
         throw new Error("Hook project mismatch");
       if (
         typeof input.session_id === "string" &&
