@@ -232,6 +232,13 @@ function initialContext(root) {
     "\n\n## Durable decisions\n\nRecord a source reference, owner, date and decision status for reviewed facts. Canonical workflow artifacts and trusted receipts own approvals.\n"
   );
 }
+const hookEvents = ["SessionStart", "PreCompact", "SessionEnd"];
+function managedHook(event) {
+  const command =
+    'node "${CLAUDE_PROJECT_DIR}/.claude/code-factory/context.cjs" --project-root "${CLAUDE_PROJECT_DIR}" --hook --event ' +
+    (event === "SessionStart" ? "start" : "checkpoint");
+  return { matcher: "", hooks: [{ type: "command", command, timeout: 10 }] };
+}
 function install({
   root,
   mode,
@@ -351,18 +358,12 @@ function install({
         throw new Error("Invalid Claude settings");
       settings.hooks = settings.hooks || {};
       const installedHooks = {};
-      for (const event of ["SessionStart", "PreCompact", "SessionEnd"]) {
+      for (const event of hookEvents) {
         const list = settings.hooks[event] || [];
         if (!Array.isArray(list))
           throw new Error("Invalid hook array: " + event);
         const prior = previous.hooks?.[event];
-        const command =
-          'node "${CLAUDE_PROJECT_DIR}/.claude/code-factory/context.cjs" --project-root "${CLAUDE_PROJECT_DIR}" --hook --event ' +
-          (event === "SessionStart" ? "start" : "checkpoint");
-        const hook = {
-          matcher: "",
-          hooks: [{ type: "command", command, timeout: 10 }],
-        };
+        const hook = managedHook(event);
         let found = 0;
         settings.hooks[event] = list.map((x) => {
           if (prior && JSON.stringify(x) === JSON.stringify(prior)) {
@@ -551,7 +552,7 @@ function rollback(root, mode, global = false) {
   transact(root, staged, dir + "/install.lock");
   return { restored: true, project_root: root };
 }
-module.exports = { install, rollback, safe, read, blockOf, initialContext };
+module.exports = { install, rollback, safe, read, blockOf, initialContext, hookEvents, managedHook };
 function diagnose(root, mode) {
   const result = {
     project_root: path.resolve(root),

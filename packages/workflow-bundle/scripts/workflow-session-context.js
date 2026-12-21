@@ -59,7 +59,7 @@ function boundHookBriefing(out) {
   out.warnings = [
     "Too many items for bounded briefing; select one and read canonical sources.",
   ];
-  if (exceedsBudget()) throw new Error("Project identity exceeds hook context budget");
+  if (exceedsBudget()) throw new Error("[WFC_CONTEXT_LIMIT] Project identity exceeds hook context budget");
 }
 function contained(root, relative) {
   if (
@@ -67,7 +67,7 @@ function contained(root, relative) {
     path.isAbsolute(relative) ||
     relative.split(/[\\/]/).includes("..")
   )
-    throw new Error("Context path must stay inside the project");
+    throw new Error("[WFC_CONTEXT_OUTSIDE] Context path must stay inside the project");
   let p = root;
   for (const part of relative.split("/").filter(Boolean)) {
     p = path.join(p, part);
@@ -78,7 +78,7 @@ function contained(root, relative) {
         (!st.isFile() && !st.isDirectory()) ||
         (st.isFile() && st.nlink !== 1)
       )
-        throw new Error("Refusing linked context path: " + relative);
+        throw new Error("[WFC_CONTEXT_LINK] Refusing linked context path: " + relative);
     } catch (e) {
       if (e.code !== "ENOENT") throw e;
     }
@@ -90,7 +90,7 @@ function read(root, relative) {
   if (!fs.existsSync(file)) return null;
   const st = fs.statSync(file);
   if (!st.isFile() || st.size > 2 * 1024 * 1024)
-    throw new Error("Invalid or oversized context source: " + relative);
+    throw new Error("[WFC_CONTEXT_SOURCE] Invalid or oversized context source: " + relative);
   const bytes = fs.readFileSync(file);
   return { path: relative, sha256: hash(bytes), text: bytes.toString("utf8") };
 }
@@ -113,7 +113,7 @@ function git(root) {
 function render({ projectRoot, workItem, cacheDir, sessionId = "default", hook = false }) {
   const root = fs.realpathSync(projectRoot);
   if (workItem && !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(workItem))
-    throw new Error("Invalid work-item selection");
+    throw new Error("[WFC_ITEM_INVALID] Invalid work-item selection");
   const sources = [];
   const track = (rel) => {
     const s = read(root, rel);
@@ -143,7 +143,7 @@ function render({ projectRoot, workItem, cacheDir, sessionId = "default", hook =
   if (fs.existsSync(workRoot)) {
     const entries = fs.readdirSync(workRoot, { withFileTypes: true });
     if (entries.length > 1000)
-      throw new Error("Too many work items; scope the project");
+      throw new Error("[WFC_ITEM_LIMIT] Too many work items; scope the project");
     for (const entry of entries) {
       if (
         !entry.isDirectory() ||
@@ -161,11 +161,12 @@ function render({ projectRoot, workItem, cacheDir, sessionId = "default", hook =
       let report;
       try {
         report = JSON.parse(source.text);
+        if (!report || typeof report !== "object" || Array.isArray(report)) throw new Error();
       } catch {
-        throw new Error("Malformed canonical report: " + rel);
+        throw new Error("[WFC_REPORT_INVALID] Malformed canonical report: " + rel);
       }
       if (report.work_item_slug !== entry.name)
-        throw new Error("Canonical report owner mismatch: " + rel);
+        throw new Error("[WFC_REPORT_OWNER] Canonical report owner mismatch: " + rel);
       if (
         ![
           "PROPOSED",
@@ -190,7 +191,7 @@ function render({ projectRoot, workItem, cacheDir, sessionId = "default", hook =
               n.startsWith(entry.name + "." + step + ".") && n.endsWith(".md"),
           );
         if (names.length > 1)
-          throw new Error("Ambiguous owning step note: " + rel);
+          throw new Error("[WFC_NOTE_AMBIGUOUS] Ambiguous owning step note: " + rel);
         if (names.length) {
           const note = track("work-items/" + entry.name + "/" + names[0]);
           const match = note.text.match(
@@ -218,7 +219,7 @@ function render({ projectRoot, workItem, cacheDir, sessionId = "default", hook =
     }
   }
   if (workItem && !out.work_items.some((x) => x.slug === workItem))
-    throw new Error("Requested work item not found");
+    throw new Error("[WFC_ITEM_MISSING] Requested work item not found");
   out.selected_work_item =
     workItem || (out.work_items.length === 1 ? out.work_items[0].slug : null);
   if (!workItem && out.work_items.length > 1) out.status = "selection_required";
@@ -308,28 +309,43 @@ function render({ projectRoot, workItem, cacheDir, sessionId = "default", hook =
     },
   };
 }
-function isHookProjectDirectory(root, cwd) {
-  if (typeof cwd !== "string" || !path.isAbsolute(cwd)) return false;
-  const dir = fs.realpathSync(cwd);
+function checkHookDirectory(root, cwd) {
+  const reject = (code, action) => {
+    const location = typeof cwd === "string" ? JSON.stringify(cwd.slice(0, 4096)) : "<invalid>";
+    throw new Error(
+      "Hook project mismatch [" + code + "] root=" + JSON.stringify(root) +
+      " cwd=" + location + ". " + action + " Check with wfc doctor --mode claude --project-root <root>.",
+    );
+  };
+  if (typeof cwd !== "string" || !path.isAbsolute(cwd))
+    reject("WFC_CWD_INVALID", "Use an absolute working directory.");
+  let dir;
+  try {
+    dir = fs.realpathSync(cwd);
+    if (!fs.statSync(dir).isDirectory()) throw new Error();
+  } catch {
+    reject("WFC_CWD_UNAVAILABLE", "Return to an accessible project directory.");
+  }
   const relative = path.relative(root, dir);
-  if (!relative) return true;
+  if (!relative) return;
   if (path.isAbsolute(relative) || relative === ".." || relative.startsWith(".." + path.sep))
-    return false;
-  if (!fs.statSync(dir).isDirectory()) return false;
+    reject("WFC_CWD_OUTSIDE", "Return to the launch project or start a session in the target project.");
 
   // Compact can run below the launch directory. Never switch context roots
   // or cross a nested repository, linked worktree or separate installation.
   let current = root;
   for (const part of relative.split(path.sep)) {
     current = path.join(current, part);
-    if (fs.lstatSync(path.join(current, ".git"), { throwIfNoEntry: false }))
-      return false;
+    const marker = fs.lstatSync(path.join(current, ".git"), { throwIfNoEntry: false });
+    if (marker)
+      reject(marker.isFile() ? "WFC_CWD_WORKTREE" : "WFC_CWD_REPOSITORY",
+        "Start a separate session at the nested checkout root.");
     for (const harness of [".claude", ".codex"]) {
       const manifest = contained(current, harness + "/code-factory/install.json");
-      if (fs.existsSync(manifest)) return false;
+      if (fs.existsSync(manifest))
+        reject("WFC_CWD_INSTALLATION", "Open the nested project in its own session.");
     }
   }
-  return true;
 }
 function main() {
   const args = {};
@@ -339,16 +355,17 @@ function main() {
       !["--project-root", "--work-item", "--event", "--hook"].includes(key) ||
       args[key] !== undefined
     )
-      throw new Error("Unknown or repeated context option");
+      throw new Error("[WFC_OPTION_INVALID] Unknown or repeated context option");
     args[key] = key === "--hook" ? true : process.argv[++i];
-    if (args[key] === undefined) throw new Error("Missing option value");
+    if (args[key] === undefined) throw new Error("[WFC_OPTION_MISSING] Missing option value");
   }
   const root = fs.realpathSync(args["--project-root"] || process.cwd());
   const installed =
     path.basename(__dirname) === "code-factory" &&
     [".codex", ".claude"].includes(path.basename(path.dirname(__dirname)));
   if (installed && fs.realpathSync(path.resolve(__dirname, "../..")) !== root)
-    throw new Error("Installed helper cannot read a different project root");
+    throw new Error("Installed helper cannot read a different project root [WFC_ROOT_MISMATCH] " +
+      "root=" + JSON.stringify(root) + ". Check CLAUDE_PROJECT_DIR and the installed helper path.");
   let sessionId = "default";
   if (args["--hook"]) {
     const buf = Buffer.alloc(65537);
@@ -359,11 +376,16 @@ function main() {
       (n = fs.readSync(0, buf, length, buf.length - length, null)) > 0
     )
       length += n;
-    if (length > 65536) throw new Error("Oversized hook input");
+    if (length > 65536) throw new Error("Oversized hook input [WFC_HOOK_INPUT_LIMIT] Keep input within 65536 bytes.");
     if (length) {
-      const input = JSON.parse(buf.subarray(0, length).toString("utf8"));
-      if (input.cwd && !isHookProjectDirectory(root, input.cwd))
-        throw new Error("Hook project mismatch");
+      let input;
+      try {
+        input = JSON.parse(buf.subarray(0, length).toString("utf8"));
+        if (!input || typeof input !== "object" || Array.isArray(input)) throw new Error();
+      } catch {
+        throw new Error("Invalid hook input [WFC_HOOK_INPUT_INVALID] Supply a JSON object.");
+      }
+      if (Object.hasOwn(input, "cwd")) checkHookDirectory(root, input.cwd);
       if (
         typeof input.session_id === "string" &&
         input.session_id.length <= 1024
@@ -373,7 +395,7 @@ function main() {
   }
   const event = args["--event"] || "start";
   if (!["start", "checkpoint"].includes(event))
-    throw new Error("Unsupported context event");
+    throw new Error("[WFC_EVENT_INVALID] Unsupported context event");
   const cacheDir = installed ? __dirname : null;
   const result = render({
     projectRoot: root,
@@ -384,7 +406,7 @@ function main() {
   });
   if (event === "checkpoint") {
     if (!cacheDir)
-      throw new Error("Checkpoint requires installed project helper");
+      throw new Error("[WFC_CHECKPOINT_UNINSTALLED] Checkpoint requires installed project helper");
     const dest = contained(root, result.cacheRelative);
     const tmp = dest + "." + crypto.randomUUID();
     try {
@@ -404,7 +426,10 @@ if (require.main === module) {
   try {
     main();
   } catch (e) {
-    console.error("Code Factory context unavailable: " + e.message);
+    const message = /\[WFC_[A-Z_]+\]/.test(e.message) ? e.message :
+      "[WFC_CONTEXT_UNAVAILABLE] " + (e.code || "Unexpected context error") +
+      ". Check managed files and permissions with wfc doctor.";
+    console.error("Code Factory context unavailable: " + message);
     process.exitCode = 1;
   }
 }

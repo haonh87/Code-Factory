@@ -4,11 +4,13 @@ language: vi
 
 # workflow-bundle
 
+> **Ứng viên v2.11.3** — Chạy `wfc doctor` để kiểm tra phiên bản, Node.js, tệp do Code Factory quản lý và hook Claude. Lệnh chỉ đọc dữ liệu. Các lệnh cài đặt bên dưới vẫn dùng bản đã phát hành v2.11.2.
+
 > **v2.11.2** — Claude có thể nén phiên từ thư mục con trong cùng dự án. Hãy cập nhật cả CLI và hook của từng dự án. [Chi tiết và hướng dẫn nâng cấp](https://github.com/haonh87/Code-Factory/releases/tag/v2.11.2)
 
 > Tiếng Anh / English: README.md
 
-`workflow-bundle` là package CLI của `v2.11.2`. Package cài workflow bundle cho Codex hoặc Claude Code, định tuyến request vào governance lane phù hợp, scaffold hoặc validate delivery workflow, hỗ trợ human approval bundle có transaction journal và cung cấp workflow-state disposition chính xác. Gate nào áp dụng vẫn phải có đúng human reviewer có thẩm quyền và một trusted receipt độc lập. Maintainer đã yêu cầu phát hành; kết quả publication được ghi trong release record.
+`workflow-bundle` là package CLI của `v2.11.3`. Package cài workflow bundle cho Codex hoặc Claude Code, định tuyến request vào governance lane phù hợp, scaffold hoặc validate delivery workflow, hỗ trợ human approval bundle có transaction journal và cung cấp workflow-state disposition chính xác. Gate nào áp dụng vẫn phải có đúng human reviewer có thẩm quyền và một trusted receipt độc lập. Maintainer đã yêu cầu phát hành; kết quả publication được ghi trong release record.
 
 Quickstart chi tiết: [`docs/workflow-bundle-quickstart.md`](../../docs/workflow-bundle-quickstart.md)
 
@@ -343,3 +345,15 @@ Claude nhận briefing qua `hookSpecificOutput.additionalContext`; giới hạn 
 ## Briefing có giới hạn trong v2.11.1
 
 Claude giữ thông tin công việc và đường dẫn bàn giao trong giới hạn 10.000 đơn vị UTF-16 và 16 KiB cho JSON. Khi cần, hook lược bỏ phần tùy chọn trước khi tạo JSON.
+
+## Kiểm tra cài đặt và hook
+
+```sh
+wfc doctor
+wfc doctor --mode claude --project-root "$PWD" --json
+wfc doctor --mode codex --runtime-home "$HOME/.codex"
+```
+
+Lệnh tìm dự án từ thư mục hiện tại và dừng ở ranh giới Git hoặc bản cài gần nhất. Dùng `--project-root` để chọn thư mục gốc cụ thể. Khi có cả hai công cụ, lệnh kiểm tra cả hai. Dùng `--mode` để nhận một đối tượng JSON duy nhất. Lệnh trả mã 0 khi đạt, 1 khi phát hiện sự cố và 2 khi đầu vào không hợp lệ.
+
+Lệnh đối chiếu phiên bản CLI, bản cài toàn cục và dự án, kiểm tra khối hướng dẫn, checksum tệp được quản lý, cấu hình ba hook Claude và Node trên PATH hiện tại. Lệnh không chạy hook hoặc tự sửa tệp. Nếu nghi ngờ khác biệt môi trường, chạy lại từ môi trường khởi động Claude. Đọc mã lỗi trước khi cập nhật và sao lưu thay đổi riêng.

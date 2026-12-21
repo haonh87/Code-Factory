@@ -4,6 +4,8 @@ language: en
 
 # Publish Surface
 
+> **v2.11.3 candidate** — Run `wfc doctor` for a read-only check of versions, Node.js, managed files and Claude hooks. Installation examples below use the published v2.11.2 release.
+
 > **v2.11.2** — Claude can compact a session from a subdirectory of the same project. Update both the CLI and each project’s hooks. [Upgrade and rollback instructions](https://github.com/haonh87/Code-Factory/releases/tag/v2.11.2)
 
 Rollback baselines: immutable v2.11.1 and the retained v2.10.2/48 artifact.

@@ -11,7 +11,7 @@ const { execFileSync } = require("child_process");
 const repoRoot = path.resolve(__dirname, "..", "..", "..");
 const packageRoot = path.join(repoRoot, "packages", "workflow-bundle");
 const guardrailsPath = path.join(repoRoot, ".github", "workflows", "workflow-guardrails.yml");
-const expectedVersion = "2.11.2";
+const expectedVersion = "2.11.3";
 const expectedSkillCount = 48;
 
 function assert(condition, message) {
@@ -93,6 +93,42 @@ function runSourcePreflight() {
   console.log(`OK: pre-candidate source contract passed for v${expectedVersion}/${expectedSkillCount}; no tarball was created`);
 }
 
+function verifyInstalledLifecycle(wfcBin, tempRoot) {
+  const home = path.join(tempRoot, "doctor-home");
+  const project = path.join(tempRoot, "doctor project");
+  const child = path.join(project, "nested");
+  fs.mkdirSync(child, { recursive: true });
+  const options = ["--mode", "claude", "--runtime-home", home];
+  const cli = (...args) => execFileSync(process.execPath, [wfcBin, ...args, ...options],
+    { cwd: child, encoding: "utf8", timeout: 30000 });
+  cli("install", "--scope", "both", "--project-root", project, "--skill", "codex-workflow-chain");
+  const report = JSON.parse(cli("doctor", "--json"));
+  assert(report.status === "ok" && report.versions.project === expectedVersion, "installed doctor failed");
+  const helper = path.join(project, ".claude/code-factory/context.cjs");
+  const hook = (event, source) => execFileSync(process.execPath, [
+    helper, "--project-root", project, "--hook", "--event", event === "SessionStart" ? "start" : "checkpoint",
+  ], {
+    cwd: child, encoding: "utf8", timeout: 10000,
+    input: JSON.stringify({ session_id: "ci", cwd: child, hook_event_name: event, source }),
+  });
+  for (const source of ["startup", "resume", "compact", "clear"]) {
+    if (source === "compact") assert(hook("PreCompact") === "", "PreCompact must stay silent");
+    const out = JSON.parse(hook("SessionStart", source)).hookSpecificOutput;
+    const brief = JSON.parse(out.additionalContext);
+    assert(out.hookEventName === "SessionStart" && brief.project_root === fs.realpathSync(project), source);
+    if (source === "compact") assert(brief.cache.status === "fresh", "compact missed the checkpoint");
+  }
+  assert(hook("SessionEnd") === "", "SessionEnd must stay silent");
+  fs.writeFileSync(path.join(child, ".git"), "gitdir: ../.git/worktrees/other\n");
+  const refused = require("child_process").spawnSync(process.execPath, [helper, "--project-root", project, "--hook"], {
+    cwd: child, encoding: "utf8", timeout: 10000,
+    input: JSON.stringify({ cwd: child, hook_event_name: "SessionStart", source: "compact" }),
+  });
+  assert(refused.status === 1 && !refused.stdout && refused.stderr.includes("WFC_CWD_WORKTREE"),
+    "installed helper must refuse a separate worktree without disclosing context");
+  console.log("  PASS: installed doctor, four start sources, checkpoints and worktree isolation");
+}
+
 function runExactArtifactSmoke(tarballPath, expectedDigest) {
   assert(path.isAbsolute(tarballPath), "WORKFLOW_BUNDLE_CANDIDATE_TARBALL must be an absolute path");
   assert(fs.existsSync(tarballPath), `candidate tarball missing: ${tarballPath}`);
@@ -129,6 +165,7 @@ function runExactArtifactSmoke(tarballPath, expectedDigest) {
       stdio: ["ignore", "pipe", "pipe"]
     }).trim();
     assert(versionOutput === expectedVersion, `wfc version from installed tarball must be ${expectedVersion}, got ${versionOutput}`);
+    verifyInstalledLifecycle(wfcBin, tempRoot);
 
     const { runHardenedUpdateMatrix } = require(path.join(installedPackageRoot, "scripts", "run-workflow-bundle-smoke.js"));
     const results = runHardenedUpdateMatrix({

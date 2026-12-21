@@ -4,11 +4,13 @@ language: en
 
 # workflow-bundle
 
+> **v2.11.3 candidate** — Run `wfc doctor` for a read-only check of versions, Node.js, managed files and Claude hooks. Installation examples below use the published v2.11.2 release.
+
 > **v2.11.2** — Claude can compact a session from a subdirectory of the same project. Update both the CLI and each project’s hooks. [Upgrade and rollback instructions](https://github.com/haonh87/Code-Factory/releases/tag/v2.11.2)
 
 > Vietnamese: README.vi.md
 
-`workflow-bundle` is the CLI package for `v2.11.2`. It installs the workflow bundle for Codex or Claude Code, routes requests into an applicable governance lane, scaffolds or validates delivery workflows, supports journaled human approval bundles, and provides exact workflow-state disposition. Applicable gates still require their authorized human reviewers and independent trusted receipts. See the v2.11.2 release record for verification details.
+`workflow-bundle` is the CLI package for `v2.11.3`. It installs the workflow bundle for Codex or Claude Code, routes requests into an applicable governance lane, scaffolds or validates delivery workflows, supports journaled human approval bundles, and provides exact workflow-state disposition. Applicable gates still require their authorized human reviewers and independent trusted receipts. See the v2.11.2 release record for verification details.
 
 Detailed quickstart: [`docs/workflow-bundle-quickstart.md`](../../docs/workflow-bundle-quickstart.md)
 
@@ -441,3 +443,15 @@ The synthetic regression is
 from the repository root. It calls both public validators, checks contained
 positive controls, spies on denied content reads and filesystem writes, and
 compares fixture trees before and after validation.
+
+## Installation and hook diagnostics
+
+```sh
+wfc doctor
+wfc doctor --mode claude --project-root "$PWD" --json
+wfc doctor --mode codex --runtime-home "$HOME/.codex"
+```
+
+The command searches upward to the nearest managed installation or Git boundary. Use `--project-root` for a specific root. It checks both modes if both are present. Select `--mode` for a single JSON object. Exit 0 means healthy, 1 indicates findings and 2 indicates invalid input.
+
+Checks compare CLI, global and project versions, instruction blocks, managed policy and helper checksums, Claude hook settings and Node on the current PATH. The command never runs hooks or repairs files. Repeat it in the Claude launch environment if PATH differs. Inspect the reported action and back up local edits before updating.
