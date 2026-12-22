@@ -4,15 +4,15 @@ language: en
 
 # AI Agent Ops
 
-> **v2.11.3 candidate** — Run `wfc doctor` for a read-only check of versions, Node.js, managed files and Claude hooks. Installation examples below use the published v2.11.2 release.
+> **v2.11.4** — Run `wfc doctor` to check project hooks. With a matching manifest, `wfc repair --mode claude --project-root .` restores a missing helper. Update each existing project to activate the new hook commands.
 
 > **v2.11.2** — Claude can compact a session from a subdirectory of the same project. Update both the CLI and each project’s hooks. [Upgrade and rollback instructions](https://github.com/haonh87/Code-Factory/releases/tag/v2.11.2)
 
 > Vietnamese: README.vi.md
 
-This repository stores the policy, workflow, skills, and adapters for AI agent tasks. The patch version is [`workflow-bundle v2.11.2`](https://github.com/haonh87/Code-Factory/releases/tag/v2.11.2): an installable workflow bundle for Codex and Claude Code with adaptive request routing, applicable-only roles and gates, journaled approval bundles, privacy-bounded local telemetry, exact ID-based state disposition and terminal archive guards. Human authority is unchanged: every applicable gate still needs its authorized reviewer and independent trusted receipt. This release includes native instructions, project context and durable handoff recovery, harness integration, and Vietnamese user communication by default. Publication status and verification are recorded in the versioned release record.
+This repository stores the policy, workflow, skills, and adapters for AI agent tasks. The patch version is [`workflow-bundle v2.11.4`](https://github.com/haonh87/Code-Factory/releases/tag/v2.11.4): an installable workflow bundle for Codex and Claude Code with adaptive request routing, applicable-only roles and gates, journaled approval bundles, privacy-bounded local telemetry, exact ID-based state disposition and terminal archive guards. Human authority is unchanged: every applicable gate still needs its authorized reviewer and independent trusted receipt. This release includes native instructions, project context and durable handoff recovery, harness integration, and Vietnamese user communication by default. Publication status and verification are recorded in the versioned release record.
 
-The release artifact is `workflow-bundle-2.11.2.tgz` with `SHA256SUMS` on GitHub Releases. Verify its checksum before installation. The immutable `v2.10.2/48` release is the workflow-package rollback baseline. See [the release record](docs/releases/workflow-bundle-v2.11.2.md) for the publication outcome and verification.
+The release artifact is `workflow-bundle-2.11.4.tgz` with `SHA256SUMS` on GitHub Releases. Verify its checksum before installation. The immutable `v2.10.2/48` release is the workflow-package rollback baseline. See [the release record](docs/releases/workflow-bundle-v2.11.4.md) for the publication outcome and verification.
 
 > Looking for the community-facing English overview? See [`docs/release/community-pack-readme.md`](docs/release/community-pack-readme.md) (Vietnamese: [`docs/release/community-pack-readme.vi.md`](docs/release/community-pack-readme.vi.md)).
 
@@ -26,7 +26,7 @@ The release artifact is `workflow-bundle-2.11.2.tgz` with `SHA256SUMS` on GitHub
 
 ## Start Here
 
-If you are approaching the repo for the first time and want to use the `v2.11.2` release:
+If you are approaching the repo for the first time and want to use the `v2.11.4` release:
 
 1. [`docs/publish-surface.md`](docs/publish-surface.md)
 2. [`docs/workflow-docs-map.md`](docs/workflow-docs-map.md)
@@ -44,7 +44,7 @@ The documents below are maintainer or historical context and should not be used 
 
 ## Quick Workflow Commands
 
-The public command surface of `v2.11.2` uses `wfc`.
+The public command surface of `v2.11.4` uses `wfc`.
 
 Install and manage the workflow bundle:
 
@@ -109,7 +109,7 @@ Notes:
 - The first approval in a trusted approval root creates an approver keypair and requires the human to enter an approval passphrase directly in that TTY.
 - The implementation path is locked at the filesystem level until the work item reaches `ACTIVE` at `s07` and is granted a `write-root`.
 - `work-items/` is the canonical artifact root for the repo's workflow artifacts.
-- The approval model of `v2.11.2` is `agent proposes, human approves`; `ACTIVE` opens only when the approval gate, trusted signed receipts, and the required step-gate evidence are present.
+- The approval model of `v2.11.4` is `agent proposes, human approves`; `ACTIVE` opens only when the approval gate, trusted signed receipts, and the required step-gate evidence are present.
 
 ## Adaptive Governance Contract
 
@@ -132,7 +132,7 @@ Notes:
 ### By Purpose
 
 - Public docs for newcomers to the workflow: [`docs/workflow-docs-map.md`](docs/workflow-docs-map.md)
-- Public publish surface for `v2.11.2`: [`docs/publish-surface.md`](docs/publish-surface.md)
+- Public publish surface for `v2.11.4`: [`docs/publish-surface.md`](docs/publish-surface.md)
 - Quickstart for `wfc`: [`docs/workflow-bundle-quickstart.md`](docs/workflow-bundle-quickstart.md)
 - Package README for installation or publishing: [`packages/workflow-bundle/README.md`](packages/workflow-bundle/README.md)
 
@@ -325,7 +325,7 @@ Notes:
 Once the package is published, install directly:
 
 ```bash
-npm install -g /absolute/path/to/workflow-bundle-2.11.2.tgz
+npm install -g /absolute/path/to/workflow-bundle-2.11.4.tgz
 wfc install --mode codex --scope global
 ```
 
@@ -477,7 +477,7 @@ Codex and Claude retain 48 skills, including the five maintenance skills and
 `diagram-design-presentation-adapter` from earlier releases, plus CF-023 validation.
 SEC-01 and SEC-02 remain in tagged source; direct installers and MCP servers are
 outside the workflow tarball. Optional PNG dependencies are provisioned separately.
-For the current release checksum, verification, limits and rollback, see the [v2.11.2 release record](docs/releases/workflow-bundle-v2.11.2.md).
+For the current release checksum, verification, limits and rollback, see the [v2.11.4 release record](docs/releases/workflow-bundle-v2.11.4.md).
 npm registry publication is separate.
 
 ## SessionStart behavior inherited from 2.10.1

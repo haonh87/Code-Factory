@@ -4,7 +4,7 @@ language: en
 
 # Workflow Docs Map
 
-> **v2.11.3 candidate** — Run `wfc doctor` for a read-only check of versions, Node.js, managed files and Claude hooks. Installation examples below use the published v2.11.2 release.
+> **v2.11.4** — Run `wfc doctor` to check project hooks. With a matching manifest, `wfc repair --mode claude --project-root .` restores a missing helper. Update each existing project to activate the new hook commands.
 
 > **v2.11.2** — Claude can compact a session from a subdirectory of the same project. Update both the CLI and each project’s hooks. [Upgrade and rollback instructions](https://github.com/haonh87/Code-Factory/releases/tag/v2.11.2)
 
@@ -14,7 +14,7 @@ This document separates the public onboarding path of `workflow-bundle v2.10.2` 
 
 ## Public Onboarding Docs
 
-This is the set to read when reviewing the `v2.11.2` release.
+This is the set to read when reviewing the `v2.11.4` release.
 
 1. [`../README.md`](../README.md)
 2. [`publish-surface.md`](publish-surface.md)

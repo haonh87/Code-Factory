@@ -996,3 +996,56 @@ test("interrupted managed transaction restores existing bytes and removes partia
     false,
   );
 });
+
+test("Claude restores a missing helper and SessionEnd writes one quiet checkpoint", (t) => {
+  const { source, project, helper, invoke } = claudeInstalled(t);
+  const settings = path.join(project, ".claude/settings.json");
+  const before = fs.readFileSync(settings);
+  fs.unlinkSync(helper);
+  const exit = () => invoke(["--hook", "--event", "checkpoint"], { hook_event_name: "SessionEnd" });
+  assert.match(exit().stderr, /MODULE_NOT_FOUND/);
+  syncProjectPolicy({
+    globalAgentsSource: source, projectRoot: project, projectAgentsFileName: "CLAUDE.md",
+  });
+  assert.deepEqual(fs.readFileSync(settings), before);
+  const result = exit();
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(result.stdout + result.stderr, "");
+  const files = fs.readdirSync(path.dirname(helper)).filter((n) => /^session-.*\.json$/.test(n));
+  assert.equal(files.length, 1);
+  assert.equal(JSON.parse(fs.readFileSync(path.join(path.dirname(helper), files[0]))).session_id, "probe");
+});
+
+test("Claude settings copied without the installation reuse one exact hook per event", (t) => {
+  const { project, source } = fixture(t);
+  const { managedHook, hookEvents, rollback } = require("../scripts/workflow-project-context");
+  const file = path.join(project, ".claude/settings.json");
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  const custom = { hooks: [{ type: "command", command: "echo custom" }] };
+  const hooks = Object.fromEntries(hookEvents.map((event) => {
+    const group = managedHook(event);
+    return [event, [custom, { hooks: group.hooks, matcher: group.matcher }]];
+  }));
+  const original = JSON.stringify({ hooks, env: { KEEP: "yes" } });
+  fs.writeFileSync(file, original);
+  const run = () => syncProjectPolicy({
+    globalAgentsSource: source, projectRoot: project, projectAgentsFileName: "CLAUDE.md",
+  });
+  run();
+  run();
+  assert.deepEqual(JSON.parse(fs.readFileSync(file)), JSON.parse(original));
+  assert.ok(fs.existsSync(path.join(project, ".claude/code-factory/context.cjs")));
+  rollback(project, "claude");
+  assert.equal(fs.readFileSync(file, "utf8"), original);
+  for (const ambiguous of [
+    [managedHook("SessionEnd"), managedHook("SessionEnd")],
+    [{ ...managedHook("SessionEnd"), matcher: "custom" }],
+    [{ hooks: [...custom.hooks, ...managedHook("SessionEnd").hooks] }],
+  ]) {
+    const bytes = JSON.stringify({ hooks: { SessionEnd: ambiguous } });
+    fs.writeFileSync(file, bytes);
+    assert.throws(run, /hook conflict: SessionEnd/);
+    assert.equal(fs.readFileSync(file, "utf8"), bytes);
+    assert.equal(fs.existsSync(path.join(project, ".claude/code-factory/context.cjs")), false);
+  }
+});
