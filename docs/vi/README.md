@@ -4,7 +4,7 @@ language: vi
 
 # Code-Factory — Hướng dẫn onboarding (Tiếng Việt)
 
-> **Ứng viên v2.11.3** — Chạy `wfc doctor` để kiểm tra phiên bản, Node.js, tệp do Code Factory quản lý và hook Claude. Lệnh chỉ đọc dữ liệu. Các lệnh cài đặt bên dưới vẫn dùng bản đã phát hành v2.11.2.
+> **v2.11.4** — Dùng `wfc doctor` để kiểm tra hook. Khi manifest khớp, `wfc repair --mode claude --project-root .` khôi phục helper bị thiếu. Cập nhật từng dự án để kích hoạt lệnh hook mới.
 
 > **v2.11.2** — Claude có thể nén phiên từ thư mục con trong cùng dự án. Hãy cập nhật cả CLI và hook của từng dự án. [Chi tiết và hướng dẫn nâng cấp](https://github.com/haonh87/Code-Factory/releases/tag/v2.11.2)
 
@@ -17,9 +17,9 @@ language: vi
 ## Repo này là gì
 
 Code-Factory (repo "AI Agent Ops") lưu trữ **policy, workflow, skill và adapter** cho các tác vụ AI agent.
-Phiên bản vá là `workflow-bundle v2.11.2`: một workflow bundle cài được cho Codex và Claude Code,
+Phiên bản vá là `workflow-bundle v2.11.4`: một workflow bundle cài được cho Codex và Claude Code,
 cho phép agent chủ động đề xuất `work-item` và `change`, còn **human giữ quyền approve** ở các gate
-trước khi delivery tiếp tục. Xem [hồ sơ phát hành v2.11.2](../releases/workflow-bundle-v2.11.2.md)
+trước khi delivery tiếp tục. Xem [hồ sơ phát hành v2.11.4](../releases/workflow-bundle-v2.11.4.md)
 để kiểm tra artifact, checksum, giới hạn và rollback.
 
 Tagline cộng đồng: **"The Charter for Governed AI Delivery"**.

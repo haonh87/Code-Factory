@@ -74,6 +74,10 @@ const commandTable = {
     script: "workflow-bundle-cli.js",
     injectArgs: ["status"]
   },
+  repair: {
+    script: "workflow-repair.js",
+    discoverConfig: false
+  },
   doctor: {
     script: "workflow-doctor.js",
     discoverConfig: false
@@ -312,6 +316,7 @@ function printHelp() {
       "  install         Install the published workflow bundle into Codex or Claude Code home/project",
       "  update          Update installed workflow bundle from current package bundle",
       "  status          Show installed workflow bundle status",
+      "  repair          Restore a missing project helper from this verified package",
       "  doctor          Inspect local versions, Node, managed files and Claude hooks (read-only)",
       "  skills          List/add/remove managed workflow skills",
       "  materialize     Propose or scaffold a work item from a raw request",
@@ -328,7 +333,7 @@ function printHelp() {
       "  version bump    Bump bundle version across all files",
       "  help            Show this help",
       "",
-      "Public v2.11.3 Flow:",
+      "Public v2.11.4 Flow:",
       "  1. wfc install --mode codex --scope global",
       "  2. wfc init",
       "  3. choose one:",
@@ -373,6 +378,7 @@ function printHelp() {
       "  - wfc install --mode codex|claude --scope global|project|both",
       "  - wfc update --mode codex|claude",
       "  - wfc status --mode codex|claude",
+      "  - wfc repair --mode codex|claude --project-root PATH [--dry-run]",
       "  - wfc doctor [--mode codex|claude] [--project-root PATH] [--runtime-home PATH] [--json]",
       "  - wfc skills list|add|remove --mode codex|claude",
       "",

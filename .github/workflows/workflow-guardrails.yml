@@ -194,3 +194,50 @@ jobs:
         env:
           WORKFLOW_BUNDLE_CANDIDATE_TARBALL: ${{ steps.candidate.outputs.tarball }}
           WORKFLOW_BUNDLE_CANDIDATE_SHA256: ${{ steps.candidate.outputs.sha256 }}
+
+  # Export the Linux toolchain on Linux. The Windows runner needs neither a
+  # distribution download during import nor network access inside WSL.
+  wsl-rootfs:
+    name: Prepare WSL Node runtime
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Export official Node image as a WSL root filesystem
+        run: |
+          set -euo pipefail
+          container=$(docker create node:22-bookworm-slim)
+          docker export "$container" -o "$RUNNER_TEMP/wfc-rootfs.tar"
+          docker rm "$container"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: wfc-wsl-runtime
+          path: ${{ runner.temp }}/wfc-rootfs.tar
+          retention-days: 1
+
+  windows-hook-recovery:
+    name: Claude recovery on Windows and WSL
+    needs: wsl-rootfs
+    runs-on: windows-2022
+    timeout-minutes: 10
+    steps:
+      - name: Preserve packaged helper bytes
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - name: Exercise managed commands with the Windows shell
+        run: node --test packages/workflow-bundle/test/hook-recovery.test.js
+      - uses: actions/download-artifact@v7
+        with:
+          name: wfc-wsl-runtime
+          path: ${{ runner.temp }}
+      - name: Exercise commands in WSL on a mounted Windows drive
+        shell: pwsh
+        run: |
+          $destination = Join-Path $env:RUNNER_TEMP 'wfc-linux'
+          New-Item -ItemType Directory -Path $destination | Out-Null
+          wsl.exe --import WfcTest $destination "$env:RUNNER_TEMP\wfc-rootfs.tar" --version 1
+          if ($LASTEXITCODE -ne 0) { throw 'WSL import failed' }
+          wsl.exe -d WfcTest --exec /usr/bin/env PATH=/usr/local/bin:/usr/bin:/bin /usr/local/bin/node --test packages/workflow-bundle/test/hook-recovery.test.js
+          if ($LASTEXITCODE -ne 0) { throw 'WSL hook tests failed' }

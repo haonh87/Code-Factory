@@ -4,6 +4,7 @@ const os = require("os");
 const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
+const { isDeepStrictEqual } = require("node:util");
 const BEGIN = "<!-- code-factory:begin -->",
   END = "<!-- code-factory:end -->";
 const sha = (b) => crypto.createHash("sha256").update(b).digest("hex");
@@ -233,11 +234,31 @@ function initialContext(root) {
   );
 }
 const hookEvents = ["SessionStart", "PreCompact", "SessionEnd"];
-function managedHook(event) {
+function legacyHook(event) {
   const command =
     'node "${CLAUDE_PROJECT_DIR}/.claude/code-factory/context.cjs" --project-root "${CLAUDE_PROJECT_DIR}" --hook --event ' +
     (event === "SessionStart" ? "start" : "checkpoint");
   return { matcher: "", hooks: [{ type: "command", command, timeout: 10 }] };
+}
+function managedHook(event) {
+  // The helper may be absent before its own diagnostics can run. Keep project
+  // paths out of the shell and pass the original hook input and exit status on.
+  const operation = event === "SessionStart" ? "start" : "checkpoint";
+  const guard = [
+    "const fs=require('fs'),p=require('path'),r=process.env.CLAUDE_PROJECT_DIR",
+    "if(!r||!p.isAbsolute(r)){console.error('WFC_ROOT_MISSING: check CLAUDE_PROJECT_DIR');process.exit(1)}",
+    "const f=p.join(r,'.claude','code-factory','context.cjs')",
+    "if(!fs.existsSync(f)){console.error('WFC_HELPER_MISSING: run wfc repair --mode claude --project-root <project-root>');process.exit(0)}",
+    "const c=require('child_process').spawnSync(process.execPath,[f,'--project-root',r,'--hook','--event','" + operation + "'],{stdio:'inherit'})",
+    "process.exitCode=c.status??1",
+  ].join(";");
+  const command = 'node -e "' + guard + '"';
+  return { matcher: "", hooks: [{ type: "command", command, timeout: 10 }] };
+}
+function managedCommandCount(group, event) {
+  if (!Array.isArray(group?.hooks)) return 0;
+  const commands = [managedHook(event), legacyHook(event)].map((g) => g.hooks[0].command);
+  return group.hooks.filter((h) => commands.includes(h?.command)).length;
 }
 function install({
   root,
@@ -366,15 +387,19 @@ function install({
         const hook = managedHook(event);
         let found = 0;
         settings.hooks[event] = list.map((x) => {
-          if (prior && JSON.stringify(x) === JSON.stringify(prior)) {
+          // A checkout can contain settings.json without the local install manifest.
+          if (isDeepStrictEqual(x, prior || hook) ||
+              (!prior && isDeepStrictEqual(x, legacyHook(event)))) {
             found++;
             return hook;
           }
+          if (managedCommandCount(x, event))
+            throw new Error("Managed hook conflict: " + event);
           return x;
         });
-        if (prior && found !== 1)
+        if (found > 1 || (prior && !found))
           throw new Error("Managed hook conflict: " + event);
-        if (!prior) settings.hooks[event].push(hook);
+        if (!found) settings.hooks[event].push(hook);
         installedHooks[event] = hook;
       }
       plan(rel, JSON.stringify(settings, null, 2) + "\n", "settings");
@@ -552,7 +577,7 @@ function rollback(root, mode, global = false) {
   transact(root, staged, dir + "/install.lock");
   return { restored: true, project_root: root };
 }
-module.exports = { install, rollback, safe, read, blockOf, initialContext, hookEvents, managedHook };
+module.exports = { install, rollback, safe, read, blockOf, initialContext, hookEvents, managedHook, managedCommandCount };
 function diagnose(root, mode) {
   const result = {
     project_root: path.resolve(root),

@@ -7,7 +7,7 @@ const { createHash } = require("node:crypto");
 const { isDeepStrictEqual } = require("node:util");
 const { parseCliArgs } = require("./workflow-validator-utils");
 const { resolveRuntimeHome } = require("./workflow-bundle-utils");
-const { read, safe, blockOf, hookEvents, managedHook } = require("./workflow-project-context");
+const { read, safe, blockOf, hookEvents, managedHook, managedCommandCount } = require("./workflow-project-context");
 const { version } = require("../package.json");
 
 const usage = "wfc doctor [--mode claude|codex] [--project-root PATH] [--runtime-home PATH] [--json]";
@@ -17,7 +17,11 @@ const modes = ["claude", "codex"];
 function installedModes(root) {
   return modes.filter((mode) => {
     try {
-      return fs.existsSync(safe(root, "." + mode + "/code-factory/install.json"));
+      if (fs.existsSync(safe(root, "." + mode + "/code-factory"))) return true;
+      if (mode !== "claude") return false;
+      const settings = JSON.parse(read(root, ".claude/settings.json") || "{}");
+      return hookEvents.some((event) => Array.isArray(settings?.hooks?.[event]) &&
+        settings.hooks[event].some((group) => managedCommandCount(group, event)));
     } catch {
       return true; // Stop here and diagnose the unsafe path, never fall through to a parent.
     }
@@ -74,6 +78,7 @@ function inspect(mode, root, args) {
   } catch {
     fail("WFC_REGISTRY_INVALID", "Unreadable installation registry.", review);
   }
+  let projectManifest;
   for (const scope of ["global", "project"]) {
     const global = scope === "global";
     const base = global ? home : root;
@@ -98,6 +103,7 @@ function inspect(mode, root, args) {
       fail(code + "_INVALID", "Invalid or unreadable " + scope + " manifest.", review);
       continue;
     }
+    if (!global) projectManifest = manifest;
     versions[scope] = manifest.bundle_version;
     if (manifest.bundle_version !== version)
       fail(code + "_VERSION", "CLI and " + scope + " versions differ.", "Align the CLI with the latest installed version. " + retry);
@@ -116,20 +122,36 @@ function inspect(mode, root, args) {
       const key = file === "context.cjs" ? "WFC_HELPER" : code + "_POLICY";
       try {
         const bytes = read(base, rel);
-        if (!bytes) fail(key + "_MISSING", "Missing " + scope + " " + file, retry);
+        if (!bytes) fail(key + "_MISSING", "Missing " + scope + " " + file,
+          key === "WFC_HELPER" && manifest.bundle_version === version
+            ? "Run wfc repair --mode " + mode + " --project-root <project-root>." : retry);
         else if (sha(bytes) !== manifest.files[rel]?.installed_sha256)
           fail(key + "_MODIFIED", "Changed " + scope + " " + file, review);
       } catch {
         fail(key + "_INVALID", "Unsafe or unreadable " + scope + " " + file, review);
       }
     }
-    if (global || mode !== "claude") continue;
+  }
+  // Missing manifests must not hide orphaned settings or missing helpers.
+  if (!projectManifest) {
+    try {
+      if (!read(root, "." + mode + "/code-factory/context.cjs"))
+        fail("WFC_HELPER_MISSING", "Missing project context.cjs.", "Review the missing or invalid manifest before installation.");
+    } catch {
+      fail("WFC_HELPER_INVALID", "Unsafe or unreadable project helper.", review);
+    }
+  }
+  if (mode === "claude") {
     try {
       const settings = JSON.parse(read(root, ".claude/settings.json") || "{}");
       const broken = hookEvents.filter((event) => {
         const expected = managedHook(event);
         const groups = settings.hooks?.[event];
-        return !isDeepStrictEqual(manifest.hooks?.[event], expected) ||
+        const count = Array.isArray(groups)
+          ? groups.reduce((n, group) => n + managedCommandCount(group, event), 0) : 0;
+        if (count > 1) fail("WFC_HOOK_DUPLICATE", "Duplicate " + event + " commands.",
+          "Review the managed groups in .claude/settings.json before reinstalling.");
+        return count !== 1 || !isDeepStrictEqual(projectManifest?.hooks?.[event], expected) ||
           !Array.isArray(groups) || groups.filter((group) => isDeepStrictEqual(group, expected)).length !== 1;
       });
       if (settings.disableAllHooks === true)

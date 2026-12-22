@@ -11,7 +11,7 @@ const { execFileSync } = require("child_process");
 const repoRoot = path.resolve(__dirname, "..", "..", "..");
 const packageRoot = path.join(repoRoot, "packages", "workflow-bundle");
 const guardrailsPath = path.join(repoRoot, ".github", "workflows", "workflow-guardrails.yml");
-const expectedVersion = "2.11.3";
+const expectedVersion = "2.11.4";
 const expectedSkillCount = 48;
 
 function assert(condition, message) {
@@ -166,6 +166,10 @@ function runExactArtifactSmoke(tarballPath, expectedDigest) {
     }).trim();
     assert(versionOutput === expectedVersion, `wfc version from installed tarball must be ${expectedVersion}, got ${versionOutput}`);
     verifyInstalledLifecycle(wfcBin, tempRoot);
+    execFileSync(process.execPath, [path.join(__dirname, "hook-recovery.test.js")], {
+      cwd: tempRoot, stdio: "inherit",
+      env: { ...process.env, WFC_TEST_BUNDLE: installedPackageRoot },
+    });
 
     const { runHardenedUpdateMatrix } = require(path.join(installedPackageRoot, "scripts", "run-workflow-bundle-smoke.js"));
     const results = runHardenedUpdateMatrix({
