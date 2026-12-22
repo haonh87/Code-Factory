@@ -316,6 +316,8 @@ function printHelp() {
       "  install         Install the published workflow bundle into Codex or Claude Code home/project",
       "  update          Update installed workflow bundle from current package bundle",
       "  status          Show installed workflow bundle status",
+      "  backup          Snapshot registered installations before a change",
+      "  rollback        Restore a recorded backup by ID after checking for edits",
       "  repair          Restore a missing project helper from this verified package",
       "  doctor          Inspect local versions, Node, managed files and Claude hooks (read-only)",
       "  skills          List/add/remove managed workflow skills",
@@ -333,7 +335,7 @@ function printHelp() {
       "  version bump    Bump bundle version across all files",
       "  help            Show this help",
       "",
-      "Public v2.11.4 Flow:",
+      "Public v2.12.0 Flow:",
       "  1. wfc install --mode codex --scope global",
       "  2. wfc init",
       "  3. choose one:",
@@ -378,6 +380,10 @@ function printHelp() {
       "  - wfc install --mode codex|claude --scope global|project|both",
       "  - wfc update --mode codex|claude",
       "  - wfc status --mode codex|claude",
+      "  - wfc doctor|status --all [--mode codex|claude] [--json]",
+      "  - wfc update|repair --all [--mode codex|claude] [--dry-run] [--json]",
+      "  - wfc backup [--mode codex|claude] [--dry-run] [--json]",
+      "  - wfc rollback --id ID [--dry-run] [--json]",
       "  - wfc repair --mode codex|claude --project-root PATH [--dry-run]",
       "  - wfc doctor [--mode codex|claude] [--project-root PATH] [--runtime-home PATH] [--json]",
       "  - wfc skills list|add|remove --mode codex|claude",
@@ -438,6 +444,15 @@ function run() {
     return;
   }
 
+  // Route bulk operations before config discovery and interactive mode selection.
+  const bulk = ["backup", "rollback"].includes(resolved.name) ||
+    (["status", "doctor", "update", "repair"].includes(resolved.name) &&
+      resolved.args.some(a => /^--all(?:=|$)/.test(a) ||
+        (resolved.name === "update" && /^--dry-run(?:=|$)/.test(a))));
+  if (bulk) {
+    require("../scripts/workflow-central").main(resolved.name, resolved.args);
+    return;
+  }
   const command = commandTable[resolved.name];
   if (!command) {
     console.error(`ERROR: unknown command '${process.argv[2]}'. Use 'wfc help' for usage.`);

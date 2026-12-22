@@ -268,9 +268,10 @@ function install({
   entry,
   legacyEntry,
   preflight = false,
+  planOnly = false,
   historyCompanion,
 }) {
-  if (!preflight) fs.mkdirSync(root, { recursive: true });
+  if (!preflight && !planOnly) fs.mkdirSync(root, { recursive: true });
   root = fs.existsSync(root) ? fs.realpathSync(root) : path.resolve(root);
   const dir = (global ? "" : "." + mode + "/") + "code-factory",
     stateRel = dir + "/install.json";
@@ -505,6 +506,7 @@ function install({
   if (preflight)
     return { project_root: root, changes: changes.map((x) => x.rel) };
   const bundleVersion = require("../package.json").version;
+  if (planOnly && !changes.length && previous.bundle_version === bundleVersion) return [];
   if (!changes.length && previous.bundle_version === bundleVersion)
     return {
       project_root: root,
@@ -539,6 +541,7 @@ function install({
       mode: 0o600,
     },
   ];
+  if (planOnly) return staged;
   transact(root, staged, dir + "/install.lock");
   return {
     project_root: root,
@@ -577,7 +580,7 @@ function rollback(root, mode, global = false) {
   transact(root, staged, dir + "/install.lock");
   return { restored: true, project_root: root };
 }
-module.exports = { install, rollback, safe, read, blockOf, initialContext, hookEvents, managedHook, managedCommandCount };
+module.exports = { install, transact, rollback, safe, read, blockOf, initialContext, hookEvents, managedHook, managedCommandCount };
 function diagnose(root, mode) {
   const result = {
     project_root: path.resolve(root),

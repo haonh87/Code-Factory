@@ -13,7 +13,7 @@ const usage = "wfc repair --mode claude|codex --project-root PATH [--dry-run]";
 const expected = "997ac01dd9f34bff346f843aab81b07171b5e3c7e05b3330c254ab9e890c87ea";
 const sha = (bytes) => createHash("sha256").update(bytes).digest("hex");
 
-function restore(root, mode, dryRun) {
+function restore(root, mode, dryRun, planOnly = false) {
   const dir = "." + mode + "/code-factory/";
   const rel = dir + "context.cjs";
   const source = fs.readFileSync(path.join(__dirname, "workflow-session-context.js"));
@@ -30,9 +30,10 @@ function restore(root, mode, dryRun) {
     if (bytes && sha(bytes) !== expected) throw new Error("Refusing to overwrite a modified helper.");
     return bytes !== null;
   }
-  if (check()) return "Helper already matches";
+  if (check()) return planOnly ? [] : "Helper already matches";
   const lock = safe(root, dir + "install.lock");
   if (fs.existsSync(lock)) throw new Error("Installation locked. Check the current update.");
+  if (planOnly) return [{ rel, old: null, value: source, mode: 0o644 }];
   if (dryRun) return "Would restore " + rel;
   const fd = fs.openSync(lock, "wx", 0o600);
   try {
@@ -73,4 +74,5 @@ function main() {
     process.exitCode = 1;
   }
 }
-main();
+module.exports = { restore };
+if (require.main === module) main();

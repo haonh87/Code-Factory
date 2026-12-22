@@ -907,6 +907,8 @@ if (require.main === module) {
 }
 
 module.exports = {
+  getRuntimeContext,
+  assertUpdateVersions,
   applyInstallOrUpdate,
   applySkillsAction,
   prepareInteractiveInstallArgs,
