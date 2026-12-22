@@ -226,8 +226,10 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: "22"
+      - name: Prepare installed runtime for cross-platform registry tests
+        run: node packages/workflow-bundle/scripts/sync-workflow-bundle-runtime.js
       - name: Exercise managed commands with the Windows shell
-        run: node --test packages/workflow-bundle/test/hook-recovery.test.js
+        run: node --test packages/workflow-bundle/test/hook-recovery.test.js packages/workflow-bundle/test/central-management.test.js
       - uses: actions/download-artifact@v7
         with:
           name: wfc-wsl-runtime
@@ -239,5 +241,5 @@ jobs:
           New-Item -ItemType Directory -Path $destination | Out-Null
           wsl.exe --import WfcTest $destination "$env:RUNNER_TEMP\wfc-rootfs.tar" --version 1
           if ($LASTEXITCODE -ne 0) { throw 'WSL import failed' }
-          wsl.exe -d WfcTest --exec /usr/bin/env PATH=/usr/local/bin:/usr/bin:/bin /usr/local/bin/node --test packages/workflow-bundle/test/hook-recovery.test.js
+          wsl.exe -d WfcTest --exec /usr/bin/env PATH=/usr/local/bin:/usr/bin:/bin /usr/local/bin/node --test packages/workflow-bundle/test/hook-recovery.test.js packages/workflow-bundle/test/central-management.test.js
           if ($LASTEXITCODE -ne 0) { throw 'WSL hook tests failed' }

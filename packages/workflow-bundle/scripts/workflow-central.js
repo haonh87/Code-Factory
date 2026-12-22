@@ -1,0 +1,254 @@
+"use strict";
+
+const fs = require("node:fs");
+const path = require("node:path");
+const { parseArgs } = require("node:util");
+const { version } = require("../package.json");
+const { resolveRuntimeHome } = require("./workflow-bundle-utils");
+const { getRuntimeContext, assertUpdateVersions } = require("./workflow-bundle-cli");
+const { inspect } = require("./workflow-doctor");
+const { install, read, safe } = require("./workflow-project-context");
+const { restore } = require("./workflow-repair");
+const backup = require("./workflow-backup");
+
+const modes = ["codex", "claude"];
+const usage = [
+  "wfc doctor|status --all",
+  "wfc update|repair --all [--dry-run]",
+  "wfc backup [--dry-run]",
+  "wfc rollback --id ID [--dry-run]",
+  "Options: [--mode claude|codex] [--runtime-home DIR (requires --mode)] [--json]",
+].join("\n");
+
+function options(action, argv) {
+  const { values, tokens } = parseArgs({ args: argv, tokens: true, options: {
+    all: { type: "boolean" }, json: { type: "boolean" }, help: { type: "boolean" },
+    "dry-run": { type: "boolean" }, mode: { type: "string" },
+    "runtime-home": { type: "string" }, id: { type: "string" },
+  } });
+  if (values.help) return values;
+  if (new Set(tokens.map(t => t.name)).size !== tokens.length ||
+      ("mode" in values && !modes.includes(values.mode)) ||
+      ("runtime-home" in values && (!values.mode || !values["runtime-home"].trim())) ||
+      (!values.all && !["backup", "rollback"].includes(action)) ||
+      (values["dry-run"] && ["doctor", "status"].includes(action)) ||
+      (action === "rollback" ? values.all || !/^[a-f0-9]{64}$/.test(values.id || "") : "id" in values))
+    throw new Error(usage);
+  return values;
+}
+
+function physical(p) {
+  if (typeof p !== "string" || !path.isAbsolute(p) || !fs.statSync(p).isDirectory())
+    throw new Error("Expected an existing absolute directory");
+  const real = fs.realpathSync(p);
+  if (path.resolve(p) !== real || real === path.parse(real).root)
+    throw new Error("Refusing a linked or filesystem root");
+  return real;
+}
+
+function discover(args) {
+  const runtimes = [], reports = [];
+  for (const mode of args.mode ? [args.mode] : modes) {
+    const home = resolveRuntimeHome({ mode, explicitRuntimeHome: args["runtime-home"], repoRoot: path.resolve(__dirname, "..") });
+    const file = "." + mode + "-workflow-bundle.install-state.json";
+    try {
+      if (!args.mode && !fs.lstatSync(home, { throwIfNoEntry: false })) continue;
+      physical(home);
+      const bytes = read(home, file);
+      if (!bytes && !args.mode) continue;
+      if (!bytes) throw new Error("Missing registry");
+      const state = JSON.parse(bytes);
+      if (state?.runtime_mode !== mode || state.runtime_home !== home ||
+          !["global", "both", "project"].includes(state.install_scope) ||
+          !Array.isArray(state.project_targets) || !Array.isArray(state.managed_skills) ||
+          typeof state.installed_bundle_version !== "string")
+        throw new Error("Invalid registry or runtime identity");
+      const roots = new Set();
+      for (const target of state.project_targets) {
+        const root = target?.project_root;
+        try {
+          const canonical = physical(root);
+          if (canonical === home) throw new Error("Project overlaps runtime home");
+          roots.add(canonical);
+        } catch (error) {
+          reports.push({ mode, project_root: typeof root === "string" ? root : null, status: "error",
+            code: "WFC_ROOT_UNAVAILABLE", message: error.message });
+        }
+      }
+      if (!state.project_targets.length && state.install_scope !== "global")
+        throw new Error("Empty project registry");
+      runtimes.push({ mode, home, file, state, bytes, roots: [...roots].sort() });
+    } catch (error) {
+      reports.push({ mode, runtime_home: home, status: "error", code: "WFC_REGISTRY_INVALID",
+        message: error instanceof SyntaxError ? "Invalid registry JSON" : error.message });
+    }
+  }
+  if (!runtimes.length && !reports.length) throw new Error("No registered installations found");
+  return { runtimes, reports };
+}
+
+function report(action, runtime, root) {
+  const { mode, home, state } = runtime;
+  if (root) {
+    const result = inspect(mode, root, { "runtime-home": home });
+    if (action === "doctor") return result;
+    return { mode, project_root: root, status: result.status, versions: result.versions,
+      findings: result.checks.filter(c => c.action).map(c => c.code) };
+  }
+  const manifest = JSON.parse(read(home, "code-factory/install.json") || "null");
+  const ok = manifest?.global === true && manifest.mode === mode &&
+    manifest.bundle_version === version && state.installed_bundle_version === version &&
+    backup.digest(read(home, "code-factory/policy.md")) === manifest.files?.["code-factory/policy.md"]?.installed_sha256;
+  return { mode, runtime_home: home, status: ok ? "ok" : "error",
+    versions: { cli: version, global: manifest?.bundle_version, registry: state.installed_bundle_version } };
+}
+
+// Enumerate packaged files within registered skills. Extra local files are
+// deliberately outside the operation. Never replace a whole skill directory.
+function runtimeFiles(ctx, state) {
+  const paths = ctx.bundlePaths, files = new Map();
+  const names = state.managed_skills;
+  const manifest = path.basename(paths.managedSkillsManifestPath);
+  const list = read(ctx.runtimeHome, manifest)?.toString().trim().split(/\r?\n/).filter(Boolean);
+  if (!list || new Set(names).size !== names.length ||
+      JSON.stringify([...names].sort()) !== JSON.stringify(list.sort()))
+    throw new Error("Managed skill registry and manifest disagree");
+  files.set(manifest, null);
+  function walk(dir, prefix, excluded) {
+    for (const item of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (item.name === excluded) continue;
+      const source = path.join(dir, item.name);
+      const rel = prefix + "/" + item.name;
+      if (item.isDirectory()) walk(source, rel, excluded);
+      else if (item.isFile()) files.set(rel, fs.readFileSync(source));
+      else throw new Error("Invalid packaged file " + rel);
+    }
+  }
+  for (const name of names) {
+    const source = ctx.availableSkills.find(s => s.name === name);
+    if (!source || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(name)) throw new Error("Unknown registered skill");
+    walk(source.sourceDir, "skills/" + name);
+  }
+  if (paths.supportPoliciesSourceRoot && paths.supportPoliciesHome)
+    walk(paths.supportPoliciesSourceRoot, path.relative(ctx.runtimeHome, paths.supportPoliciesHome).split(path.sep).join("/"), paths.globalAgentsFileName);
+  return files;
+}
+
+function plan(runtime, action) {
+  const { home, mode, file, state, roots, bytes } = runtime;
+  const ctx = getRuntimeContext({ mode, "runtime-home": home, "repo-root": path.resolve(__dirname, "..") });
+  const policy = fs.readFileSync(ctx.bundlePaths.globalAgentsSource);
+  const globalInstalled = state.install_scope !== "project";
+  if (action === "update") assertUpdateVersions(ctx, state, roots);
+  const groups = [];
+  for (const root of [...roots, home]) {
+    const global = root === home;
+    if (global && action === "repair") continue;
+    const dir = global ? "code-factory/" : "." + mode + "/code-factory/";
+    const lock = dir + "install.lock";
+    if (fs.existsSync(safe(root, lock))) throw new Error("Installation locked at " + root);
+    const allowed = new Set();
+    let changes = [];
+    if (!global || globalInstalled) {
+      const rel = dir + "install.json";
+      const entry = ctx.bundlePaths.projectAgentsFileName;
+      for (const name of [entry, rel, dir + ".gitignore", dir + "policy.md"]) allowed.add(name);
+      if (global) allowed.add(ctx.bundlePaths.globalAgentsFileName);
+      else {
+        allowed.add(dir + "context.cjs");
+        if (mode === "claude") allowed.add(".claude/settings.json");
+      }
+      if (action !== "rollback") {
+        const record = JSON.parse(read(root, rel) || "null");
+        if (record?.mode !== mode || record.global !== global || record.schema_version !== 1)
+          throw new Error("Missing or invalid installation at " + root);
+        if (!global && record.history_companion)
+          allowed.add(mode === "claude" ? ".mcp.json" : ".codex/config.toml");
+        if (action === "update") {
+          if (!global && mode === "claude" && JSON.parse(read(root, ".claude/settings.json") || "{}").disableAllHooks === true)
+            throw new Error("Claude hooks disabled at " + root);
+          if (!global && !read(root, "project-context/project-context.md"))
+            throw new Error("Review missing project context at " + root);
+          changes = install({ root, mode, global, entry, policy, planOnly: true,
+            legacyEntry: global ? ctx.bundlePaths.globalAgentsFileName : undefined });
+        } else if (action === "repair") {
+          changes = restore(root, mode, true, true);
+          allowed.clear();
+          allowed.add(dir + "context.cjs");
+        }
+      } else if (!global) allowed.add(mode === "claude" ? ".mcp.json" : ".codex/config.toml");
+    }
+    if (global) {
+      allowed.add(file);
+      for (const [rel, src] of runtimeFiles(ctx, state)) {
+        allowed.add(rel);
+        if (action !== "update" || !src) continue;
+        const old = read(root, rel);
+        if (!old) changes.push({ rel, old, value: src, mode: 0o644 });
+        else if (!old.equals(src)) throw new Error("Review changed runtime file before update: " + rel);
+      }
+      if (action === "update" && state.installed_bundle_version !== version) {
+        const next = { ...state, installed_bundle_version: version, repo_root: ctx.repoRoot, updated_at: new Date().toISOString() };
+        changes.push({ rel: file, old: bytes, value: Buffer.from(JSON.stringify(next, null, 2) + "\n"), mode: 0o600 });
+      }
+    }
+    for (const change of changes) if (!allowed.has(change.rel)) throw new Error("Unexpected write " + change.rel);
+    groups.push({ root, mode, global, lock, allowed, changes });
+  }
+  return groups;
+}
+
+function execute(action, args) {
+  const { runtimes, reports } = discover(args);
+  const dry = !!args["dry-run"];
+  if (["doctor", "status"].includes(action)) {
+    for (const runtime of runtimes) {
+      for (const root of runtime.roots.length ? runtime.roots : runtime.state.install_scope === "global" ? [null] : []) {
+        try { reports.push(report(action, runtime, root)); }
+        catch { reports.push({ mode: runtime.mode, project_root: root, status: "error", code: "WFC_INSPECTION_FAILED" }); }
+      }
+    }
+    return { reports, failed: reports.filter(r => r.status !== "ok").length };
+  }
+  if (reports.length) return { reports, failed: reports.length };
+  const groups = [];
+  for (const runtime of runtimes) {
+    try { groups.push(...plan(runtime, action)); }
+    catch (error) {
+      throw new Error(runtime.mode + " preflight: " + (error instanceof SyntaxError ? "Invalid installation JSON" : error.message));
+    }
+  }
+  return backup.run(action, groups, dry, args.id);
+}
+
+function main(action, argv) {
+  let args;
+  try { args = options(action, argv); }
+  catch {
+    if (argv.includes("--json")) console.log(JSON.stringify({ status: "error", code: "WFC_INPUT", usage }));
+    else console.error(usage);
+    process.exitCode = 2;
+    return;
+  }
+  if (args.help) return console.log(usage);
+  let result;
+  try { result = execute(action, args); }
+  catch (error) { result = { failed: 1, message: error.message, backup_id: error.backupId, undo_id: error.undoId }; }
+  result.status = result.failed ? "error" : "ok";
+  if (args.json) console.log(JSON.stringify(result, null, 2));
+  else {
+    for (const r of result.reports || []) {
+      console.log(r.mode, r.status, JSON.stringify(r.project_root || r.runtime_home), JSON.stringify(r.versions || {}));
+      if (r.message) console.log(r.message);
+      for (const c of r.checks || []) if (c.action) console.log(c.code, c.message, c.action);
+    }
+    for (const c of result.changes || []) console.log(c.mode, c.operation, JSON.stringify(path.join(c.root, c.file)));
+    if (result.message) console.error(result.message);
+    if (result.undo_id) console.log("undo_id=" + result.undo_id);
+    if (result.backup_id) console.log("backup_id=" + result.backup_id);
+    console.log(action, result.status, args["dry-run"] ? "preview" : "", "targets=" + (result.reports?.length ?? result.targets ?? 0),
+      "changes=" + (result.changes?.length || 0), "failed=" + (result.failed || 0));
+  }
+  if (result.failed) process.exitCode = 1;
+}
+module.exports = { main };

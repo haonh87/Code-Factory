@@ -4,7 +4,7 @@ language: vi
 
 # Publish Surface
 
-> **v2.11.4** — Dùng `wfc doctor` để kiểm tra hook. Khi manifest khớp, `wfc repair --mode claude --project-root .` khôi phục helper bị thiếu. Cập nhật từng dự án để kích hoạt lệnh hook mới.
+> **v2.12.0** — Dùng `wfc doctor --all` để kiểm tra các dự án Codex và Claude đã đăng ký trên máy này. Xem trước bằng `wfc update --all --dry-run`. CLI tạo bản sao lưu riêng trước khi ghi và trả về mã để khôi phục.
 
 > **v2.11.2** — Claude có thể nén phiên từ thư mục con trong cùng dự án. Hãy cập nhật cả CLI và hook của từng dự án. [Chi tiết và hướng dẫn nâng cấp](https://github.com/haonh87/Code-Factory/releases/tag/v2.11.2)
 
@@ -12,16 +12,16 @@ Có thể khôi phục về v2.11.1 hoặc dùng gói v2.10.2/48 đã lưu.
 
 > Tiếng Anh / English: publish-surface.md
 
-Tài liệu này ghim bề mặt phát hành công khai dự kiến cho `workflow-bundle v2.11.4`.
+Tài liệu này ghim bề mặt phát hành công khai dự kiến cho `workflow-bundle v2.12.0`.
 
-CLI v2.11.4 hỗ trợ các thao tác sau.
+CLI v2.12.0 hỗ trợ các thao tác sau.
 - chẩn đoán bằng `wfc doctor` và khôi phục helper bị thiếu bằng `wfc repair`
 - khả năng cài vào Codex hoặc Claude Code bằng `wfc install|update|status|skills`
 - khả năng author workflow bằng `wfc init|scaffold|validate`
 - khả năng để agent chủ động đề xuất `work-item` và `change`
 - quyền phê duyệt tiếp tục thuộc về human ở từng gate trước khi delivery tiếp diễn
 
-`v2.0.0` vẫn là first public release. `v2.11.4` bổ sung lệnh khôi phục helper theo từng dự án. Update chủ động từ chối hạ version; dùng install với source rõ ràng khi muốn cài lại bản cũ. Các phiên bản trước:
+`v2.0.0` vẫn là first public release. `v2.12.0` bổ sung lệnh khôi phục helper theo từng dự án. Update chủ động từ chối hạ version; dùng install với source rõ ràng khi muốn cài lại bản cũ. Các phiên bản trước:
 
 - `v2.2.x` thêm harness adapter registry và hooks/instincts tooling nội bộ.
 - `v2.3.x` thêm English-first public surface, Vietnamese `*.vi.md`, `sdd_mode=light` và hai architecture-driver skill `sa`/`ta`.
@@ -36,8 +36,8 @@ Tất cả thay đổi trên đều additive; public promise bên dưới không
 
 ## Canonical Release Ref
 
-- Tag: `v2.11.4`
-- Kết quả publication và immutable tarball digest: `docs/releases/workflow-bundle-v2.11.4.md`
+- Tag: `v2.12.0`
+- Kết quả publication và immutable tarball digest: `docs/releases/workflow-bundle-v2.12.0.md`
 
 Chỉ publish artifact đã kiểm chứng theo chỉ thị phát hành của maintainer.
 
@@ -60,7 +60,7 @@ Chỉ publish artifact đã kiểm chứng theo chỉ thị phát hành của ma
 5. [`../skills/orchestration/codex-workflow-chain/references/workflow-overview-author-edition.md`](../skills/orchestration/codex-workflow-chain/references/workflow-overview-author-edition.md)
 6. [`../skills/orchestration/codex-workflow-chain/references/workflow-chain.md`](../skills/orchestration/codex-workflow-chain/references/workflow-chain.md)
 
-## Public Promise Of `v2.11.4`
+## Public Promise Of `v2.12.0`
 
 - Installable workflow bundle cho Codex và Claude Code qua `wfc install|update|status|skills`
 - Core authoring CLI qua `wfc init`, `wfc scaffold`, `wfc`, `wfc sdd|change|exec|plan`
@@ -83,7 +83,7 @@ Chỉ publish artifact đã kiểm chứng theo chỉ thị phát hành của ma
   - legacy config `workflow-contracts.config.json`
   - legacy state `.codex-workflow-pack.*`
 
-Hai lớp legacy trên hiện vẫn được giữ để migration êm hơn, nhưng không nên coi đó là core public story của `v2.11.4`.
+Hai lớp legacy trên hiện vẫn được giữ để migration êm hơn, nhưng không nên coi đó là core public story của `v2.12.0`.
 
 ## Tương Thích Và Hoàn Tác
 
@@ -115,7 +115,7 @@ Các file dưới đây là working assets cục bộ, không phải source-of-t
 
 ## Publish Rule
 
-- cho tới khi Release được phê duyệt, gọi `v2.11.4` là bản phát hành thay vì public release hiện tại
+- cho tới khi Release được phê duyệt, gọi `v2.12.0` là bản phát hành thay vì public release hiện tại
 - nếu nói về approval model, phải nêu rõ `agent proposes, human approves`
 - không dùng tài liệu internal hoặc memory-bank làm public onboarding path
 
@@ -128,7 +128,7 @@ không thực thi các lệnh được ghi. YAML và scaffold mặc định vẫ
 Giữ 48 skill cho mỗi runtime, năm skill bảo trì, presentation adapter và CF-023.
 SEC-01/SEC-02 nằm trong source Git; MCP và installer trực tiếp ngoài tarball workflow.
 Tải tarball cùng SHA256SUMS trên GitHub Release; npm registry là kênh riêng.
-Xem `docs/releases/workflow-bundle-v2.11.4.md` để biết bằng chứng và trạng thái phát hành.
+Xem `docs/releases/workflow-bundle-v2.12.0.md` để biết bằng chứng và trạng thái phát hành.
 Rollback dùng đúng gói 2.9.0/48 đã phát hành. Giữ nguyên artifact v1 và receipt đã ký.
 Không dùng installer cũ ghi đè instructions đã tùy chỉnh. Bản 2.8.0
 không hỗ trợ contract này. Không tự chuyển đổi hoặc ký lại artifact khi hạ cấp.

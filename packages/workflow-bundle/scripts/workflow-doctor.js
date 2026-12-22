@@ -189,7 +189,8 @@ function main() {
   }
   if (reports.some((r) => r.status === "error")) process.exitCode = 1;
 }
-try { main(); } catch {
+module.exports = { inspect };
+if (require.main === module) try { main(); } catch {
   const code = "WFC_DOCTOR_INPUT";
   const message = "Check the directory and arguments. " + usage;
   if (process.argv.includes("--json")) console.log(JSON.stringify({ status: "error", code, message }));
