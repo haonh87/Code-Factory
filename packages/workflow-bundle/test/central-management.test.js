@@ -222,3 +222,214 @@ test("a linked project or an unregistered backup target cannot redirect writes",
   f.invoke(1, "rollback", "--id", manual.backup_id);
   assert.ok(fs.existsSync(f.helper(1)));
 });
+
+test("backup list, verify and retention protect the newest write, manual copies and unrelated files", t => {
+  const f = setup(t);
+  const manual = f.invoke(0, "backup").backup_id;
+  const old = [];
+  for (let i = 0; i < 3; i++) {
+    fs.unlinkSync(f.helper(i % 2));
+    old.push(f.invoke(0, "repair", "--all").backup_id);
+  }
+  fs.mkdirSync(path.join(f.backups, "other-app"));
+  const list = f.invoke(0, "backup", "list");
+  assert.equal(list.backups.length, 4);
+  assert.equal(list.backups[0].id, old[2]);
+  assert.ok(list.total_bytes > 0);
+  assert.equal(f.invoke(0, "backup", "verify", "--id", manual).backups.length, 1);
+  assert.equal(f.invoke(0, "backup", "verify").backups.length, 4);
+  const preview = f.invoke(0, "backup", "prune", "--keep", "1");
+  assert.deepEqual(preview.candidates.sort(), old.slice(0,2).sort());
+  assert.ok(fs.existsSync(f.snapshot(old[0])));
+  f.invoke(2, "backup", "prune", "--apply");
+  f.invoke(2, "backup", "prune", "--keep", "0");
+  f.invoke(2, "backup", "prune", "--keep", "1", "--apply", "--dry-run");
+  assert.deepEqual(f.invoke(0, "backup", "prune", "--keep", "1", "--days", "30").candidates, []);
+  f.invoke(0, "backup", "prune", "--keep", "1", "--apply");
+  for (const id of [manual, old[2]]) assert.ok(fs.existsSync(f.snapshot(id)));
+  assert.ok(fs.existsSync(path.join(f.backups, "other-app")));
+  assert.equal(f.invoke(0, "backup", "list").backups.length, 2);
+});
+
+test("latest ignores manual snapshots and cannot silently cascade into an older transaction", t => {
+  const f = setup(t);
+  for (const n of [0, 1]) {
+    fs.unlinkSync(f.helper(n));
+    f.invoke(0, "repair", "--all");
+  }
+  f.invoke(0, "backup");
+  f.invoke(2, "rollback", "--latest", "--id", "a".repeat(64));
+  const dry = f.invoke(0, "rollback", "--latest", "--dry-run");
+  assert.equal(dry.changes.length, 1);
+  assert.ok(fs.existsSync(f.helper(1)));
+  f.invoke(0, "rollback", "--latest");
+  assert.ok(!fs.existsSync(f.helper(1)));
+  f.invoke(1, "rollback", "--latest");
+  assert.ok(fs.existsSync(f.helper(0)));
+});
+
+function interruptRepair(f) {
+  fs.unlinkSync(f.helper(0));
+  fs.unlinkSync(f.helper(1));
+  const script = `
+    const fs = require("node:fs");
+    const add = fs.appendFileSync;
+    fs.appendFileSync = (...args) => {
+      const ret = add(...args);
+      if (String(args[1]).includes("repair-verified")) process.exit(73);
+      return ret;
+    };
+    require(process.argv[1]).main("repair", ["--all", "--mode", "claude", "--runtime-home", process.argv[2]]);
+  `;
+  const r = spawnSync(process.execPath, ["-e", script, path.join(pkg, "scripts/workflow-central"), f.home],
+    { cwd: f.base, env: { ...process.env, HOME: f.base, USERPROFILE: f.base }, encoding: "utf8" });
+  assert.equal(r.status, 73, r.stderr);
+  const [id] = fs.readdirSync(f.backups);
+  assert.ok(fs.existsSync(f.helper(0)));
+  assert.ok(!fs.existsSync(f.helper(1)));
+  return id;
+}
+
+test("resume verifies every original target, skips completed writes and keeps the original rollback ID", t => {
+  const f = setup(t);
+  const id = interruptRepair(f);
+  const status = f.invoke(0, "recovery", "status");
+  assert.equal(status.pending.length, 1);
+  assert.equal(status.pending[0].id, id);
+  f.invoke(1, "rollback", "--latest");
+  const stamp = fs.statSync(f.helper(0)).mtimeMs;
+  const preview = f.invoke(0, "recovery", "resume", "--id", id, "--dry-run");
+  assert.equal(preview.changes.length, 1);
+  assert.ok(!fs.existsSync(f.helper(1)));
+  const result = f.invoke(0, "recovery", "resume");
+  assert.equal(result.backup_id, id);
+  assert.equal(fs.statSync(f.helper(0)).mtimeMs, stamp);
+  assert.ok(fs.existsSync(f.helper(1)));
+  assert.equal(f.invoke(0, "recovery", "status").pending.length, 0);
+  f.invoke(1, "recovery", "resume", "--id", id);
+  f.invoke(0, "rollback", "--latest");
+  for (const n of [0,1]) assert.ok(!fs.existsSync(f.helper(n)));
+});
+
+test("drift, invalid journal and corrupt snapshot cannot authorize resume or deletion", t => {
+  const f = setup(t);
+  const id = interruptRepair(f);
+  fs.appendFileSync(f.helper(0), "user change");
+  f.invoke(1, "recovery", "resume", "--id", id);
+  assert.ok(!fs.existsSync(f.helper(1)));
+  assert.equal(f.invoke(0, "backup", "prune", "--keep", "1").candidates.length, 0);
+  const log = path.join(f.backups, id, "journal.jsonl");
+  const previous = fs.readFileSync(log);
+  fs.appendFileSync(log, "bad json");
+  f.invoke(1, "backup", "verify", "--id", id);
+  fs.writeFileSync(log, previous);
+  fs.appendFileSync(f.snapshot(id), " ");
+  f.invoke(1, "backup", "verify");
+  f.invoke(1, "recovery", "resume");
+  f.invoke(1, "backup", "prune", "--keep", "1", "--apply");
+  assert.ok(fs.existsSync(f.snapshot(id)));
+});
+
+test("old snapshot schema verifies and rolls back without promising forward recovery", t => {
+  const f = setup(t);
+  const original = interruptRepair(f);
+  const data = load(f.snapshot(original));
+  data.schema = 1;
+  delete data.version;
+  for (const target of data.targets) for (const file of target.files) delete file.next;
+  const value = JSON.stringify(data);
+  const id = require("node:crypto").createHash("sha256").update(value).digest("hex");
+  fs.renameSync(path.dirname(f.snapshot(original)), path.dirname(f.snapshot(id)));
+  fs.writeFileSync(f.snapshot(id), value);
+  f.invoke(0, "backup", "verify", "--id", id);
+  f.invoke(1, "recovery", "resume", "--id", id);
+  f.invoke(0, "rollback", "--id", id);
+  assert.ok(!fs.existsSync(f.helper(0)));
+});
+
+test("detects stale checkout hooks and runtime drift without executing a hook", t => {
+  const f = setup(t);
+  const settings = path.join(f.roots[0], ".claude/settings.json");
+  const obj = load(settings);
+  obj.hooks.SessionEnd[0].hooks[0].command = 'node "/other/tree/.claude/code-factory/context.cjs" --project-root "/other/tree" --hook --event checkpoint';
+  write(settings, obj);
+  write(f.registry, { ...load(f.registry), installed_bundle_version: "2.12.0" });
+  const r = f.invoke(1, "doctor", "--all");
+  const codes = r.reports.flatMap(report => report.checks.map(c => c.code));
+  assert.ok(codes.includes("WFC_HOOK_STALE"));
+  assert.ok(codes.includes("WFC_RUNTIME_DRIFT"));
+  f.invoke(1, "update", "--all");
+  assert.equal(fs.existsSync(f.backups), false);
+});
+
+test("denied backup writes cannot change the project", t => {
+  const f = setup(t);
+  fs.unlinkSync(f.helper(1));
+  const file = path.join(f.base, ".workflow-bundle");
+  fs.writeFileSync(file, "do not replace");
+  f.invoke(1, "repair", "--all");
+  assert.equal(fs.readFileSync(file, "utf8"), "do not replace");
+  assert.ok(!fs.existsSync(f.helper(1)));
+});
+
+test("an interrupted bulk update replays exact planned manifests without rewriting the first root", t => {
+  const f = setup(t);
+  const files = [f.manifest(0), f.manifest(1), f.registry];
+  for (const file of files) {
+    const data = load(file);
+    data[file === f.registry ? "installed_bundle_version" : "bundle_version"] = "2.12.0";
+    write(file, data);
+  }
+  const original = files.map(p => fs.readFileSync(p));
+  const script = `
+    const fs = require("node:fs");
+    const write = fs.appendFileSync;
+    fs.appendFileSync = (...args) => {
+      const ret = write(...args);
+      if (String(args[1]).includes("update-verified")) process.exit(75);
+      return ret;
+    };
+    require(process.argv[1]).main("update", ["--all", "--mode", "claude", "--runtime-home", process.argv[2]]);
+  `;
+  const r = spawnSync(process.execPath, ["-e", script, path.join(pkg, "scripts/workflow-central"), f.home],
+    { cwd: f.base, env: { ...process.env, HOME: f.base, USERPROFILE: f.base }, encoding: "utf8" });
+  assert.equal(r.status, 75, r.stderr);
+  const [id] = fs.readdirSync(f.backups);
+  const snap = load(f.snapshot(id));
+  assert.equal(load(files[0]).bundle_version, version);
+  assert.equal(load(files[1]).bundle_version, "2.12.0");
+  const done = fs.statSync(files[0]).mtimeMs;
+  f.invoke(0, "recovery", "resume", "--id", id);
+  assert.equal(fs.statSync(files[0]).mtimeMs, done);
+  for (const target of snap.targets) for (const file of target.files.filter(f => f.changed))
+    assert.equal(fs.readFileSync(path.join(target.root, file.rel)).toString("base64"), file.next);
+  f.invoke(0, "rollback", "--latest");
+  files.forEach((file, i) => assert.deepEqual(fs.readFileSync(file), original[i]));
+});
+
+test("repair resume refuses a changed manifest in an unfinished project", t => {
+  const f = setup(t);
+  const id = interruptRepair(f);
+  fs.appendFileSync(f.manifest(1), " ");
+  f.invoke(1, "recovery", "resume", "--id", id);
+  assert.ok(!fs.existsSync(f.helper(1)));
+});
+
+test("permission failure writing the snapshot leaves target files alone", t => {
+  const f = setup(t);
+  fs.unlinkSync(f.helper(0));
+  const script = `
+    const fs = require("node:fs"), open = fs.openSync;
+    fs.openSync = (file, ...args) => {
+      if (String(file).endsWith("snapshot.json")) throw Object.assign(new Error("Permission denied"), { code: "EACCES" });
+      return open(file, ...args);
+    };
+    require(process.argv[1]).main("repair", ["--all", "--mode", "claude", "--runtime-home", process.argv[2]]);
+  `;
+  const r = spawnSync(process.execPath, ["-e", script, path.join(pkg, "scripts/workflow-central"), f.home],
+    { cwd: f.base, env: { ...process.env, HOME: f.base, USERPROFILE: f.base }, encoding: "utf8" });
+  assert.equal(r.status, 1);
+  assert.match(r.stderr, /Permission denied/);
+  assert.ok(!fs.existsSync(f.helper(0)));
+  assert.equal(f.invoke(0, "backup", "list").backups.length, 0);
+});

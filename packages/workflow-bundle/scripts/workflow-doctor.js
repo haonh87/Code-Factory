@@ -141,6 +141,10 @@ function inspect(mode, root, args) {
       fail("WFC_HELPER_INVALID", "Unsafe or unreadable project helper.", review);
     }
   }
+  const installed = [versions.global, versions.project, registry?.installed_bundle_version].filter(Boolean);
+  if (new Set(installed).size > 1)
+    fail("WFC_RUNTIME_DRIFT", "Registered, global or project versions disagree.",
+      "Check the active CLI and preview wfc update --all --dry-run.");
   if (mode === "claude") {
     try {
       const settings = JSON.parse(read(root, ".claude/settings.json") || "{}");
@@ -149,9 +153,14 @@ function inspect(mode, root, args) {
         const groups = settings.hooks?.[event];
         const count = Array.isArray(groups)
           ? groups.reduce((n, group) => n + managedCommandCount(group, event), 0) : 0;
+        const stale = Array.isArray(groups) && groups.some(group => Array.isArray(group?.hooks) &&
+          group.hooks.some(h => typeof h?.command === "string" &&
+            /code-factory[\\/]context\.cjs/.test(h.command) && h.command !== expected.hooks[0].command));
+        if (stale) fail("WFC_HOOK_STALE", "Old or checkout-specific " + event + " command.",
+          "Review the checkout root and update this project's Claude settings.");
         if (count > 1) fail("WFC_HOOK_DUPLICATE", "Duplicate " + event + " commands.",
           "Review the managed groups in .claude/settings.json before reinstalling.");
-        return count !== 1 || !isDeepStrictEqual(projectManifest?.hooks?.[event], expected) ||
+        return stale || count !== 1 || !isDeepStrictEqual(projectManifest?.hooks?.[event], expected) ||
           !Array.isArray(groups) || groups.filter((group) => isDeepStrictEqual(group, expected)).length !== 1;
       });
       if (settings.disableAllHooks === true)

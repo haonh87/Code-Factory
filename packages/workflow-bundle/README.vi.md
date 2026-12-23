@@ -4,13 +4,13 @@ language: vi
 
 # workflow-bundle
 
-> **v2.12.0** — Dùng `wfc doctor --all` để kiểm tra các dự án Codex và Claude đã đăng ký trên máy này. Xem trước bằng `wfc update --all --dry-run`. CLI tạo bản sao lưu riêng trước khi ghi và trả về mã để khôi phục.
+> **v2.12.1** — Kiểm tra bản sao lưu bằng `wfc backup verify`. Nếu cập nhật bị ngắt, dùng `wfc recovery status` trước khi chọn tiếp tục hoặc khôi phục.
 
 > **v2.11.2** — Claude có thể nén phiên từ thư mục con trong cùng dự án. Hãy cập nhật cả CLI và hook của từng dự án. [Chi tiết và hướng dẫn nâng cấp](https://github.com/haonh87/Code-Factory/releases/tag/v2.11.2)
 
 > Tiếng Anh / English: README.md
 
-`workflow-bundle` là package CLI của `v2.12.0`. Package cài workflow bundle cho Codex hoặc Claude Code, định tuyến request vào governance lane phù hợp, scaffold hoặc validate delivery workflow, hỗ trợ human approval bundle có transaction journal và cung cấp workflow-state disposition chính xác. Gate nào áp dụng vẫn phải có đúng human reviewer có thẩm quyền và một trusted receipt độc lập. Maintainer đã yêu cầu phát hành; kết quả publication được ghi trong release record.
+`workflow-bundle` là package CLI của `v2.12.1`. Package cài workflow bundle cho Codex hoặc Claude Code, định tuyến request vào governance lane phù hợp, scaffold hoặc validate delivery workflow, hỗ trợ human approval bundle có transaction journal và cung cấp workflow-state disposition chính xác. Gate nào áp dụng vẫn phải có đúng human reviewer có thẩm quyền và một trusted receipt độc lập. Maintainer đã yêu cầu phát hành; kết quả publication được ghi trong release record.
 
 Quickstart chi tiết: [`docs/workflow-bundle-quickstart.md`](../../docs/workflow-bundle-quickstart.md)
 
@@ -19,6 +19,9 @@ Quickstart chi tiết: [`docs/workflow-bundle-quickstart.md`](../../docs/workflo
 Mặc định, chế độ quản lý tập trung đọc hai danh sách đăng ký Codex và Claude. Dùng `--mode claude` hoặc `--mode codex` để giới hạn phạm vi. Chạy riêng trong WSL nếu Claude chạy trong WSL.
 
 ```sh
+wfc backup list
+wfc backup verify
+wfc recovery status
 wfc status --all
 wfc doctor --all --json
 wfc backup
@@ -26,6 +29,8 @@ wfc update --all --dry-run
 wfc update --all
 wfc doctor --all
 ```
+
+Dùng `wfc recovery resume --id ID --dry-run` để kiểm tra các bước còn lại, hoặc `wfc rollback --latest --dry-run` để xem trước việc hoàn tác lần cập nhật hoặc sửa lỗi gần nhất. Bỏ `--dry-run` để thực hiện. Bản sao v2.12.0 chỉ hỗ trợ hoàn tác. Lệnh `wfc backup prune --keep 5 --days 30` chỉ liệt kê bản đủ điều kiện xóa. Thêm `--apply` để xóa sau khi kiểm tra.
 
 Chạy `wfc repair --all --dry-run` để xem các helper có thể khôi phục, sau đó dùng `wfc repair --all`. Để hoàn tác, dùng `wfc rollback --id ID --dry-run`, kiểm tra danh sách rồi bỏ `--dry-run`. Dùng mã do chính lần cập nhật hoặc sửa lỗi trả về. Bản sao lưu thủ công chỉ phục hồi tệp bị thiếu. Bảo vệ thư mục `~/.workflow-bundle/backups/` vì cấu hình có thể chứa thông tin riêng tư.
 
@@ -51,7 +56,7 @@ Khi chủ đích hạ version, kiểm tra backup rồi dùng CLI/source đã ch�
 `update --rollback-context` vẫn chỉ khôi phục integration project trước đó.
 Giữ nguyên project context, handoff và receipt đã ký.
 
-Cài CLI v2.12.0 trước khi cập nhật các bản cài managed. Nếu còn dùng CLI cũ, truyền
+Cài CLI v2.12.1 trước khi cập nhật các bản cài managed. Nếu còn dùng CLI cũ, truyền
 `--repo-root` trỏ tới package đang cài và kiểm tra version source/installed trước
 khi update từ checkout cũ.
 
@@ -67,7 +72,7 @@ khi update từ checkout cũ.
 Cài package publish:
 
 ```bash
-npm install -g /absolute/path/to/workflow-bundle-2.12.0.tgz
+npm install -g /absolute/path/to/workflow-bundle-2.12.1.tgz
 wfc help
 wfc version
 ```
@@ -76,7 +81,7 @@ Nâng từ package legacy:
 
 ```bash
 npm uninstall -g workflow-contracts
-npm install -g /absolute/path/to/workflow-bundle-2.12.0.tgz
+npm install -g /absolute/path/to/workflow-bundle-2.12.1.tgz
 wfc version
 ```
 
@@ -101,7 +106,7 @@ Không chạy installer cũ lên instructions đã tùy chỉnh vì nó ghi đè
 Ghi lại status và giữ backup; hạ package và khôi phục tích hợp project là hai thao tác
 riêng. Thử trên project tạm trước khi áp dụng.
 
-## What `v2.12.0` Includes
+## What `v2.12.1` Includes
 
 - workflow bundle install surface qua `wfc install|update|status|skills`
 - core authoring CLI qua `wfc init|scaffold|validate`
@@ -335,7 +340,7 @@ npm pack
 
 ## Khôi Phục Proposal Đã Lưu
 
-Phiên bản v2.12.0 giữ `materialize --resume-proposal` từ v2.6.4 cho proposal brownfield đơn chưa được duyệt, hỗ trợ `change_strategy=none` hoặc `create_new` (create_new chỉ dùng template full). Recovery cần hash report hiện tại, UUID operation và disposition có chữ ký Maintainer khi admission còn yêu cầu review. Thành công trả về MATERIALIZED/PENDING_REVIEW, không tự phê duyệt hay cấp quyền ghi.
+Phiên bản v2.12.1 giữ `materialize --resume-proposal` từ v2.6.4 cho proposal brownfield đơn chưa được duyệt, hỗ trợ `change_strategy=none` hoặc `create_new` (create_new chỉ dùng template full). Recovery cần hash report hiện tại, UUID operation và disposition có chữ ký Maintainer khi admission còn yêu cầu review. Thành công trả về MATERIALIZED/PENDING_REVIEW, không tự phê duyệt hay cấp quyền ghi.
 
 Change mới dùng template chuẩn, lock theo change ID và manifest recovery. Retry cùng identity có tính idempotent hoặc sửa projection bị gián đoạn; hash cũ, file đã sửa, identity xung đột và symlink bị từ chối. Không retry sau khi đã author hoặc duyệt, không dùng writer cũ có thể làm mất `materialization_recovery`. Kiểm tra cả tên CHANGE/CR trước khi chọn ID mới vì collision giữa hai cách viết vẫn là hạn chế đã biết.
 
