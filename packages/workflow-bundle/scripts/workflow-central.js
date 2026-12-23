@@ -11,28 +11,48 @@ const { install, read, safe } = require("./workflow-project-context");
 const { restore } = require("./workflow-repair");
 const backup = require("./workflow-backup");
 
+const store = require("./workflow-backup-store");
 const modes = ["codex", "claude"];
 const usage = [
   "wfc doctor|status --all",
   "wfc update|repair --all [--dry-run]",
   "wfc backup [--dry-run]",
-  "wfc rollback --id ID [--dry-run]",
+  "wfc backup list|verify [--id ID]",
+  "wfc backup prune --keep N [--days D] [--max-mb M] [--apply]",
+  "wfc recovery status [--id ID]",
+  "wfc recovery resume [--id ID] [--dry-run]",
+  "wfc rollback (--id ID | --latest) [--dry-run]",
   "Options: [--mode claude|codex] [--runtime-home DIR (requires --mode)] [--json]",
 ].join("\n");
 
 function options(action, argv) {
   const { values, tokens } = parseArgs({ args: argv, tokens: true, options: {
+    keep: { type: "string" }, days: { type: "string" }, "max-mb": { type: "string" },
+    latest: { type: "boolean" }, apply: { type: "boolean" },
     all: { type: "boolean" }, json: { type: "boolean" }, help: { type: "boolean" },
     "dry-run": { type: "boolean" }, mode: { type: "string" },
     "runtime-home": { type: "string" }, id: { type: "string" },
   } });
+  const allowed = {
+    list: ["id"], verify: ["id"], "recovery-status": ["id"],
+    prune: ["keep", "days", "max-mb", "apply", "dry-run"],
+    rollback: ["id", "latest", "mode", "runtime-home", "dry-run"],
+    resume: ["id", "mode", "runtime-home", "dry-run"],
+    backup: ["mode", "runtime-home", "dry-run", "all"],
+    doctor: ["mode", "runtime-home", "all"], status: ["mode", "runtime-home", "all"],
+    update: ["mode", "runtime-home", "all", "dry-run"], repair: ["mode", "runtime-home", "all", "dry-run"],
+  };
   if (values.help) return values;
-  if (new Set(tokens.map(t => t.name)).size !== tokens.length ||
+  if (!Object.hasOwn(allowed, action) ||
+      new Set(tokens.map(t => t.name)).size !== tokens.length ||
+      Object.keys(values).some(k => k !== "json" && !allowed[action].includes(k)) ||
       ("mode" in values && !modes.includes(values.mode)) ||
       ("runtime-home" in values && (!values.mode || !values["runtime-home"].trim())) ||
-      (!values.all && !["backup", "rollback"].includes(action)) ||
-      (values["dry-run"] && ["doctor", "status"].includes(action)) ||
-      (action === "rollback" ? values.all || !/^[a-f0-9]{64}$/.test(values.id || "") : "id" in values))
+      ("id" in values && !store.validId(values.id)) ||
+      (["update", "repair", "doctor", "status"].includes(action) && !values.all) ||
+      (action === "rollback" && !!values.id === !!values.latest) ||
+      (action === "prune" && (!values.keep || (values.apply && values["dry-run"]) ||
+        ["keep", "days", "max-mb"].some(k => k in values && !/^[1-9]\d{0,8}$/.test(values[k])))))
     throw new Error(usage);
   return values;
 }
@@ -174,6 +194,7 @@ function plan(runtime, action) {
         } else if (action === "repair") {
           changes = restore(root, mode, true, true);
           allowed.clear();
+          allowed.add(rel);
           allowed.add(dir + "context.cjs");
         }
       } else if (!global) allowed.add(mode === "claude" ? ".mcp.json" : ".codex/config.toml");
@@ -199,6 +220,8 @@ function plan(runtime, action) {
 }
 
 function execute(action, args) {
+  if (["list", "verify", "recovery-status", "prune"].includes(action)) return store.query(action, args);
+  if (action === "resume" || args.latest) args.id = store.select(action, args);
   const { runtimes, reports } = discover(args);
   const dry = !!args["dry-run"];
   if (["doctor", "status"].includes(action)) {
@@ -213,7 +236,7 @@ function execute(action, args) {
   if (reports.length) return { reports, failed: reports.length };
   const groups = [];
   for (const runtime of runtimes) {
-    try { groups.push(...plan(runtime, action)); }
+    try { groups.push(...plan(runtime, action === "resume" ? "rollback" : action)); }
     catch (error) {
       throw new Error(runtime.mode + " preflight: " + (error instanceof SyntaxError ? "Invalid installation JSON" : error.message));
     }
@@ -223,7 +246,17 @@ function execute(action, args) {
 
 function main(action, argv) {
   let args;
-  try { args = options(action, argv); }
+  try {
+    if (action === "backup" && argv.length && !argv[0].startsWith("-")) {
+      action = argv.shift();
+      if (!["list", "verify", "prune"].includes(action)) throw new Error(usage);
+    } else if (action === "recovery" && !argv.includes("--help")) {
+      const verb = argv.shift();
+      if (!["status", "resume"].includes(verb)) throw new Error(usage);
+      action = verb === "resume" ? "resume" : "recovery-status";
+    }
+    args = options(action, argv);
+  }
   catch {
     if (argv.includes("--json")) console.log(JSON.stringify({ status: "error", code: "WFC_INPUT", usage }));
     else console.error(usage);
@@ -233,10 +266,15 @@ function main(action, argv) {
   if (args.help) return console.log(usage);
   let result;
   try { result = execute(action, args); }
-  catch (error) { result = { failed: 1, message: error.message, backup_id: error.backupId, undo_id: error.undoId }; }
+  catch (error) { result = { failed: 1, message: error instanceof SyntaxError ? "Invalid backup metadata or journal" : error.message, backup_id: error.backupId, undo_id: error.undoId }; }
   result.status = result.failed ? "error" : "ok";
   if (args.json) console.log(JSON.stringify(result, null, 2));
   else {
+    for (const b of result.backups || [])
+      console.log(b.id, b.state, b.action || "", b.created || "", b.bytes ?? "", b.resumable ? "resumable" : "");
+    if (result.pending) console.log("pending=" + result.pending.length);
+    for (const candidate of result.candidates || []) console.log(result.dry_run ? "would prune" : "pruned", candidate);
+    if (result.total_bytes !== undefined) console.log("bytes=" + result.total_bytes, "remaining=" + (result.remaining_bytes ?? result.total_bytes));
     for (const r of result.reports || []) {
       console.log(r.mode, r.status, JSON.stringify(r.project_root || r.runtime_home), JSON.stringify(r.versions || {}));
       if (r.message) console.log(r.message);
@@ -246,7 +284,7 @@ function main(action, argv) {
     if (result.message) console.error(result.message);
     if (result.undo_id) console.log("undo_id=" + result.undo_id);
     if (result.backup_id) console.log("backup_id=" + result.backup_id);
-    console.log(action, result.status, args["dry-run"] ? "preview" : "", "targets=" + (result.reports?.length ?? result.targets ?? 0),
+    console.log(action, result.status, result.dry_run ? "preview" : "", "targets=" + (result.reports?.length ?? result.backups?.length ?? result.targets ?? 0),
       "changes=" + (result.changes?.length || 0), "failed=" + (result.failed || 0));
   }
   if (result.failed) process.exitCode = 1;

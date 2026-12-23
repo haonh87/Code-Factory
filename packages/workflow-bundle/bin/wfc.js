@@ -317,7 +317,8 @@ function printHelp() {
       "  update          Update installed workflow bundle from current package bundle",
       "  status          Show installed workflow bundle status",
       "  backup          Snapshot registered installations before a change",
-      "  rollback        Restore a recorded backup by ID after checking for edits",
+      "  rollback        Restore a recorded backup by ID or latest write after checking for edits",
+      "  recovery        Inspect or resume interrupted writes",
       "  repair          Restore a missing project helper from this verified package",
       "  doctor          Inspect local versions, Node, managed files and Claude hooks (read-only)",
       "  skills          List/add/remove managed workflow skills",
@@ -335,7 +336,7 @@ function printHelp() {
       "  version bump    Bump bundle version across all files",
       "  help            Show this help",
       "",
-      "Public v2.12.0 Flow:",
+      "Public v2.12.1 Flow:",
       "  1. wfc install --mode codex --scope global",
       "  2. wfc init",
       "  3. choose one:",
@@ -383,7 +384,10 @@ function printHelp() {
       "  - wfc doctor|status --all [--mode codex|claude] [--json]",
       "  - wfc update|repair --all [--mode codex|claude] [--dry-run] [--json]",
       "  - wfc backup [--mode codex|claude] [--dry-run] [--json]",
-      "  - wfc rollback --id ID [--dry-run] [--json]",
+      "  - wfc backup list|verify [--id ID] [--json]",
+      "  - wfc backup prune --keep N [--days D] [--max-mb M] [--apply]",
+      "  - wfc rollback (--id ID | --latest) [--dry-run] [--json]",
+      "  - wfc recovery status|resume [--id ID] [--dry-run] [--json]",
       "  - wfc repair --mode codex|claude --project-root PATH [--dry-run]",
       "  - wfc doctor [--mode codex|claude] [--project-root PATH] [--runtime-home PATH] [--json]",
       "  - wfc skills list|add|remove --mode codex|claude",
@@ -445,7 +449,7 @@ function run() {
   }
 
   // Route bulk operations before config discovery and interactive mode selection.
-  const bulk = ["backup", "rollback"].includes(resolved.name) ||
+  const bulk = ["backup", "rollback", "recovery"].includes(resolved.name) ||
     (["status", "doctor", "update", "repair"].includes(resolved.name) &&
       resolved.args.some(a => /^--all(?:=|$)/.test(a) ||
         (resolved.name === "update" && /^--dry-run(?:=|$)/.test(a))));

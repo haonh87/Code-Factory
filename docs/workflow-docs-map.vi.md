@@ -4,7 +4,7 @@ language: vi
 
 # Workflow Docs Map
 
-> **v2.12.0** — Dùng `wfc doctor --all` để kiểm tra các dự án Codex và Claude đã đăng ký trên máy này. Xem trước bằng `wfc update --all --dry-run`. CLI tạo bản sao lưu riêng trước khi ghi và trả về mã để khôi phục.
+> **v2.12.1** — Kiểm tra bản sao lưu bằng `wfc backup verify`. Nếu cập nhật bị ngắt, dùng `wfc recovery status` trước khi chọn tiếp tục hoặc khôi phục.
 
 > **v2.11.2** — Claude có thể nén phiên từ thư mục con trong cùng dự án. Hãy cập nhật cả CLI và hook của từng dự án. [Chi tiết và hướng dẫn nâng cấp](https://github.com/haonh87/Code-Factory/releases/tag/v2.11.2)
 
@@ -14,7 +14,7 @@ Tài liệu này tách rõ đâu là public onboarding path của `workflow-bund
 
 ## Public Onboarding Docs
 
-Đây là bộ nên đọc khi review bản phát hành `workflow-bundle v2.12.0`.
+Đây là bộ nên đọc khi review bản phát hành `workflow-bundle v2.12.1`.
 
 1. [`../README.md`](../README.md)
 2. [`publish-surface.md`](publish-surface.md)

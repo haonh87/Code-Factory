@@ -243,3 +243,22 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'WSL import failed' }
           wsl.exe -d WfcTest --exec /usr/bin/env PATH=/usr/local/bin:/usr/bin:/bin /usr/local/bin/node --test packages/workflow-bundle/test/hook-recovery.test.js packages/workflow-bundle/test/central-management.test.js
           if ($LASTEXITCODE -ne 0) { throw 'WSL hook tests failed' }
+      - name: Detect WSL 2 support
+        id: wsl2
+        shell: pwsh
+        run: |
+          $platform = Get-WindowsOptionalFeature -Online -FeatureName VirtualMachinePlatform -ErrorAction SilentlyContinue
+          $cpu = Get-CimInstance Win32_Processor | Select-Object -First 1
+          $available = ($platform.State -eq 'Enabled') -and $cpu.VirtualizationFirmwareEnabled -and $cpu.SecondLevelAddressTranslationExtensions
+          "available=$available" >> $env:GITHUB_OUTPUT
+          Write-Output "WSL 2 prerequisites available = $available"
+      - name: Exercise recovery on WSL 2 when available
+        if: steps.wsl2.outputs.available == 'true'
+        shell: pwsh
+        run: |
+          $destination = Join-Path $env:RUNNER_TEMP 'wfc-linux2'
+          New-Item -ItemType Directory -Path $destination | Out-Null
+          wsl.exe --import WfcTest2 $destination "$env:RUNNER_TEMP\wfc-rootfs.tar" --version 2
+          if ($LASTEXITCODE -ne 0) { throw 'WSL 2 import failed' }
+          wsl.exe -d WfcTest2 --exec /usr/bin/env PATH=/usr/local/bin:/usr/bin:/bin /usr/local/bin/node --test packages/workflow-bundle/test/hook-recovery.test.js packages/workflow-bundle/test/central-management.test.js
+          if ($LASTEXITCODE -ne 0) { throw 'WSL 2 recovery tests failed' }

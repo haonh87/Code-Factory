@@ -4,23 +4,23 @@ language: vi
 
 # workflow-bundle Quickstart
 
-> **v2.12.0** — Dùng `wfc doctor --all` để kiểm tra các dự án Codex và Claude đã đăng ký trên máy này. Xem trước bằng `wfc update --all --dry-run`. CLI tạo bản sao lưu riêng trước khi ghi và trả về mã để khôi phục.
+> **v2.12.1** — Kiểm tra bản sao lưu bằng `wfc backup verify`. Nếu cập nhật bị ngắt, dùng `wfc recovery status` trước khi chọn tiếp tục hoặc khôi phục.
 
 > **v2.11.2** — Claude có thể nén phiên từ thư mục con trong cùng dự án. Hãy cập nhật cả CLI và hook của từng dự án. [Chi tiết và hướng dẫn nâng cấp](https://github.com/haonh87/Code-Factory/releases/tag/v2.11.2)
 
 > Tiếng Anh / English: workflow-bundle-quickstart.md
 
-Hướng dẫn này tập trung vào bản phát hành `workflow-bundle v2.12.0`: cài `wfc`, cài workflow bundle cho Codex hoặc Claude Code, định tuyến request bằng adaptive governance, xử lý workflow state cũ theo ID chính xác, bootstrap một repo mới và chạy flow `agent proposes, human approves`. Cài từ tarball GitHub Release đã xác minh checksum; đợt này không publish npm registry. Bản phát hành có 48 managed skill và giữ nguyên thẩm quyền độc lập của human cho từng gate áp dụng.
+Hướng dẫn này tập trung vào bản phát hành `workflow-bundle v2.12.1`: cài `wfc`, cài workflow bundle cho Codex hoặc Claude Code, định tuyến request bằng adaptive governance, xử lý workflow state cũ theo ID chính xác, bootstrap một repo mới và chạy flow `agent proposes, human approves`. Cài từ tarball GitHub Release đã xác minh checksum; đợt này không publish npm registry. Bản phát hành có 48 managed skill và giữ nguyên thẩm quyền độc lập của human cho từng gate áp dụng.
 
 ## Chọn source và bảo vệ update
 
-Bản v2.12.0 dùng bundle của CLI đang chạy, không phụ thuộc cwd. Có thể chọn
+Bản v2.12.1 dùng bundle của CLI đang chạy, không phụ thuộc cwd. Có thể chọn
 source khác bằng `--repo-root`. Update từ chối source/helper lifecycle cũ hơn trước
 khi đổi byte hoặc quyền file runtime/project; khi chủ đích hạ version, dùng `install`
 với source đã chọn và scope/project rõ ràng.
 
 Xem [chọn source và bảo vệ update](../packages/workflow-bundle/README.vi.md#chọn-source-và-bảo-vệ-update)
-về phát triển từ source, tương thích version và rollback. Cài CLI v2.12.0 trước
+về phát triển từ source, tương thích version và rollback. Cài CLI v2.12.1 trước
 khi cập nhật managed. Nếu còn dùng CLI cũ từ checkout cũ, truyền `--repo-root` trỏ
 tới package đã cài và kiểm tra status trước.
 
@@ -53,10 +53,10 @@ npm -v
 
 ## Cài CLI `wfc`
 
-Tải tarball và SHA256SUMS từ GitHub Release v2.12.0, xác minh checksum rồi cài:
+Tải tarball và SHA256SUMS từ GitHub Release v2.12.1, xác minh checksum rồi cài:
 
 ```bash
-npm install -g /absolute/path/to/workflow-bundle-2.12.0.tgz
+npm install -g /absolute/path/to/workflow-bundle-2.12.1.tgz
 wfc help
 wfc version
 ```
@@ -65,7 +65,7 @@ Nếu đang nâng từ CLI cũ `workflow-contracts`:
 
 ```bash
 npm uninstall -g workflow-contracts
-npm install -g /absolute/path/to/workflow-bundle-2.12.0.tgz
+npm install -g /absolute/path/to/workflow-bundle-2.12.1.tgz
 wfc version
 ```
 
@@ -415,7 +415,7 @@ npm run validate:workflow
 Nếu đã cài package publish:
 
 ```bash
-npm install -g /absolute/path/to/workflow-bundle-2.12.0.tgz
+npm install -g /absolute/path/to/workflow-bundle-2.12.1.tgz
 ```
 
 Nếu đang dùng `npm link` từ source repo:
@@ -425,7 +425,7 @@ cd packages/workflow-bundle
 npm link
 ```
 
-## Phạm vi source và package của v2.12.0
+## Phạm vi source và package của v2.12.1
 
 Bản 2.9.0 bổ sung hướng dẫn scenario tùy chọn (A1) và task contract JSON
 opt-in với số nguyên `task_contract_version: 1` (A2). Validator kiểm tra ID,
@@ -434,7 +434,7 @@ không thực thi các lệnh được ghi. YAML và scaffold mặc định vẫ
 Giữ 48 skill cho mỗi runtime, năm skill bảo trì, presentation adapter và CF-023.
 SEC-01/SEC-02 nằm trong source Git; MCP và installer trực tiếp ngoài tarball workflow.
 Tải tarball cùng SHA256SUMS trên GitHub Release; npm registry là kênh riêng.
-Xem [hồ sơ phát hành v2.12.0](releases/workflow-bundle-v2.12.0.md) để biết bằng chứng và trạng thái phát hành.
+Xem [hồ sơ phát hành v2.12.1](releases/workflow-bundle-v2.12.1.md) để biết bằng chứng và trạng thái phát hành.
 Rollback dùng đúng gói v2.10.2/48 đã phát hành. Giữ nguyên artifact v1 và receipt đã ký.
 Không dùng installer cũ ghi đè instructions đã tùy chỉnh. Bản 2.8.0
 không hỗ trợ contract này. Không tự chuyển đổi hoặc ký lại artifact khi hạ cấp.
@@ -446,7 +446,7 @@ Bản này bổ sung instruction đúng entrypoint của Codex/Claude, đọc co
 Sau khi có artifact đã publish và đối chiếu SHA256SUMS, cài core rồi chạy tại thư mục project:
 
 ```bash
-npm install -g ./workflow-bundle-2.12.0.tgz
+npm install -g ./workflow-bundle-2.12.1.tgz
 wfc install --mode codex --scope both --project-root "$PWD"
 wfc install --mode claude --scope both --project-root "$PWD"
 wfc status --mode codex --project-root "$PWD" --json
