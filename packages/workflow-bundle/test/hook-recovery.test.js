@@ -79,6 +79,67 @@ test("configured hooks guard missing helpers and recover all lifecycle events", 
   assert.match(rejected.stderr, /Hook project mismatch/);
 });
 
+test("nested Git directories skip compact and exit without context or checkpoint writes", (t) => {
+  const f = fixture(t);
+  const repo = path.join(f.root, "nested repo");
+  const deep = path.join(repo, "src");
+  fs.mkdirSync(path.join(repo, ".git"), { recursive: true });
+  fs.mkdirSync(deep);
+  const cacheNames = () => fs.readdirSync(f.dir).filter(n => /^session.*\.json$/.test(n));
+  const skip = (event, source, cwd) => {
+    const result = f.invoke(event, source, cwd);
+    assert.equal(result.status, 0, result.stderr);
+    assert.equal(result.stdout, "");
+    assert.equal(result.stderr, "");
+  };
+
+  skip("PreCompact", undefined, deep);
+  assert.deepEqual(cacheNames(), []);
+  assert.equal(f.invoke("PreCompact").status, 0);
+  assert.equal(cacheNames().length, 1);
+  const checkpoint = path.join(f.dir, cacheNames()[0]);
+  const before = fs.readFileSync(checkpoint);
+  for (const cwd of [repo, deep]) {
+    for (const [event, source] of [["PreCompact"], ["SessionStart", "compact"], ["SessionEnd"]]) {
+      skip(event, source, cwd);
+      assert.deepEqual(fs.readFileSync(checkpoint), before);
+    }
+    for (const source of ["startup", "resume", "clear", undefined]) {
+      const denied = f.invoke("SessionStart", source, cwd);
+      assert.equal(denied.status, 1);
+      assert.match(denied.stderr, /WFC_CWD_REPOSITORY/);
+      assert.equal(denied.stdout, "");
+    }
+  }
+  assert.deepEqual(fs.readdirSync(repo).sort(), [".git", "src"]);
+  assert.deepEqual(fs.readdirSync(deep), []);
+  const back = f.invoke("SessionStart", "compact");
+  assert.equal(back.status, 0, back.stderr);
+  const context = JSON.parse(JSON.parse(back.stdout).hookSpecificOutput.additionalContext);
+  assert.equal(context.project_root, fs.realpathSync(f.root));
+  assert.equal(context.cache.status, "fresh");
+});
+
+test("compact and exit keep refusing worktrees, separate installations and outside directories", (t) => {
+  const f = fixture(t);
+  const other = path.join(f.root, "other");
+  fs.mkdirSync(other);
+  fs.writeFileSync(path.join(other, ".git"), "gitdir: ../.git/worktrees/other\n");
+  const separate = path.join(f.root, "separate");
+  fs.mkdirSync(path.join(separate, ".codex/code-factory"), { recursive: true });
+  fs.writeFileSync(path.join(separate, ".codex/code-factory/install.json"), "{}");
+  for (const [cwd, code] of [[other, "WFC_CWD_WORKTREE"], [separate, "WFC_CWD_INSTALLATION"],
+    [path.dirname(f.root), "WFC_CWD_OUTSIDE"]]) {
+    for (const [event, source] of [["PreCompact"], ["SessionStart", "compact"], ["SessionEnd"]]) {
+      const denied = f.invoke(event, source, cwd);
+      assert.equal(denied.status, 1);
+      assert.ok(denied.stderr.includes(code), denied.stderr);
+      assert.equal(denied.stdout, "");
+    }
+  }
+  assert.ok(!fs.readdirSync(f.dir).some(n => n.startsWith("session-")));
+});
+
 test("repair refuses drift, mismatched digests, locks and missing manifests", (t) => {
   const f = fixture(t, "codex");
   fs.writeFileSync(f.helper, "local changes");
