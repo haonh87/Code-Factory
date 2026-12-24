@@ -10,7 +10,7 @@ const { version } = require("../package.json");
 const usage = "wfc repair --mode claude|codex --project-root PATH [--dry-run]";
 // Only ship the reviewed helper. Neither the project nor its manifest chooses
 // the source file. Refresh this pin when the packaged helper changes.
-const expected = "997ac01dd9f34bff346f843aab81b07171b5e3c7e05b3330c254ab9e890c87ea";
+const expected = "65a34807d01169c57a930ad32bedc256d82471fc857ce72ba8d7704c337df1a7";
 const sha = (bytes) => createHash("sha256").update(bytes).digest("hex");
 
 function restore(root, mode, dryRun, planOnly = false) {

@@ -467,6 +467,11 @@ test("Claude lifecycle diagnostics distinguish nested worktrees, repositories an
     assert.equal(hookBrief(invoke(["--hook"], { ...input, cwd: child })).project_root, fs.realpathSync(project));
     for (const [cwd, code] of [[other, "WFC_CWD_WORKTREE"], [repo, "WFC_CWD_REPOSITORY"], [outside, "WFC_CWD_OUTSIDE"]]) {
       const result = invoke(["--hook"], { ...input, cwd, session_id: "private-session" });
+      if (source === "compact" && cwd === repo) {
+        assert.equal(result.status, 0);
+        assert.equal(result.stdout + result.stderr, "");
+        continue;
+      }
       assert.equal(result.status, 1);
       assert.equal(result.stdout, "");
       assert.ok(result.stderr.includes(code), result.stderr);
@@ -475,6 +480,11 @@ test("Claude lifecycle diagnostics distinguish nested worktrees, repositories an
       assert.match(result.stderr, /wfc doctor/);
       assert.doesNotMatch(result.stderr, /private-session/);
     }
+  }
+  for (const [event, hook_event_name] of [["start", "PreCompact"], ["checkpoint", "SessionStart"]]) {
+    const mismatch = invoke(["--hook", "--event", event], { cwd: repo, hook_event_name, source: "compact" });
+    assert.equal(mismatch.status, 1);
+    assert.match(mismatch.stderr, /WFC_CWD_REPOSITORY/);
   }
   for (const hook_event_name of ["PreCompact", "SessionEnd"]) {
     const denied = invoke(["--hook", "--event", "checkpoint"], { hook_event_name, cwd: other });

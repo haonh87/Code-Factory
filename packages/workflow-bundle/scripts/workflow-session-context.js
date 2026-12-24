@@ -309,7 +309,8 @@ function render({ projectRoot, workItem, cacheDir, sessionId = "default", hook =
     },
   };
 }
-function checkHookDirectory(root, cwd) {
+function shouldRunHook(root, input, event) {
+  const { cwd, hook_event_name: name, source } = input;
   const reject = (code, action) => {
     const location = typeof cwd === "string" ? JSON.stringify(cwd.slice(0, 4096)) : "<invalid>";
     throw new Error(
@@ -327,7 +328,7 @@ function checkHookDirectory(root, cwd) {
     reject("WFC_CWD_UNAVAILABLE", "Return to an accessible project directory.");
   }
   const relative = path.relative(root, dir);
-  if (!relative) return;
+  if (!relative) return true;
   if (path.isAbsolute(relative) || relative === ".." || relative.startsWith(".." + path.sep))
     reject("WFC_CWD_OUTSIDE", "Return to the launch project or start a session in the target project.");
 
@@ -337,6 +338,12 @@ function checkHookDirectory(root, cwd) {
   for (const part of relative.split(path.sep)) {
     current = path.join(current, part);
     const marker = fs.lstatSync(path.join(current, ".git"), { throwIfNoEntry: false });
+    // A compact or exit inside a child repository has no parent context to
+    // deliver or save. Stop before render() reads sources or touches the cache.
+    if (marker?.isDirectory() && (
+      (event === "start" && name === "SessionStart" && source === "compact") ||
+      (event === "checkpoint" && (name === "PreCompact" || name === "SessionEnd"))
+    )) return false;
     if (marker)
       reject(marker.isFile() ? "WFC_CWD_WORKTREE" : "WFC_CWD_REPOSITORY",
         "Start a separate session at the nested checkout root.");
@@ -346,6 +353,7 @@ function checkHookDirectory(root, cwd) {
         reject("WFC_CWD_INSTALLATION", "Open the nested project in its own session.");
     }
   }
+  return true;
 }
 function main() {
   const args = {};
@@ -366,6 +374,9 @@ function main() {
   if (installed && fs.realpathSync(path.resolve(__dirname, "../..")) !== root)
     throw new Error("Installed helper cannot read a different project root [WFC_ROOT_MISMATCH] " +
       "root=" + JSON.stringify(root) + ". Check CLAUDE_PROJECT_DIR and the installed helper path.");
+  const event = args["--event"] || "start";
+  if (!["start", "checkpoint"].includes(event))
+    throw new Error("[WFC_EVENT_INVALID] Unsupported context event");
   let sessionId = "default";
   if (args["--hook"]) {
     const buf = Buffer.alloc(65537);
@@ -385,7 +396,7 @@ function main() {
       } catch {
         throw new Error("Invalid hook input [WFC_HOOK_INPUT_INVALID] Supply a JSON object.");
       }
-      if (Object.hasOwn(input, "cwd")) checkHookDirectory(root, input.cwd);
+      if (Object.hasOwn(input, "cwd") && !shouldRunHook(root, input, event)) return;
       if (
         typeof input.session_id === "string" &&
         input.session_id.length <= 1024
@@ -393,9 +404,6 @@ function main() {
         sessionId = input.session_id;
     }
   }
-  const event = args["--event"] || "start";
-  if (!["start", "checkpoint"].includes(event))
-    throw new Error("[WFC_EVENT_INVALID] Unsupported context event");
   const cacheDir = installed ? __dirname : null;
   const result = render({
     projectRoot: root,
