@@ -24,6 +24,21 @@ test("conversation language covers chat surfaces separately from English artifac
   assert.match(section, /code, commands, identifiers and quotations/i);
 });
 
+test("identifier language is enforced in implementation and review", () => {
+  const naming = policy.split("## Hard Rule: Code Identifier Language\n")[1]?.split("\n## ")[0];
+  assert.ok(naming, "missing identifier policy");
+  assert.match(naming, /English.*new or renamed identifiers/i);
+  assert.match(naming, /never use unaccented Vietnamese/i);
+  for (const term of ["variables", "environment variables", "functions", "mixed", "external contracts", "blocking"]) {
+    assert.ok(naming.includes(term), "missing identifier rule for " + term);
+  }
+  for (const skill of ["implementation", "review-discipline", "code-scan-review"]) {
+    const dir = path.join(root, "skills/delivery", skill);
+    assert.match(read(path.join(dir, "SKILL.md")), /unaccented Vietnamese/i, skill);
+    assert.match(read(path.join(dir, "SKILL.vi.md")), /tiếng Việt không dấu/, skill);
+  }
+});
+
 test("canonical skills do not restore the old English conversation default", () => {
   const files = [policyPath, path.join(root, "skills/orchestration/codex-workflow-chain/references/workflow-chain.md")];
   function collect(dir) {
@@ -73,6 +88,8 @@ for (const mode of ["codex", "claude"]) {
       assert.match(installed, /Default to Vietnamese \(with diacritics\) for user communication/);
       assert.match(installed, /unless the user explicitly requests another language/);
       assert.ok(installed.includes(`${managedDir}/policy.md`));
+      assert.match(installed, /English.*identifiers.*environment variables.*functions/i);
+      assert.match(installed, /never use unaccented Vietnamese/i);
       assert.equal(read(managedPolicy), policy);
 
       // Exercise an actual policy update plus a user edit outside the managed block.

@@ -210,6 +210,7 @@ If this skill's output is saved as a `.md` note in the workflow chain:
 
 ## Quality Rules
 
+- Report new or renamed identifiers containing unaccented Vietnamese as blocking findings. Inspect mixed names, functions, environment variable names and configuration keys. Distinguish fixed external keys from local names. Never include secret values in evidence.
 - Communicate with the user in Vietnamese by default unless another language is explicitly requested; write documentation in English unless requested otherwise.
 - Default to scanning only `changed_files` or `affected_modules`; a full-repo scan needs a clear reason.
 - Prefer the project's existing wrappers, scripts, and config over raw tools.

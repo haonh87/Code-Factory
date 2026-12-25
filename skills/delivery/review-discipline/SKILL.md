@@ -94,6 +94,7 @@ If this skill's output is saved as a `.md` note in the workflow chain:
 
 ## Quality Rules
 
+- Block approval for new or renamed identifiers containing unaccented Vietnamese, including mixed names. Report the location and suggest an English name. Verify fixes across references without breaking external contracts.
 - `quick` still must have at least one review pass before leaving `s07`.
 - `full` and `enterprise` must not leave `review_batches` empty when there is medium or high risk.
 - `INDEPENDENT` should be used when the review owner is separate from the implementer or release risk is high.

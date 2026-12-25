@@ -80,13 +80,17 @@ function writeAtomic(root, rel, bytes, mode) {
     if (fs.existsSync(tmp)) fs.unlinkSync(tmp);
   }
 }
+const identifierRule = "Use English for new or renamed identifiers, including variables, environment variables, functions and config keys. Never use unaccented Vietnamese, even in mixed names. Check the diff and fix violations before handoff. Preserve existing external keys at the boundary.\n";
 function instruction(mode, global) {
   if (global)
-    return "# Code Factory\nDefault to Vietnamese (with diacritics) for user communication, unless the user explicitly requests another language.\nRead the managed policy at `code-factory/policy.md` relative to this instruction file before governed delivery. Project context and native project instructions remain project-specific.";
+    return "# Code Factory\nDefault to Vietnamese (with diacritics) for user communication, unless the user explicitly requests another language.\n" +
+      identifierRule +
+      "Read the managed policy at `code-factory/policy.md` relative to this instruction file before governed delivery. Project context and native project instructions remain project-specific.";
   const local = "." + mode + "/code-factory";
   return (
     "# Code Factory project lifecycle\n" +
     "Default to Vietnamese (with diacritics) for user communication, unless the user explicitly requests another language.\n" +
+    identifierRule +
     "At the start of work, read `project-context/project-context.md`, project README and the relevant native instructions; establish purpose, module boundaries, build/test commands and constraints from sources. Do not invent a stack or project structure.\n" +
     "Read `" +
     local +

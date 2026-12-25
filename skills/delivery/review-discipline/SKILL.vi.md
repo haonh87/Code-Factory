@@ -94,6 +94,7 @@ Nếu output của skill này được lưu thành note `.md` trong workflow cha
 
 ## Quy Tắc Chất Lượng
 
+- Chặn phê duyệt nếu định danh mới hoặc được đổi tên chứa tiếng Việt không dấu, kể cả tên trộn. Nêu vị trí và đề xuất tên tiếng Anh. Kiểm tra các nơi sử dụng và giữ tương thích với hợp đồng bên ngoài.
 - `quick` vẫn phải có ít nhất một lượt review trước khi rời `s07`.
 - `full` và `enterprise` không được để `review_batches` trống nếu có risk trung bình hoặc cao.
 - `INDEPENDENT` nên dùng khi review owner tách khỏi implementer hoặc release risk cao.

@@ -111,6 +111,7 @@ If this skill's output is saved as a `.md` note in the workflow chain:
 
 ## Quality Rules
 
+- Use English for new or renamed identifiers. Never use unaccented Vietnamese, including mixed names such as `getDonHangById`. Check variables, functions, environment variables and config keys in the diff. Update references and tests before handoff. Map required legacy keys at the boundary.
 - Prefer small, focused, reviewable changes.
 - For a bug fix, prefer `repro -> hypothesis -> experiment -> patch` over fixing straight from a hunch.
 - If strict TDD is blocked by legacy or harness, record the reason clearly in `notes_for_testing` or `known_limitations`.

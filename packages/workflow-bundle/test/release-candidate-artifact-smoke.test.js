@@ -11,7 +11,7 @@ const { execFileSync } = require("child_process");
 const repoRoot = path.resolve(__dirname, "..", "..", "..");
 const packageRoot = path.join(repoRoot, "packages", "workflow-bundle");
 const guardrailsPath = path.join(repoRoot, ".github", "workflows", "workflow-guardrails.yml");
-const expectedVersion = "2.12.2";
+const expectedVersion = "2.12.3";
 const expectedSkillCount = 48;
 
 function assert(condition, message) {

@@ -4,7 +4,7 @@ language: vi
 
 # Code-Factory — Hướng dẫn onboarding (Tiếng Việt)
 
-> **v2.12.2** — Khi Claude compact hoặc thoát trong repo Git con, hook bỏ qua ngữ cảnh của dự án cha và giữ nguyên checkpoint. Cập nhật cả CLI và dự án.
+> **v2.12.3** — Dùng tiếng Anh cho định danh mới, kể cả biến môi trường và tên hàm. Nghiêm cấm tên tiếng Việt không dấu và tên trộn. Kiểm tra trước khi bàn giao.
 
 > **v2.11.2** — Claude có thể nén phiên từ thư mục con trong cùng dự án. Hãy cập nhật cả CLI và hook của từng dự án. [Chi tiết và hướng dẫn nâng cấp](https://github.com/haonh87/Code-Factory/releases/tag/v2.11.2)
 
@@ -17,9 +17,9 @@ language: vi
 ## Repo này là gì
 
 Code-Factory (repo "AI Agent Ops") lưu trữ **policy, workflow, skill và adapter** cho các tác vụ AI agent.
-Phiên bản vá là `workflow-bundle v2.12.2`: một workflow bundle cài được cho Codex và Claude Code,
+Phiên bản vá là `workflow-bundle v2.12.3`: một workflow bundle cài được cho Codex và Claude Code,
 cho phép agent chủ động đề xuất `work-item` và `change`, còn **human giữ quyền approve** ở các gate
-trước khi delivery tiếp tục. Xem [hồ sơ phát hành v2.12.2](../releases/workflow-bundle-v2.12.2.md)
+trước khi delivery tiếp tục. Xem [hồ sơ phát hành v2.12.3](../releases/workflow-bundle-v2.12.3.md)
 để kiểm tra artifact, checksum, giới hạn và rollback.
 
 Tagline cộng đồng: **"The Charter for Governed AI Delivery"**.

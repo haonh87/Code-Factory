@@ -3,6 +3,7 @@ const root=path.resolve(__dirname,'../../..');
 const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const sha=p=>crypto.createHash('sha256').update(fs.readFileSync(path.join(root,p))).digest('hex');
 const frozenReleaseDigests = {
+  "docs/releases/workflow-bundle-v2.12.2.md": "1ed7ef28e0162369acefd13322ac20d3b31f5358ff0a823df005393e25c052b3",
   "docs/releases/workflow-bundle-v2.12.1.md": "ba02776daf2d9a62cb20cdbe7eba150c35381e6350fd3287b7ae6e873e89e430",
   "docs/releases/workflow-bundle-v2.12.0.md": "40199aac4ab0981224432bb097201a092a81d5ab3fe4cc7adee92edfc2e7df70",
   "docs/releases/workflow-bundle-v2.11.4.md": "e00489776a8f2471dc9df5b8328a6c042506b1b3ca6e392aa4972b73a5591bb6",
@@ -37,9 +38,9 @@ const installerDigests = {
   "adapters/codex/install-codex-workflow.ps1": "859c41118ae1a9c3e8d0bf6154e7d00083a999dae08eb81b0eb60f818f475afa"
 };
 for(const [p,h] of Object.entries({...frozenReleaseDigests,...installerDigests}))assert.equal(sha(p),h,'Historical/installer drift: '+p);
-for(const p of ['workflow-bundle.manifest.json','packages/workflow-bundle/workflow-bundle.manifest.json'])assert.equal(JSON.parse(read(p)).bundleVersion,'2.12.2');
-assert.equal(JSON.parse(read('packages/workflow-bundle/package.json')).version,'2.12.2');
-assert(read('packages/workflow-bundle/bin/wfc.js').includes('Public v2.12.2 Flow:'));
+for(const p of ['workflow-bundle.manifest.json','packages/workflow-bundle/workflow-bundle.manifest.json'])assert.equal(JSON.parse(read(p)).bundleVersion,'2.12.3');
+assert.equal(JSON.parse(read('packages/workflow-bundle/package.json')).version,'2.12.3');
+assert(read('packages/workflow-bundle/bin/wfc.js').includes('Public v2.12.3 Flow:'));
 const docs=['README.md','README.vi.md','packages/workflow-bundle/README.md','packages/workflow-bundle/README.vi.md','.claude/CLAUDE.md','docs/publish-surface.md','docs/publish-surface.vi.md','docs/workflow-docs-map.md','docs/workflow-docs-map.vi.md','docs/workflow-bundle-quickstart.md','docs/workflow-bundle-quickstart.vi.md'];
 for(const p of docs){
  const s=read(p);assert(s.includes('v2.10.2'),p+' release identity');
@@ -57,6 +58,6 @@ for(const mode of ['codex','claude']){
 const note=read('docs/releases/workflow-bundle-v2.9.0.md');
 for(const term of ['task_contract_version: 1','A1','A2','48 managed skills','SEC-01','SEC-02','CF-023','## Compatibility','## Known Limitations','## Verification','## Rollback','## Release Gates','397108e725d22111f328fd5d7bc5765090d7f5e441eb3256860b1a3e579e0d1f'])assert(note.includes(term),'Release record missing '+term);
 assert(!/\bTODO\b|\bTBD\b/.test(note));
-console.log('PASS: v2.12.2 candidate and v2.9.0 release record, 48-skill inventory, source/package boundaries and immutable history/installers.');
+console.log('PASS: v2.12.3 candidate and v2.9.0 release record, 48-skill inventory, source/package boundaries and immutable history/installers.');
 
-for (const p of ["README.md", "README.vi.md", "packages/workflow-bundle/README.md"]) assert(read(p).includes("2.12.2"), p + " candidate identity");
+for (const p of ["README.md", "README.vi.md", "packages/workflow-bundle/README.md"]) assert(read(p).includes("2.12.3"), p + " candidate identity");

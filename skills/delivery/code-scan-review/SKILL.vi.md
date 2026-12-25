@@ -210,6 +210,7 @@ Nếu output của skill này được lưu thành note `.md` trong workflow cha
 
 ## Quy Tắc Chất Lượng
 
+- Ghi nhận định danh mới hoặc được đổi tên chứa tiếng Việt không dấu là lỗi chặn bàn giao. Kiểm tra cả tên trộn, hàm, biến môi trường và khóa cấu hình. Phân biệt khóa bắt buộc từ bên ngoài với tên nội bộ. Không đưa giá trị bí mật vào bằng chứng.
 - Mặc định viết và trao đổi bằng tiếng Việt.
 - Mặc định chỉ scan `changed_files` hoặc `affected_modules`; quét full repo cần có lý do rõ.
 - Ưu tiên wrapper, script và config sẵn có của project trước raw tool.

@@ -4,7 +4,7 @@ language: en
 
 # Publish Surface
 
-> **v2.12.2** — When Claude compacts or exits inside a nested Git repository, hooks skip the parent context and preserve its checkpoint. Update both the CLI and the project.
+> **v2.12.3** — Use English for new identifiers, including environment variables and functions. Unaccented Vietnamese and mixed names block handoff.
 
 > **v2.11.2** — Claude can compact a session from a subdirectory of the same project. Update both the CLI and each project’s hooks. [Upgrade and rollback instructions](https://github.com/haonh87/Code-Factory/releases/tag/v2.11.2)
 
@@ -12,16 +12,16 @@ Rollback baselines: immutable v2.11.1 and the retained v2.10.2/48 artifact.
 
 > Vietnamese: publish-surface.vi.md
 
-This document pins the public publish surface for `workflow-bundle v2.12.2`.
+This document pins the public publish surface for `workflow-bundle v2.12.3`.
 
-The v2.12.2 CLI supports these operations.
+The v2.12.3 CLI supports these operations.
 - inspection with `wfc doctor` and missing helper recovery with `wfc repair`
 - installation into Codex or Claude Code via `wfc install|update|status|skills`
 - workflow authoring with `wfc init|scaffold|validate`
 - proactive agent proposals for `work-item` and `change`
 - continued human approval authority at each gate before delivery proceeds
 
-`v2.0.0` remains the first public release. `v2.12.2` adds read-only diagnostics and scoped helper repair. Update deliberately refuses downgrades; use explicit install for an intentional reinstall. Earlier releases:
+`v2.0.0` remains the first public release. `v2.12.3` adds read-only diagnostics and scoped helper repair. Update deliberately refuses downgrades; use explicit install for an intentional reinstall. Earlier releases:
 - `v2.2.x` added the harness adapter registry and internal hooks/instincts tooling.
 - `v2.3.x` added the English-first public surface, Vietnamese `*.vi.md` supplements, `sdd_mode=light`, and the `sa`/`ta` architecture-driver skills.
 - `v2.4.0` fixes managed repeat updates and evidence validation, corrects the `sa`/`ta` contracts, and adds `architecture-modeling` to both 41-skill runtimes.
@@ -35,8 +35,8 @@ All of the above are additive — the public promise below is unchanged.
 
 ## Canonical Release Ref
 
-- Tag: `v2.12.2`
-- Publication outcome, verification and immutable artifact digest: [release record](releases/workflow-bundle-v2.12.2.md)
+- Tag: `v2.12.3`
+- Publication outcome, verification and immutable artifact digest: [release record](releases/workflow-bundle-v2.12.3.md)
 
 Publish only the verified artifact under the immutable tag authorized by the maintainer.
 
@@ -59,7 +59,7 @@ This is the document set to use for public onboarding:
 5. [`../skills/orchestration/codex-workflow-chain/references/workflow-overview-author-edition.md`](../skills/orchestration/codex-workflow-chain/references/workflow-overview-author-edition.md)
 6. [`../skills/orchestration/codex-workflow-chain/references/workflow-chain.md`](../skills/orchestration/codex-workflow-chain/references/workflow-chain.md)
 
-## Public Promise Of `v2.12.2`
+## Public Promise Of `v2.12.3`
 
 - Installable workflow bundle for Codex and Claude Code via `wfc install|update|status|skills`
 - Core authoring CLI via `wfc init`, `wfc scaffold`, `wfc`, `wfc sdd|change|exec|plan`
@@ -82,7 +82,7 @@ This is the document set to use for public onboarding:
   - legacy config `workflow-contracts.config.json`
   - legacy state `.codex-workflow-pack.*`
 
-The two legacy layers above are still kept to make migration smoother, but they should not be treated as the core public story of `v2.12.2`.
+The two legacy layers above are still kept to make migration smoother, but they should not be treated as the core public story of `v2.12.3`.
 
 ## Compatibility And Rollback
 
@@ -118,7 +118,7 @@ The files below are local working assets, not source-of-truth:
 - when talking about the approval model, state clearly `agent proposes, human approves`
 - do not use internal docs or memory-bank as the public onboarding path
 
-### v2.12.2 Source And Package Boundary
+### v2.12.3 Source And Package Boundary
 
 Version 2.9.0 adds optional scenario guidance (A1) and opt-in integer
 `task_contract_version: 1` (A2). The JSON task contract validates task IDs,
@@ -129,12 +129,12 @@ Codex and Claude retain 48 skills, including the five maintenance skills and
 `diagram-design-presentation-adapter` from earlier releases, plus CF-023 validation.
 SEC-01 and SEC-02 remain in tagged source; direct installers and MCP servers are
 outside the workflow tarball. Optional PNG dependencies are provisioned separately.
-See the v2.12.2 release record for checksum, verification, limits and rollback.
+See the v2.12.3 release record for checksum, verification, limits and rollback.
 npm registry publication is separate.
 
 ## SessionStart behavior inherited from 2.10.1
 
-Claude SessionStart now delivers the briefing through `hookSpecificOutput.additionalContext`, with the 16 KiB limit measured on the serialized hook envelope. Direct CLI/Codex JSON and quiet checkpoint hooks remain unchanged. After installing the new CLI archive, run `wfc update --mode claude --project-root /absolute/path/to/project` for each selected project and open a new Claude session. Updating the CLI alone does not replace installed project helpers. See the [release record](releases/workflow-bundle-v2.12.2.md).
+Claude SessionStart now delivers the briefing through `hookSpecificOutput.additionalContext`, with the 16 KiB limit measured on the serialized hook envelope. Direct CLI/Codex JSON and quiet checkpoint hooks remain unchanged. After installing the new CLI archive, run `wfc update --mode claude --project-root /absolute/path/to/project` for each selected project and open a new Claude session. Updating the CLI alone does not replace installed project helpers. See the [release record](releases/workflow-bundle-v2.12.3.md).
 
 ## Bounded briefing in v2.11.1
 
