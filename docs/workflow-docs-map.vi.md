@@ -4,7 +4,7 @@ language: vi
 
 # Workflow Docs Map
 
-> **v2.12.2** — Khi Claude compact hoặc thoát trong repo Git con, hook bỏ qua ngữ cảnh của dự án cha và giữ nguyên checkpoint. Cập nhật cả CLI và dự án.
+> **v2.12.3** — Dùng tiếng Anh cho định danh mới, kể cả biến môi trường và tên hàm. Nghiêm cấm tên tiếng Việt không dấu và tên trộn. Kiểm tra trước khi bàn giao.
 
 > **v2.11.2** — Claude có thể nén phiên từ thư mục con trong cùng dự án. Hãy cập nhật cả CLI và hook của từng dự án. [Chi tiết và hướng dẫn nâng cấp](https://github.com/haonh87/Code-Factory/releases/tag/v2.11.2)
 
@@ -14,7 +14,7 @@ Tài liệu này tách rõ đâu là public onboarding path của `workflow-bund
 
 ## Public Onboarding Docs
 
-Đây là bộ nên đọc khi review bản phát hành `workflow-bundle v2.12.2`.
+Đây là bộ nên đọc khi review bản phát hành `workflow-bundle v2.12.3`.
 
 1. [`../README.md`](../README.md)
 2. [`publish-surface.md`](publish-surface.md)

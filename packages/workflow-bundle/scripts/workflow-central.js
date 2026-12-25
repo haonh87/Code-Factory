@@ -12,6 +12,20 @@ const { restore } = require("./workflow-repair");
 const backup = require("./workflow-backup");
 
 const store = require("./workflow-backup-store");
+// Exact bytes of the ten skills and references updated by the naming policy.
+// Both runtimes shipped these files in the verified v2.12.2 archive.
+const previousSkillDigests = {
+  "skills/code-scan-review/SKILL.md": "485cbf7af35a7dbe9c688ce66a1c525d66533f0f310ee6b0cc2b5b1fb5247c14",
+  "skills/code-scan-review/SKILL.vi.md": "577bfa474a25181d4d16e6d58331129070732026ec4ef6ab645e4de9cbf74782",
+  "skills/implementation/SKILL.md": "56c3da03a8d905fac477366eb6175fdf51c399811c1213602baaba535c808983",
+  "skills/implementation/SKILL.vi.md": "32444b32ed32746eea4d9ba0153e423e6d6834d1311b10b914b47a7d1486e6d6",
+  "skills/review-discipline/SKILL.md": "e777791d9a8567e51a42a339c1ac2cc1e7d9399bf6a8c971d7ac8f53041bd23f",
+  "skills/review-discipline/SKILL.vi.md": "b053dd9829815c7c4c9d1871315a2a27174ee029b22c577551181448062ae805",
+  "skills/codex-workflow-chain/SKILL.md": "40b1b8fb9df182bb01d326778ef418787457f4e94717e82a7faf1d6f19f8a25f",
+  "skills/codex-workflow-chain/SKILL.vi.md": "c9aaa7060c76d5d9f9b4ed34d031e3b28887ffaaf8d817753b2db31b15838118",
+  "skills/codex-workflow-chain/references/workflow-chain.md": "d2ec8666cfef9d05fd66481ee6f410c00d6fe46312ba53d1d536bb51531da8b9",
+  "skills/codex-workflow-chain/references/workflow-chain.vi.md": "78c30022bbe3a7d8b750ba54203d326b4213f91a23963e432152d8de19797f12"
+};
 const modes = ["codex", "claude"];
 const usage = [
   "wfc doctor|status --all",
@@ -205,8 +219,11 @@ function plan(runtime, action) {
         allowed.add(rel);
         if (action !== "update" || !src) continue;
         const old = read(root, rel);
-        if (!old) changes.push({ rel, old, value: src, mode: 0o644 });
-        else if (!old.equals(src)) throw new Error("Review changed runtime file before update: " + rel);
+        if (old?.equals(src)) continue;
+        if (old && (state.installed_bundle_version !== "2.12.2" ||
+            previousSkillDigests[rel] !== backup.digest(old)))
+          throw new Error("Review changed runtime file before update: " + rel);
+        changes.push({ rel, old, value: src, mode: 0o644 });
       }
       if (action === "update" && state.installed_bundle_version !== version) {
         const next = { ...state, installed_bundle_version: version, repo_root: ctx.repoRoot, updated_at: new Date().toISOString() };

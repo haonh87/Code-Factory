@@ -80,6 +80,14 @@ This repo runs on a multi-block model, not a single monolithic prompt.
 - When updating text files (`.md`, `.txt`, `.yml`, `.yaml`, `.json`), store as UTF-8 and preserve accented characters in any `*.vi.md` supplement files.
 - In the Verify step, you must check text encoding for the changed text files.
 
+## Hard Rule: Code Identifier Language
+
+- Use meaningful English names for new or renamed identifiers, including quick edits, generated snippets, examples, tests and configuration. Follow the project's casing conventions. The language of the conversation or UI does not change this rule.
+- Never use unaccented Vietnamese in an identifier, including mixed English and Vietnamese names, abbreviations and environment variable prefixes. Translate the meaning. Use `customerId` instead of `maKhachHang`, `getOrderById` instead of `getDonHangById`, and `PAYMENT_TIMEOUT_MS` instead of `THOI_GIAN_CHO_THANH_TOAN_MS`.
+- Cover variables, parameters, environment variables, constants, functions, methods, types, classes, fields, modules, file names, config keys, API fields and database objects. Apply the rule to declarations and references, including .env examples and deployment manifests.
+- Keep exact keys required by existing external contracts at the boundary. Map them to English names internally. Flag legacy violations and assess compatibility before renaming published keys. Preserve user-facing Vietnamese with diacritics, proper names, quoted input and standard technical acronyms.
+- Before handoff, inspect the changed identifiers and their references. Treat each new violation as a blocking review finding. Correct the name consistently, then rerun affected tests. Never expose environment values during this check.
+
 ## Mandatory Workflow Chain
 
 For any coding request, the full workflow still follows the 8-step chain.

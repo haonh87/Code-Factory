@@ -10,11 +10,11 @@ const { execFileSync } = require("child_process");
 
 const repoRoot = path.resolve(__dirname, "..", "..", "..");
 const packageRoot = path.join(repoRoot, "packages", "workflow-bundle");
-const candidateVersion = "2.12.2";
+const candidateVersion = "2.12.3";
 const candidateSkillCount = 48;
-const rollbackVersion = "2.12.1";
+const rollbackVersion = "2.12.2";
 const rollbackSkillCount = 48;
-const retainedRollbackDigest = "8169178f663b9fef37062932365767250f123dd592a6dc35cc6371865509d21d";
+const retainedRollbackDigest = "6f778dd4d7d54871bb7d6f917fcf164f2c85200f00e002d88342068c54eab9ba";
 
 function assert(condition, message) {
   if (!condition) throw new Error(message);
@@ -100,7 +100,7 @@ function runSourcePreflight() {
 }
 
 function runRollbackTransition({ candidatePackageRoot, rollbackPackageRoot, tempRoot, mode, scope }) {
-  const scenarioRoot = path.join(tempRoot, `${mode}-${scope}`);
+  const scenarioRoot = path.join(fs.realpathSync(tempRoot), `${mode}-${scope}`);
   const runtimeHome = path.join(scenarioRoot, `.${mode}`);
   const projectRoot = path.join(scenarioRoot, "project");
   const homeFlag = mode === "codex" ? "--codex-home" : "--claude-home";
@@ -127,6 +127,25 @@ function runRollbackTransition({ candidatePackageRoot, rollbackPackageRoot, temp
   const integrationRoot = scope === 'project' ? projectRoot : runtimeHome;
   const legacyEntry = scope === 'project' ? (mode === 'codex' ? 'AGENTS.md' : 'CLAUDE.md') : (mode === 'codex' ? 'AGENTS.global.md' : 'CLAUDE.md');
   const legacyBytes = fs.readFileSync(path.join(integrationRoot,legacyEntry));
+
+  // Validate bulk upgrade separately before exercising the single-runtime path.
+  const bulk = (...args) => execFileSync(process.execPath,
+    [candidateBin, ...args, "--mode", mode, "--runtime-home", runtimeHome, "--json"],
+    { cwd: scenarioRoot, env: { ...process.env, HOME: scenarioRoot, USERPROFILE: scenarioRoot }, encoding: "utf8" });
+  const skill = path.join(runtimeHome, "skills", "implementation", "SKILL.md");
+  const original = fs.readFileSync(skill);
+  fs.appendFileSync(skill, "\nLocal instructions\n");
+  require("node:assert/strict").throws(() => bulk("update", "--all"),
+    error => error.status === 1 && error.stdout.includes("Review changed runtime file"));
+  assert(fs.readFileSync(skill, "utf8").endsWith("Local instructions\n"), "Preserve local skill edits");
+  fs.writeFileSync(skill, original);
+  const upgraded = JSON.parse(bulk("update", "--all"));
+  assert(fs.readFileSync(skill, "utf8").includes("unaccented Vietnamese"), "Install the naming rule");
+  assert(fs.readFileSync(path.join(integrationRoot, legacyEntry), "utf8").includes("unaccented Vietnamese"),
+    "Install the rule in the native instruction file");
+  bulk("rollback", "--id", upgraded.backup_id);
+  assert(fs.readFileSync(skill).equals(original), "Restore exact skill bytes");
+  assert(fs.readFileSync(path.join(integrationRoot, legacyEntry)).equals(legacyBytes), "Restore native instructions");
 
   execFileSync(process.execPath,[candidateBin,'update','--mode',mode,homeFlag,runtimeHome],{cwd:candidatePackageRoot,stdio:'pipe'});
   assert(countSkills(path.join(runtimeHome,'skills'))===rollbackSkillCount,'Update preserves existing selected skills');

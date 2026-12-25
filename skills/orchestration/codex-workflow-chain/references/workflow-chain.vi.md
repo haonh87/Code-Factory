@@ -307,6 +307,11 @@ Nguyên tắc áp dụng:
 - Adaptive writer phải tắt khi minor version source/runtime lệch hoặc canonical/runtime parity chưa pass.
 - Authority đầy đủ nằm ở `policies/codex/AGENTS.global.md § Hard Rule: Adaptive Admission And Applicability`; bảng lane, trigger, reviewer và reason code nằm trong `adaptive-planning.md`.
 
+## Quy Tắc Cứng: Ngôn Ngữ Đặt Tên Định Danh
+
+- Dùng tiếng Anh cho định danh mới hoặc được đổi tên, kể cả khi viết nhanh, tạo ví dụ, cấu hình và kiểm thử. Nghiêm cấm dùng tiếng Việt không dấu, kể cả tên trộn như `getDonHangById`.
+- Kiểm tra biến, biến môi trường, hàm, kiểu và khóa cấu hình trước khi bàn giao. Chặn bàn giao nếu còn vi phạm mới. Ánh xạ khóa cũ bắt buộc sang tên tiếng Anh tại điểm tích hợp.
+
 ## Rule Cứng: Spec/Design Trước Code
 
 - `s07 Implement` không được bắt đầu nếu `s04`, `s05` hoặc `s06` chưa đủ điều kiện tối thiểu.

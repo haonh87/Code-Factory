@@ -4,7 +4,7 @@ language: en
 
 # Workflow Docs Map
 
-> **v2.12.2** — When Claude compacts or exits inside a nested Git repository, hooks skip the parent context and preserve its checkpoint. Update both the CLI and the project.
+> **v2.12.3** — Use English for new identifiers, including environment variables and functions. Unaccented Vietnamese and mixed names block handoff.
 
 > **v2.11.2** — Claude can compact a session from a subdirectory of the same project. Update both the CLI and each project’s hooks. [Upgrade and rollback instructions](https://github.com/haonh87/Code-Factory/releases/tag/v2.11.2)
 
@@ -14,7 +14,7 @@ This document separates the public onboarding path of `workflow-bundle v2.10.2` 
 
 ## Public Onboarding Docs
 
-This is the set to read when reviewing the `v2.12.2` release.
+This is the set to read when reviewing the `v2.12.3` release.
 
 1. [`../README.md`](../README.md)
 2. [`publish-surface.md`](publish-surface.md)

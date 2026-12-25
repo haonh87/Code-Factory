@@ -111,6 +111,7 @@ Nếu output của skill này được lưu thành note `.md` trong workflow cha
 
 ## Quy Tắc Chất Lượng
 
+- Dùng tiếng Anh cho định danh mới hoặc được đổi tên. Nghiêm cấm dùng tiếng Việt không dấu, kể cả tên trộn như `getDonHangById`. Rà soát biến, hàm, biến môi trường và khóa cấu hình trong phần thay đổi. Cập nhật nơi sử dụng và kiểm thử trước khi bàn giao. Ánh xạ khóa cũ bắt buộc tại điểm tích hợp.
 - Ưu tiên thay đổi nhỏ, tập trung, dễ review.
 - Với bug fix, ưu tiên `repro -> hypothesis -> experiment -> patch` thay vì sửa thẳng theo linh cảm.
 - Nếu strict TDD bị chặn bởi legacy hoặc harness, phải ghi rõ lý do trong `notes_for_testing` hoặc `known_limitations`.

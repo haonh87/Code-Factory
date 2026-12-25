@@ -83,6 +83,11 @@ Follow the 8-step delivery workflow for coding tasks.
 - Derive only applicable roles and gates. Every selected entry needs a stable reason; every selected gate also needs authorized reviewer roles. Omitted and `not_applicable` entries create zero pending actions.
 - Adaptive writes require source/installed minor-version agreement and canonical/runtime parity. Full authority is `policies/codex/AGENTS.global.md § Hard Rule: Adaptive Admission And Applicability`; the canonical tables are in `references/adaptive-planning.md`.
 
+## Hard Rule: Code Identifier Language
+
+- Use English for new or renamed identifiers, including quick edits, examples, configuration and tests. Never use unaccented Vietnamese, even in mixed names such as `getDonHangById`.
+- Check variables, environment variables, functions, types and configuration keys before handoff. Block delivery on new violations. Map required external keys to English names at the boundary.
+
 ## Hard Rule: Spec/Design Before Code
 
 - Do not start `s07 Implement` until **all applicable** prerequisites have passed human review. A draft artifact is not a passed gate.

@@ -320,6 +320,11 @@ Application principles:
 - Adaptive writes remain disabled on source/runtime minor skew or failed canonical/runtime parity.
 - Full authority is `policies/codex/AGENTS.global.md § Hard Rule: Adaptive Admission And Applicability`; exact lane, trigger, reviewer, and reason-code tables are in `adaptive-planning.md`.
 
+## Hard Rule: Code Identifier Language
+
+- Use English for new or renamed identifiers, including quick edits, examples, configuration and tests. Never use unaccented Vietnamese, even in mixed names such as `getDonHangById`.
+- Check variables, environment variables, functions, types and configuration keys before handoff. Block delivery on new violations. Map required external keys to English names at the boundary.
+
 ## Hard Rule: Spec/Design Before Code
 
 - `s07 Implement` must not start if `s04`, `s05`, or `s06` do not meet the minimum conditions (for `sdd_mode=light`, read this as `s04` and `s06` per the Light gate host contract — there is no separate `s05` note).

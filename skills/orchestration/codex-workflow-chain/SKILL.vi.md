@@ -83,6 +83,11 @@ Tuân thủ workflow delivery 8 bước cho các tác vụ coding.
 - Chỉ derive role và gate có applicability. Mỗi entry phải có reason code ổn định; mỗi gate còn phải nêu reviewer role. Entry bị bỏ qua hoặc `not_applicable` không tạo pending action.
 - Adaptive writer chỉ được bật khi minor version giữa source/runtime khớp và canonical/runtime parity pass. Authority đầy đủ nằm ở `policies/codex/AGENTS.global.md § Hard Rule: Adaptive Admission And Applicability`; bảng chuẩn nằm trong `references/adaptive-planning.md`.
 
+## Quy Tắc Cứng: Ngôn Ngữ Đặt Tên Định Danh
+
+- Dùng tiếng Anh cho định danh mới hoặc được đổi tên, kể cả khi viết nhanh, tạo ví dụ, cấu hình và kiểm thử. Nghiêm cấm dùng tiếng Việt không dấu, kể cả tên trộn như `getDonHangById`.
+- Kiểm tra biến, biến môi trường, hàm, kiểu và khóa cấu hình trước khi bàn giao. Chặn bàn giao nếu còn vi phạm mới. Ánh xạ khóa cũ bắt buộc sang tên tiếng Anh tại điểm tích hợp.
+
 ## Quy Tắc Cứng: Spec/Design Trước Code
 
 - Chỉ bắt đầu `s07 Implement` sau khi **tất cả** điều kiện tiên quyết áp dụng đã qua human review. Artifact nháp không phải gate đã pass.
