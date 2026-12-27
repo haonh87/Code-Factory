@@ -10,6 +10,7 @@ const configFileName = "workflow-bundle.config.json";
 const legacyConfigFileName = "workflow-contracts.config.json";
 
 const commandTable = {
+  lint: { script: "workflow-lint.js", discoverConfig: false },
   validate: {
     script: "validate-workflow.js",
     useProjectRoot: true,
@@ -302,6 +303,7 @@ function printHelp() {
       "",
       "Commands:",
       "  validate        Validate workflow naming + governance",
+      "  lint            Check identifier language in Git changes or manage an opt-in pre-commit hook",
       "  naming          Validate workflow artifact naming",
       "  governance      Validate workflow governance",
       "  sdd             Validate SDD workflow bundle contracts",
@@ -336,7 +338,7 @@ function printHelp() {
       "  version bump    Bump bundle version across all files",
       "  help            Show this help",
       "",
-      "Public v2.12.3 Flow:",
+      "Public v2.13.0 Flow:",
       "  1. wfc install --mode codex --scope global",
       "  2. wfc init",
       "  3. choose one:",

@@ -11,7 +11,7 @@ const { execFileSync } = require("child_process");
 const repoRoot = path.resolve(__dirname, "..", "..", "..");
 const packageRoot = path.join(repoRoot, "packages", "workflow-bundle");
 const guardrailsPath = path.join(repoRoot, ".github", "workflows", "workflow-guardrails.yml");
-const expectedVersion = "2.12.3";
+const expectedVersion = "2.13.0";
 const expectedSkillCount = 48;
 
 function assert(condition, message) {
@@ -172,6 +172,11 @@ function runExactArtifactSmoke(tarballPath, expectedDigest) {
     });
 
     execFileSync(process.execPath, [path.join(__dirname, "central-management.test.js")], {
+      cwd: tempRoot, stdio: "inherit",
+      env: { ...process.env, WFC_TEST_BUNDLE: installedPackageRoot },
+    });
+
+    execFileSync(process.execPath, [path.join(__dirname, "identifier-lint.test.js")], {
       cwd: tempRoot, stdio: "inherit",
       env: { ...process.env, WFC_TEST_BUNDLE: installedPackageRoot },
     });

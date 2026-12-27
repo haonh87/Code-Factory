@@ -11,6 +11,28 @@ permissions:
   contents: read
 
 jobs:
+  identifier-lint:
+    name: Identifier language
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - name: Check new identifiers against the base commit
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$BASE_SHA" || "$BASE_SHA" =~ ^0+$ ]]; then
+            BASE_SHA=$(git rev-parse HEAD^)
+          fi
+          node packages/workflow-bundle/bin/wfc.js lint --changed --base "$BASE_SHA"
+
   mcp-installers:
     name: MCP installers (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
@@ -205,7 +227,9 @@ jobs:
       - name: Export official Node image as a WSL root filesystem
         run: |
           set -euo pipefail
-          container=$(docker create node:22-bookworm-slim)
+          container=$(docker create node:22-bookworm-slim sh -ec 'apt-get update && apt-get install -y --no-install-recommends git && apt-get clean')
+          docker start -a "$container"
+          test "$(docker inspect -f '{{.State.ExitCode}}' "$container")" = 0
           docker export "$container" -o "$RUNNER_TEMP/wfc-rootfs.tar"
           docker rm "$container"
       - uses: actions/upload-artifact@v6
@@ -229,7 +253,7 @@ jobs:
       - name: Prepare installed runtime for cross-platform registry tests
         run: node packages/workflow-bundle/scripts/sync-workflow-bundle-runtime.js
       - name: Exercise managed commands with the Windows shell
-        run: node --test packages/workflow-bundle/test/hook-recovery.test.js packages/workflow-bundle/test/central-management.test.js
+        run: node --test packages/workflow-bundle/test/hook-recovery.test.js packages/workflow-bundle/test/central-management.test.js packages/workflow-bundle/test/identifier-lint.test.js
       - uses: actions/download-artifact@v7
         with:
           name: wfc-wsl-runtime
@@ -241,7 +265,7 @@ jobs:
           New-Item -ItemType Directory -Path $destination | Out-Null
           wsl.exe --import WfcTest $destination "$env:RUNNER_TEMP\wfc-rootfs.tar" --version 1
           if ($LASTEXITCODE -ne 0) { throw 'WSL import failed' }
-          wsl.exe -d WfcTest --exec /usr/bin/env PATH=/usr/local/bin:/usr/bin:/bin /usr/local/bin/node --test packages/workflow-bundle/test/hook-recovery.test.js packages/workflow-bundle/test/central-management.test.js
+          wsl.exe -d WfcTest --exec /usr/bin/env PATH=/usr/local/bin:/usr/bin:/bin /usr/local/bin/node --test packages/workflow-bundle/test/hook-recovery.test.js packages/workflow-bundle/test/central-management.test.js packages/workflow-bundle/test/identifier-lint.test.js
           if ($LASTEXITCODE -ne 0) { throw 'WSL hook tests failed' }
       - name: Detect WSL 2 support
         id: wsl2
@@ -260,5 +284,5 @@ jobs:
           New-Item -ItemType Directory -Path $destination | Out-Null
           wsl.exe --import WfcTest2 $destination "$env:RUNNER_TEMP\wfc-rootfs.tar" --version 2
           if ($LASTEXITCODE -ne 0) { throw 'WSL 2 import failed' }
-          wsl.exe -d WfcTest2 --exec /usr/bin/env PATH=/usr/local/bin:/usr/bin:/bin /usr/local/bin/node --test packages/workflow-bundle/test/hook-recovery.test.js packages/workflow-bundle/test/central-management.test.js
+          wsl.exe -d WfcTest2 --exec /usr/bin/env PATH=/usr/local/bin:/usr/bin:/bin /usr/local/bin/node --test packages/workflow-bundle/test/hook-recovery.test.js packages/workflow-bundle/test/central-management.test.js packages/workflow-bundle/test/identifier-lint.test.js
           if ($LASTEXITCODE -ne 0) { throw 'WSL 2 recovery tests failed' }

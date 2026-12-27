@@ -4,15 +4,29 @@ language: en
 
 # workflow-bundle
 
-> **v2.12.3** — Use English for new identifiers, including environment variables and functions. Unaccented Vietnamese and mixed names block handoff.
+> **v2.13.0** — `wfc lint` checks new identifiers in Git changes. Use `wfc lint --staged` for the index. The pre-commit hook is opt-in.
 
 > **v2.11.2** — Claude can compact a session from a subdirectory of the same project. Update both the CLI and each project’s hooks. [Upgrade and rollback instructions](https://github.com/haonh87/Code-Factory/releases/tag/v2.11.2)
 
 > Vietnamese: README.vi.md
 
-`workflow-bundle` is the CLI package for `v2.12.3`. It installs the workflow bundle for Codex or Claude Code, routes requests into an applicable governance lane, scaffolds or validates delivery workflows, supports journaled human approval bundles, and provides exact workflow-state disposition. Applicable gates still require their authorized human reviewers and independent trusted receipts. See the v2.12.3 release record for verification details.
+`workflow-bundle` is the CLI package for `v2.13.0`. It installs the workflow bundle for Codex or Claude Code, routes requests into an applicable governance lane, scaffolds or validates delivery workflows, supports journaled human approval bundles, and provides exact workflow-state disposition. Applicable gates still require their authorized human reviewers and independent trusted receipts. See the v2.13.0 release record for verification details.
 
 Detailed quickstart: [`docs/workflow-bundle-quickstart.md`](../../docs/workflow-bundle-quickstart.md)
+
+## Check new identifiers
+
+Run `wfc lint` or `wfc lint --changed` from a Git checkout to compare working files with HEAD, including nonignored untracked files. Use `--staged` for the exact Git index, including staged exceptions. Use `--all` to also list legacy findings. For CI, fetch the base commit and use `wfc lint --changed --base "$BASE_SHA"`. Add `--json` for structured results. Exit codes are 0 for clean or legacy only, 1 for new matches and 2 for execution errors.
+
+The offline dictionary flags known Vietnamese phrases in ASCII names, including mixed names. Suggestions require review. Counts are compared per file and name, following Git-detected renames. The checker parses JS, TS, JSX, TSX, JSON and JSONC with Babel. It recognizes common declarations in Python and SQL DDL and keys in .env samples, YAML, TOML, INI and properties files. Those readers cover a subset of each format. Unsupported extensions and symlinks are skipped. Supported files over 4 MiB and Babel parse failures produce errors. Keep reviewing names that the dictionary misses.
+
+For a fixed external key, map it to English internally. If needed, commit an exact exception in `.wfc-lint.json` at the Git root.
+
+```json
+{"allow":[{"file":"src/partner.ts","identifier":"maKhachHang","reason":"Partner wire contract"}]}
+```
+
+To opt in per repository, ensure Git can find `wfc` on PATH and run `wfc lint hook install`. Inspect with `wfc lint hook status` or undo with `wfc lint hook remove`. Manage shared hooks from the main checkout. With an existing hook or custom `core.hooksPath`, integrate `wfc lint --staged` manually and propagate its exit status.
 
 ## Manage registered projects on this machine
 
@@ -56,7 +70,7 @@ For a deliberate downgrade, review backups and use the chosen CLI/source with
 and targets explicitly. `update --rollback-context` still restores only the
 previous project integration. Keep canonical context, handoffs and signed receipts.
 
-Install the v2.12.3 CLI before updating managed installations. When using an older
+Install the v2.13.0 CLI before updating managed installations. When using an older
 CLI, select its installed package explicitly with `--repo-root` and inspect source
 and installed versions before updating from an old checkout.
 
@@ -69,10 +83,10 @@ and installed versions before updating from an old checkout.
 
 ## Install
 
-Download `workflow-bundle-2.12.3.tgz` and `SHA256SUMS` from the GitHub Release, verify the SHA-256, then install the local artifact:
+Download `workflow-bundle-2.13.0.tgz` and `SHA256SUMS` from the GitHub Release, verify the SHA-256, then install the local artifact:
 
 ```bash
-npm install -g /absolute/path/to/workflow-bundle-2.12.3.tgz
+npm install -g /absolute/path/to/workflow-bundle-2.13.0.tgz
 wfc help
 wfc version
 ```
@@ -81,7 +95,7 @@ Upgrade from the legacy package:
 
 ```bash
 npm uninstall -g workflow-contracts
-npm install -g /absolute/path/to/workflow-bundle-2.12.3.tgz
+npm install -g /absolute/path/to/workflow-bundle-2.13.0.tgz
 wfc version
 ```
 
@@ -106,7 +120,7 @@ Do not run the old overwrite-based installer over customized native instructions
 Record status and preserve managed backups before downgrade; package rollback and
 project integration rollback are separate. Rehearse on a temporary project first.
 
-## What `v2.12.3` Includes
+## What `v2.13.0` Includes
 
 - workflow bundle install surface via `wfc install|update|status|skills`
 - core authoring CLI via `wfc init|scaffold|validate`
@@ -346,7 +360,7 @@ npm pack
 
 ## Persisted Proposal Recovery
 
-Version 2.12.3 retains explicit `materialize --resume-proposal` from v2.6.4 for eligible unapproved single brownfield proposals, with `change_strategy=none` or `create_new` (full template profile only for `create_new`). Ordinary materialization refuses to overwrite existing reports. Recovery requires either READY/no_conflict with original scaffold actions, or valid Maintainer-signed disposition of all admission concerns. It never signs or approves on the user's behalf.
+Version 2.13.0 retains explicit `materialize --resume-proposal` from v2.6.4 for eligible unapproved single brownfield proposals, with `change_strategy=none` or `create_new` (full template profile only for `create_new`). Ordinary materialization refuses to overwrite existing reports. Recovery requires either READY/no_conflict with original scaffold actions, or valid Maintainer-signed disposition of all admission concerns. It never signs or approves on the user's behalf.
 
 Read `wfc work-item status`, resolve applicable concerns in their owning lane, then hash the current report with `shasum -a 256 work-items/<slug>/<slug>.work-item-report.json`. Pass that hash and a new canonical UUID:
 
@@ -370,7 +384,7 @@ Codex and Claude retain 48 skills, including the five maintenance skills and
 `diagram-design-presentation-adapter` from earlier releases, plus CF-023 validation.
 SEC-01 and SEC-02 remain in tagged source; direct installers and MCP servers are
 outside the workflow tarball. Optional PNG dependencies are provisioned separately.
-See the v2.12.3 release record for verification and rollback.
+See the v2.13.0 release record for verification and rollback.
 npm registry publication is separate.
 
 ## Project lifecycle repair in 2.10.0
@@ -380,7 +394,7 @@ The candidate delivers native project instructions, a portable context reader, c
 After downloading the **published** artifacts and checking SHA256SUMS, install the core tarball, then run from the target project's root:
 
 ```bash
-npm install -g ./workflow-bundle-2.12.3.tgz
+npm install -g ./workflow-bundle-2.13.0.tgz
 wfc install --mode codex --scope both --project-root "$PWD"
 wfc install --mode claude --scope both --project-root "$PWD"
 wfc status --mode codex --project-root "$PWD" --json
