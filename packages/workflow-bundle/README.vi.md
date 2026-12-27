@@ -4,15 +4,29 @@ language: vi
 
 # workflow-bundle
 
-> **v2.12.3** — Dùng tiếng Anh cho định danh mới, kể cả biến môi trường và tên hàm. Nghiêm cấm tên tiếng Việt không dấu và tên trộn. Kiểm tra trước khi bàn giao.
+> **v2.13.0** — `wfc lint` kiểm tra tên mới trong phần thay đổi. Dùng `wfc lint --staged` để kiểm tra nội dung đã stage. Hook pre-commit chỉ được cài khi bạn chọn.
 
 > **v2.11.2** — Claude có thể nén phiên từ thư mục con trong cùng dự án. Hãy cập nhật cả CLI và hook của từng dự án. [Chi tiết và hướng dẫn nâng cấp](https://github.com/haonh87/Code-Factory/releases/tag/v2.11.2)
 
 > Tiếng Anh / English: README.md
 
-`workflow-bundle` là package CLI của `v2.12.3`. Package cài workflow bundle cho Codex hoặc Claude Code, định tuyến request vào governance lane phù hợp, scaffold hoặc validate delivery workflow, hỗ trợ human approval bundle có transaction journal và cung cấp workflow-state disposition chính xác. Gate nào áp dụng vẫn phải có đúng human reviewer có thẩm quyền và một trusted receipt độc lập. Maintainer đã yêu cầu phát hành; kết quả publication được ghi trong release record.
+`workflow-bundle` là package CLI của `v2.13.0`. Package cài workflow bundle cho Codex hoặc Claude Code, định tuyến request vào governance lane phù hợp, scaffold hoặc validate delivery workflow, hỗ trợ human approval bundle có transaction journal và cung cấp workflow-state disposition chính xác. Gate nào áp dụng vẫn phải có đúng human reviewer có thẩm quyền và một trusted receipt độc lập. Maintainer đã yêu cầu phát hành; kết quả publication được ghi trong release record.
 
 Quickstart chi tiết: [`docs/workflow-bundle-quickstart.md`](../../docs/workflow-bundle-quickstart.md)
+
+## Kiểm tra định danh mới
+
+Chạy `wfc lint` hoặc `wfc lint --changed` trong kho Git để so sánh các tệp trên đĩa với HEAD, kể cả tệp mới chưa được Git theo dõi và không bị bỏ qua. Dùng `--staged` để kiểm tra đúng nội dung và ngoại lệ đã đưa vào Git index. Dùng `--all` để liệt kê thêm vi phạm cũ. Trong CI, tải lịch sử chứa commit gốc rồi chạy `wfc lint --changed --base "$BASE_SHA"`. Thêm `--json` để lấy kết quả có cấu trúc. Mã thoát 0 nghĩa là đạt hoặc chỉ có tên cũ, 1 là có vi phạm mới và 2 là lỗi thực thi.
+
+Từ điển ngoại tuyến nhận diện các cụm tiếng Việt không dấu đã biết, kể cả tên trộn tiếng Anh. Cần rà soát gợi ý trước khi đổi tên. Công cụ so sánh số lần xuất hiện theo từng tên trong từng tệp và theo dõi các lần đổi tên tệp mà Git nhận ra. Babel phân tích JS, TS, JSX, TSX, JSON và JSONC. Với Python, SQL DDL, tệp .env mẫu, YAML, TOML, INI và properties, công cụ chỉ nhận diện một số dạng khai báo và khóa thông dụng. Công cụ bỏ qua liên kết tượng trưng và định dạng chưa hỗ trợ, báo lỗi khi Babel không phân tích được hoặc tệp cần kiểm tra lớn hơn 4 MiB. Vẫn cần rà soát thủ công các tên ngoài từ điển.
+
+Với khóa do đối tác quy định, ánh xạ sang tên tiếng Anh trong mã nội bộ. Nếu cần, khai báo ngoại lệ đúng tệp và tên kèm lý do trong `.wfc-lint.json` tại thư mục gốc của kho Git.
+
+```json
+{"allow":[{"file":"src/partner.ts","identifier":"maKhachHang","reason":"Khóa cố định trong hợp đồng đối tác"}]}
+```
+
+Để bật kiểm tra cho từng kho, bảo đảm Git tìm thấy `wfc` trong PATH rồi chạy `wfc lint hook install`. Dùng `wfc lint hook status` để xem trạng thái và `wfc lint hook remove` để gỡ. Quản lý hook dùng chung từ bản checkout chính. Nếu đã có hook hoặc cấu hình `core.hooksPath` riêng, hãy thêm `wfc lint --staged` vào hook hiện có và giữ mã thoát khi lệnh thất bại.
 
 ## Quản lý các dự án trên máy này
 
@@ -56,7 +70,7 @@ Khi chủ đích hạ version, kiểm tra backup rồi dùng CLI/source đã ch�
 `update --rollback-context` vẫn chỉ khôi phục integration project trước đó.
 Giữ nguyên project context, handoff và receipt đã ký.
 
-Cài CLI v2.12.3 trước khi cập nhật các bản cài managed. Nếu còn dùng CLI cũ, truyền
+Cài CLI v2.13.0 trước khi cập nhật các bản cài managed. Nếu còn dùng CLI cũ, truyền
 `--repo-root` trỏ tới package đang cài và kiểm tra version source/installed trước
 khi update từ checkout cũ.
 
@@ -72,7 +86,7 @@ khi update từ checkout cũ.
 Cài package publish:
 
 ```bash
-npm install -g /absolute/path/to/workflow-bundle-2.12.3.tgz
+npm install -g /absolute/path/to/workflow-bundle-2.13.0.tgz
 wfc help
 wfc version
 ```
@@ -81,7 +95,7 @@ Nâng từ package legacy:
 
 ```bash
 npm uninstall -g workflow-contracts
-npm install -g /absolute/path/to/workflow-bundle-2.12.3.tgz
+npm install -g /absolute/path/to/workflow-bundle-2.13.0.tgz
 wfc version
 ```
 
@@ -106,7 +120,7 @@ Không chạy installer cũ lên instructions đã tùy chỉnh vì nó ghi đè
 Ghi lại status và giữ backup; hạ package và khôi phục tích hợp project là hai thao tác
 riêng. Thử trên project tạm trước khi áp dụng.
 
-## What `v2.12.3` Includes
+## What `v2.13.0` Includes
 
 - workflow bundle install surface qua `wfc install|update|status|skills`
 - core authoring CLI qua `wfc init|scaffold|validate`
@@ -340,7 +354,7 @@ npm pack
 
 ## Khôi Phục Proposal Đã Lưu
 
-Phiên bản v2.12.3 giữ `materialize --resume-proposal` từ v2.6.4 cho proposal brownfield đơn chưa được duyệt, hỗ trợ `change_strategy=none` hoặc `create_new` (create_new chỉ dùng template full). Recovery cần hash report hiện tại, UUID operation và disposition có chữ ký Maintainer khi admission còn yêu cầu review. Thành công trả về MATERIALIZED/PENDING_REVIEW, không tự phê duyệt hay cấp quyền ghi.
+Phiên bản v2.13.0 giữ `materialize --resume-proposal` từ v2.6.4 cho proposal brownfield đơn chưa được duyệt, hỗ trợ `change_strategy=none` hoặc `create_new` (create_new chỉ dùng template full). Recovery cần hash report hiện tại, UUID operation và disposition có chữ ký Maintainer khi admission còn yêu cầu review. Thành công trả về MATERIALIZED/PENDING_REVIEW, không tự phê duyệt hay cấp quyền ghi.
 
 Change mới dùng template chuẩn, lock theo change ID và manifest recovery. Retry cùng identity có tính idempotent hoặc sửa projection bị gián đoạn; hash cũ, file đã sửa, identity xung đột và symlink bị từ chối. Không retry sau khi đã author hoặc duyệt, không dùng writer cũ có thể làm mất `materialization_recovery`. Kiểm tra cả tên CHANGE/CR trước khi chọn ID mới vì collision giữa hai cách viết vẫn là hạn chế đã biết.
 
