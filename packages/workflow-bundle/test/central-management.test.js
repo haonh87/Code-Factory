@@ -433,3 +433,29 @@ test("permission failure writing the snapshot leaves target files alone", t => {
   assert.ok(!fs.existsSync(f.helper(0)));
   assert.equal(f.invoke(0, "backup", "list").backups.length, 0);
 });
+
+test("bulk doctor separates homes and global-only hook failures without changing status", t => {
+  const f = setup(t,["claude","codex"]);
+  const state = load(f.registry);
+  state.project_targets = [];
+  state.install_scope = "global";
+  write(f.registry,state);
+  const before = f.invoke(0,"status","--all");
+  f.invoke(0,"lint","agent","install","--mode","claude");
+  const file = path.join(f.home,"settings.json");
+  write(file,{...load(file),disableAllHooks:true});
+  const result = f.invoke(1,"doctor","--all");
+  assert.equal(result.failed,1);
+  assert.equal(result.reports.length,3);
+  for (const r of result.reports) {
+    if (r.mode === "claude") {
+      assert.equal(r.project_root,undefined);
+      assert.equal(r.identifier_hooks.enabled,"disabled");
+    } else assert.equal(r.identifier_hooks.configuration,"absent");
+  }
+  assert.deepEqual(f.invoke(0,"status","--all"),before);
+  fs.renameSync(f.roots[1],f.roots[1]+".moved");
+  const mixed = f.invoke(1,"doctor","--all");
+  assert.equal(mixed.failed,2);
+  assert.ok(mixed.reports.some(r=>r.code==="WFC_ROOT_UNAVAILABLE" && !r.identifier_hooks));
+});

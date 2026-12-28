@@ -4,13 +4,15 @@ language: vi
 
 # workflow-bundle
 
+> **Bản thử nghiệm v2.14.0** hỗ trợ kiểm tra tên trong lúc Codex hoặc Claude sửa mã. Bật riêng từng công cụ bằng `wfc lint agent install --mode codex` hoặc `--mode claude`.
+
 > **v2.13.0** — `wfc lint` kiểm tra tên mới trong phần thay đổi. Dùng `wfc lint --staged` để kiểm tra nội dung đã stage. Hook pre-commit chỉ được cài khi bạn chọn.
 
 > **v2.11.2** — Claude có thể nén phiên từ thư mục con trong cùng dự án. Hãy cập nhật cả CLI và hook của từng dự án. [Chi tiết và hướng dẫn nâng cấp](https://github.com/haonh87/Code-Factory/releases/tag/v2.11.2)
 
 > Tiếng Anh / English: README.md
 
-`workflow-bundle` là package CLI của `v2.13.0`. Package cài workflow bundle cho Codex hoặc Claude Code, định tuyến request vào governance lane phù hợp, scaffold hoặc validate delivery workflow, hỗ trợ human approval bundle có transaction journal và cung cấp workflow-state disposition chính xác. Gate nào áp dụng vẫn phải có đúng human reviewer có thẩm quyền và một trusted receipt độc lập. Maintainer đã yêu cầu phát hành; kết quả publication được ghi trong release record.
+`workflow-bundle` là gói CLI thử nghiệm `v2.14.0`. Package cài workflow bundle cho Codex hoặc Claude Code, định tuyến request vào governance lane phù hợp, scaffold hoặc validate delivery workflow, hỗ trợ human approval bundle có transaction journal và cung cấp workflow-state disposition chính xác. Gate nào áp dụng vẫn phải có đúng human reviewer có thẩm quyền và một trusted receipt độc lập. Maintainer đã yêu cầu phát hành; kết quả publication được ghi trong release record.
 
 Quickstart chi tiết: [`docs/workflow-bundle-quickstart.md`](../../docs/workflow-bundle-quickstart.md)
 
@@ -27,6 +29,32 @@ Với khóa do đối tác quy định, ánh xạ sang tên tiếng Anh trong m�
 ```
 
 Để bật kiểm tra cho từng kho, bảo đảm Git tìm thấy `wfc` trong PATH rồi chạy `wfc lint hook install`. Dùng `wfc lint hook status` để xem trạng thái và `wfc lint hook remove` để gỡ. Quản lý hook dùng chung từ bản checkout chính. Nếu đã có hook hoặc cấu hình `core.hooksPath` riêng, hãy thêm `wfc lint --staged` vào hook hiện có và giữ mã thoát khi lệnh thất bại.
+
+### Tự kiểm tra trong phiên lập trình
+
+Với bản CLI có lệnh `lint agent`, bật riêng cho từng công cụ từ đường dẫn cài ổn định. Cần có Node và Git trong PATH.
+
+```sh
+wfc lint agent install --mode claude
+wfc lint agent install --mode codex
+wfc lint agent status --mode codex
+wfc lint agent remove --mode claude
+```
+
+Mỗi lệnh nhận `--mode codex` hoặc `--mode claude`. Mở phiên mới và duyệt ba lệnh trong `/hooks` của Codex. Trạng thái `configured` chỉ xác nhận đã ghi cấu hình. Trình cài giữ nguyên hook có sẵn và dừng nếu có xung đột. Gỡ hook trước khi di chuyển hoặc xóa CLI. Hook pre-commit của Git hoạt động độc lập.
+
+Hook áp dụng ở cấp người dùng cho các kho Git. Trước lần gọi công cụ phù hợp đầu tiên, bộ kiểm tra lưu mã commit và số lần xuất hiện của các vi phạm cũ theo khóa đã băm. Sau thao tác ghi hoặc chạy lệnh shell, công cụ kiểm tra thay đổi trên đĩa, kể cả tệp mới, rồi gửi vi phạm mới cho trợ lý. Khi sắp kết thúc, công cụ kiểm tra lại và có thể yêu cầu thêm một lượt sửa. Nếu vẫn còn lỗi, công cụ báo lại để tránh lặp vô hạn. Hook không tự đổi tên.
+
+Phạm vi là kho Git chứa thư mục làm việc của sự kiện. Thay đổi đồng thời có thể xuất hiện trong kết quả. Các kho khác, tệp mới bị Git bỏ qua và cú pháp chưa hỗ trợ nằm ngoài phạm vi. Khi kết thúc bình thường, hook xóa mốc so sánh trong `~/.workflow-bundle/lint-sessions`. Mốc quá 24 giờ bị loại ở lần dùng tiếp theo.
+
+### Chuyển đổi và khôi phục
+
+Chạy `wfc doctor --mode codex --json` trong dự án hoặc `wfc doctor --all`. Xem `identifier_hooks` để biết cấu hình, trạng thái bật, Trust, phiên bản và cách xử lý. Mã 0 cho phép trường hợp chưa cài hoặc chưa đủ thông tin (`unknown`). Mã 1 báo lỗi đã xác định. Mã 2 báo sai tham số. Với Codex, mở `/hooks` trong phiên mới để kiểm tra PreToolUse, PostToolUse và Stop. `Trusted` là trạng thái đã duyệt. Chỉ duyệt lệnh sau khi đối chiếu đường dẫn. Claude không có bước Trust này.
+
+1. Nếu thấy `conflict`, sao lưu tệp cấu hình và giữ lại bản cũ. Kiểm tra `CODEX_HOME/hooks.json` hoặc `CLAUDE_CONFIG_DIR/settings.json`. Thư mục mặc định là `~/.codex` và `~/.claude`.
+2. Với bản thử cục bộ, chạy `node ~/.workflow-bundle/identifier-review/workflow-lint.js agent remove --mode codex` bằng bản cũ. Với Claude, thay `codex` bằng `claude`. Nếu lệnh từ chối, dừng lại và kiểm tra phần đã chỉnh sửa.
+3. Cài từ đường dẫn cố định bằng `wfc lint agent install --mode codex`, rồi kiểm tra lại bằng `doctor` và `/hooks`. Lặp lại riêng cho Claude nếu cần.
+4. Để quay lại, dùng CLI v2.14.0 gỡ các mục vừa cài bằng `wfc lint agent remove --mode codex`. Khôi phục CLI v2.13.0 đã kiểm tra SHA-256, dùng bản thử cũ với `agent install` nếu trước đó đã bật. Đối chiếu cấu hình, Trust và hook pre-commit trước khi xóa bản mới.
 
 ## Quản lý các dự án trên máy này
 

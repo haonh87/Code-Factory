@@ -4,6 +4,8 @@ language: vi
 
 # Code-Factory — Hướng dẫn onboarding (Tiếng Việt)
 
+> **v2.14.0** hỗ trợ kiểm tra tên khi Codex hoặc Claude sửa mã. Bật riêng từng công cụ bằng `wfc lint agent install --mode codex` hoặc `--mode claude`. Xem [hướng dẫn chuyển đổi và khôi phục](../releases/workflow-bundle-v2.14.0.md).
+
 > **v2.13.0** — `wfc lint` kiểm tra tên mới trong phần thay đổi. Dùng `wfc lint --staged` để kiểm tra nội dung đã stage. Hook pre-commit chỉ được cài khi bạn chọn.
 
 > **v2.11.2** — Claude có thể nén phiên từ thư mục con trong cùng dự án. Hãy cập nhật cả CLI và hook của từng dự án. [Chi tiết và hướng dẫn nâng cấp](https://github.com/haonh87/Code-Factory/releases/tag/v2.11.2)
@@ -17,9 +19,9 @@ language: vi
 ## Repo này là gì
 
 Code-Factory (repo "AI Agent Ops") lưu trữ **policy, workflow, skill và adapter** cho các tác vụ AI agent.
-Phiên bản vá là `workflow-bundle v2.13.0`: một workflow bundle cài được cho Codex và Claude Code,
+Phiên bản hiện tại là `workflow-bundle v2.14.0`: một workflow bundle cài được cho Codex và Claude Code,
 cho phép agent chủ động đề xuất `work-item` và `change`, còn **human giữ quyền approve** ở các gate
-trước khi delivery tiếp tục. Xem [hồ sơ phát hành v2.13.0](../releases/workflow-bundle-v2.13.0.md)
+trước khi delivery tiếp tục. Xem [hồ sơ phát hành v2.14.0](../releases/workflow-bundle-v2.14.0.md)
 để kiểm tra artifact, checksum, giới hạn và rollback.
 
 Tagline cộng đồng: **"The Charter for Governed AI Delivery"**.

@@ -8,6 +8,7 @@ const { inspect } = require("./identifier-syntax");
 const usage = [
   "wfc lint [--changed | --staged | --all] [--base SHA] [--json] [--project-root PATH]",
   "wfc lint hook install|status|remove",
+  "wfc lint agent install|status|remove --mode codex|claude  (user hooks for Git working trees)",
   "Default: working changes since HEAD including nonignored untracked files.",
   "Only new findings block. --all includes legacy findings. --staged uses the index.",
   "Exceptions: .wfc-lint.json with allow entries containing file, identifier and reason.",
@@ -29,8 +30,7 @@ function exceptions(text) {
   }));
 }
 
-function lint(repo, options) {
-  const snapshot = repo.scan(options);
+function lint(snapshot, options = {}) {
   const allow = exceptions(snapshot.config);
   const findings = [], errors = [];
   let scanned = 0, excluded = 0, blocked = 0;
@@ -70,25 +70,34 @@ function lint(repo, options) {
 function main(args) {
   let report;
   try {
-    const { values, positionals } = parseArgs({args, allowPositionals:true, options:{
+    const { values, positionals, tokens } = parseArgs({args, tokens:true, allowPositionals:true, options:{
       changed:{type:"boolean"}, staged:{type:"boolean"}, all:{type:"boolean"}, json:{type:"boolean"},
-      help:{type:"boolean",short:"h"}, base:{type:"string"}, "project-root":{type:"string"},
+      mode:{type:"string"}, help:{type:"boolean",short:"h"}, base:{type:"string"}, "project-root":{type:"string"},
     }});
     if (values.help) { console.log(usage); return; }
     if ([values.staged,values.changed,values.all].filter(Boolean).length > 1 ||
         (values.staged && values.base !== undefined)) throw new Error(usage);
-    const repo = repository(path.resolve(values["project-root"] || "."));
-    if (positionals.length) {
+    if (positionals[0] === "agent") {
+      if (positionals.length !== 2 || tokens.filter(t => t.name === "mode").length !== 1 || Object.keys(values).some(k => !["mode","json"].includes(k)))
+        throw new Error(usage);
+      report = require("./identifier-agent-config").manage(values.mode, positionals[1]);
+    } else if (values.mode !== undefined) {
+      throw new Error(usage);
+    } else if (positionals.length) {
       if (positionals.length !== 2 || positionals[0] !== "hook" || values.staged || values.all ||
           values.changed || values.base !== undefined) throw new Error(usage);
-      report = repo.hook(positionals[1]);
-    } else report = lint(repo, values);
+      report = repository(path.resolve(values["project-root"] || ".")).hook(positionals[1]);
+    } else report = lint(repository(path.resolve(values["project-root"] || ".")).scan(values), values);
   } catch (e) {
     report = { errors: [{ message: e.code ? "Cannot run lint. Check arguments, files and permissions." : e.message }] };
   }
   process.exitCode = report.errors?.length ? 2 : report.blocked ? 1 : 0;
   if (args.includes("--json")) console.log(JSON.stringify(report, null, 2));
-  else if (report.hook) console.log("pre-commit " + report.hook);
+  else if (report.agent) {
+    console.log(report.mode, report.agent, report.file);
+    if (report.mode === "codex" && report.agent === "configured")
+      console.log("Review and trust the three hooks in /hooks before use.");
+  } else if (report.hook) console.log("pre-commit " + report.hook);
   else {
     for (const item of report.findings || [])
       console.log(JSON.stringify(item.file) + ":" + item.line, item.severity, item.identifier, "->", item.suggestion);
@@ -97,4 +106,5 @@ function main(args) {
       console.log("Scanned",report.scanned,"files. Blocked",report.blocked,"Exempt",report.excluded,"Errors",report.errors.length);
   }
 }
-main(process.argv.slice(2));
+if (require.main === module) main(process.argv.slice(2));
+module.exports = { lint };

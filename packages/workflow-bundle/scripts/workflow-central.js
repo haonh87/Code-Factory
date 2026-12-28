@@ -6,7 +6,8 @@ const { parseArgs } = require("node:util");
 const { version } = require("../package.json");
 const { resolveRuntimeHome } = require("./workflow-bundle-utils");
 const { getRuntimeContext, assertUpdateVersions } = require("./workflow-bundle-cli");
-const { inspect } = require("./workflow-doctor");
+const { inspect, withIdentifierHooks, printIdentifierHooks } = require("./workflow-doctor");
+const { diagnose } = require("./identifier-agent-config");
 const { install, read, safe } = require("./workflow-project-context");
 const { restore } = require("./workflow-repair");
 const backup = require("./workflow-backup");
@@ -243,8 +244,12 @@ function execute(action, args) {
   const dry = !!args["dry-run"];
   if (["doctor", "status"].includes(action)) {
     for (const runtime of runtimes) {
+      const hooks = action === "doctor" ? diagnose(runtime.mode, runtime.home, version) : null;
       for (const root of runtime.roots.length ? runtime.roots : runtime.state.install_scope === "global" ? [null] : []) {
-        try { reports.push(report(action, runtime, root)); }
+        try {
+          const target = report(action, runtime, root);
+          reports.push(hooks ? withIdentifierHooks(target, hooks) : target);
+        }
         catch { reports.push({ mode: runtime.mode, project_root: root, status: "error", code: "WFC_INSPECTION_FAILED" }); }
       }
     }
@@ -294,6 +299,7 @@ function main(action, argv) {
     if (result.total_bytes !== undefined) console.log("bytes=" + result.total_bytes, "remaining=" + (result.remaining_bytes ?? result.total_bytes));
     for (const r of result.reports || []) {
       console.log(r.mode, r.status, JSON.stringify(r.project_root || r.runtime_home), JSON.stringify(r.versions || {}));
+      if (r.identifier_hooks) printIdentifierHooks(r.identifier_hooks);
       if (r.message) console.log(r.message);
       for (const c of r.checks || []) if (c.action) console.log(c.code, c.message, c.action);
     }

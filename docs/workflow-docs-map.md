@@ -4,6 +4,8 @@ language: en
 
 # Workflow Docs Map
 
+> **v2.14.0** adds optional identifier checks during Codex and Claude edits. Use `wfc lint agent install --mode codex` or `--mode claude`. See [migration and rollback](releases/workflow-bundle-v2.14.0.md).
+
 > **v2.13.0** — `wfc lint` checks new identifiers in Git changes. Use `wfc lint --staged` for the index. The pre-commit hook is opt-in.
 
 > **v2.11.2** — Claude can compact a session from a subdirectory of the same project. Update both the CLI and each project’s hooks. [Upgrade and rollback instructions](https://github.com/haonh87/Code-Factory/releases/tag/v2.11.2)
@@ -14,7 +16,7 @@ This document separates the public onboarding path of `workflow-bundle v2.10.2` 
 
 ## Public Onboarding Docs
 
-This is the set to read when reviewing the `v2.13.0` release.
+This is the set to read when reviewing the `v2.14.0` release.
 
 1. [`../README.md`](../README.md)
 2. [`publish-surface.md`](publish-surface.md)

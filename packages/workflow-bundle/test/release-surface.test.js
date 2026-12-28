@@ -3,6 +3,7 @@ const root=path.resolve(__dirname,'../../..');
 const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const sha=p=>crypto.createHash('sha256').update(fs.readFileSync(path.join(root,p))).digest('hex');
 const frozenReleaseDigests = {
+  "docs/releases/workflow-bundle-v2.13.0.md": "996e23dd276aaf2673602aa0008027de6b688ec56160714d4613483ef40f5104",
   "docs/releases/workflow-bundle-v2.12.3.md": "bda4368506102c8ee17a32c8b7a0daa057d4e5dbd6e862d0bbf0930dd8e0785e",
   "docs/releases/workflow-bundle-v2.12.2.md": "1ed7ef28e0162369acefd13322ac20d3b31f5358ff0a823df005393e25c052b3",
   "docs/releases/workflow-bundle-v2.12.1.md": "ba02776daf2d9a62cb20cdbe7eba150c35381e6350fd3287b7ae6e873e89e430",
@@ -39,8 +40,8 @@ const installerDigests = {
   "adapters/codex/install-codex-workflow.ps1": "859c41118ae1a9c3e8d0bf6154e7d00083a999dae08eb81b0eb60f818f475afa"
 };
 for(const [p,h] of Object.entries({...frozenReleaseDigests,...installerDigests}))assert.equal(sha(p),h,'Historical/installer drift: '+p);
-for(const p of ['workflow-bundle.manifest.json','packages/workflow-bundle/workflow-bundle.manifest.json'])assert.equal(JSON.parse(read(p)).bundleVersion,'2.13.0');
-assert.equal(JSON.parse(read('packages/workflow-bundle/package.json')).version,'2.13.0');
+for(const p of ['workflow-bundle.manifest.json','packages/workflow-bundle/workflow-bundle.manifest.json'])assert.equal(JSON.parse(read(p)).bundleVersion,'2.14.0');
+assert.equal(JSON.parse(read('packages/workflow-bundle/package.json')).version,'2.14.0');
 assert(read('packages/workflow-bundle/bin/wfc.js').includes('Public v2.13.0 Flow:'));
 const docs=['README.md','README.vi.md','packages/workflow-bundle/README.md','packages/workflow-bundle/README.vi.md','.claude/CLAUDE.md','docs/publish-surface.md','docs/publish-surface.vi.md','docs/workflow-docs-map.md','docs/workflow-docs-map.vi.md','docs/workflow-bundle-quickstart.md','docs/workflow-bundle-quickstart.vi.md'];
 for(const p of docs){
@@ -59,6 +60,10 @@ for(const mode of ['codex','claude']){
 const note=read('docs/releases/workflow-bundle-v2.9.0.md');
 for(const term of ['task_contract_version: 1','A1','A2','48 managed skills','SEC-01','SEC-02','CF-023','## Compatibility','## Known Limitations','## Verification','## Rollback','## Release Gates','397108e725d22111f328fd5d7bc5765090d7f5e441eb3256860b1a3e579e0d1f'])assert(note.includes(term),'Release record missing '+term);
 assert(!/\bTODO\b|\bTBD\b/.test(note));
-console.log('PASS: v2.13.0 candidate and v2.9.0 release record, 48-skill inventory, source/package boundaries and immutable history/installers.');
+console.log('PASS: v2.14.0 candidate and v2.9.0 release record, 48-skill inventory, source/package boundaries and immutable history/installers.');
 
-for (const p of ["README.md", "README.vi.md", "packages/workflow-bundle/README.md"]) assert(read(p).includes("2.13.0"), p + " candidate identity");
+for (const p of ["README.md", "README.vi.md", "packages/workflow-bundle/README.md", "packages/workflow-bundle/README.vi.md"]) assert(read(p).includes("2.14.0"), p + " candidate identity");
+for (const p of ["packages/workflow-bundle/README.md","packages/workflow-bundle/README.vi.md","docs/releases/workflow-bundle-v2.14.0.md"]) {
+  for (const term of ["wfc lint agent install","identifier_hooks","identifier-review/workflow-lint.js agent remove","/hooks","v2.13.0"])
+    assert(read(p).includes(term),p + " missing " + term);
+}
