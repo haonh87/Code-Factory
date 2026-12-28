@@ -181,3 +181,227 @@ test("commits and nested invocation honor the Git root, with no implicit hook in
   assert.equal(f.lint(1,"--staged").findings[0].identifier,"maDonHang");
   assert.equal(f.lint(0,"--changed").scanned,1);
 });
+
+function agentFixture(t, mode) {
+  const f = project(t);
+  const home = fs.mkdtempSync(path.join(os.tmpdir(), "wfc agent "));
+  t.after(() => fs.rmSync(home, { recursive: true, force: true }));
+  Object.assign(f.env, { HOME: home, USERPROFILE: home, CODEX_HOME: path.join(home, ".codex"),
+    CLAUDE_CONFIG_DIR: path.join(home, ".claude") });
+  const config = path.join(home, mode === "codex" ? ".codex/hooks.json" : ".claude/settings.json");
+  fs.mkdirSync(path.dirname(config));
+  const manage = (action, code = 0) => f.lint(code, "agent", action, "--mode", mode);
+  const read = () => JSON.parse(fs.readFileSync(config, "utf8"));
+  function fire(event, extra = {}) {
+    const group = read().hooks[event].find(g => g.hooks.some(h => h.command.includes("identifier-agent.js")));
+    const payload = { session_id: "session-1", cwd: f.root, hook_event_name: event,
+      tool_name: mode === "codex" ? "apply_patch" : "Write", ...extra };
+    const result = spawnSync(group.hooks[0].command, { cwd:f.root, shell:true, env:f.env,
+      input:JSON.stringify(payload), encoding:"utf8", timeout:15000 });
+    assert.equal(result.status, 0, result.stderr);
+    return JSON.parse(result.stdout);
+  }
+  return { ...f, config, manage, read, fire, home };
+}
+
+for (const mode of ["codex", "claude"]) {
+  test(mode + " live review catches only new names and rechecks before handoff", t => {
+    const f = agentFixture(t, mode);
+    f.write("old.js", "const donHang = 1;");
+    f.git("add", ".");
+    f.git("commit", "-qm", "base");
+    f.write("dirty.ts", "let maDonHang = 1;");
+    f.manage("install");
+    assert.deepEqual(f.fire("PreToolUse"), {});
+    f.write("orders.ts", "const maKhachHang = 'PRIVATE_VALUE';");
+    const feedback = f.fire("PostToolUse");
+    assert.equal(feedback.hookSpecificOutput.hookEventName,"PostToolUse");
+    assert.equal(feedback.decision, undefined);
+    assert.match(feedback.hookSpecificOutput.additionalContext, /orders\.ts:1.*maKhachHang.*customerId/);
+    assert.doesNotMatch(JSON.stringify(feedback), /PRIVATE_VALUE|maDonHang|donHang/);
+    assert.deepEqual(f.fire("Stop",{session_id:"different"}),{});
+    f.fire("PreToolUse");
+    f.git("add","orders.ts");
+    f.git("commit","-qm","during the turn");
+    const stop = f.fire("Stop");
+    assert.equal(stop.decision, "block");
+    assert.match(stop.reason, /customerId/);
+    f.write("orders.ts","const customerId = 'PRIVATE_VALUE';");
+    assert.deepEqual(f.fire("PostToolUse"),{});
+    assert.deepEqual(f.fire("Stop",{stop_hook_active:true}),{});
+    assert.deepEqual(f.fire("Stop"),{});
+  });
+
+  test(mode + " agent configuration preserves unrelated hooks and rejects drift", t => {
+    const f = agentFixture(t, mode);
+    const existing = { other: true, hooks:{Stop:[{hooks:[{type:"command",command:"echo existing"}]}]} };
+    fs.writeFileSync(f.config, JSON.stringify(existing));
+    assert.equal(f.manage("status").agent,"absent");
+    f.manage("install");
+    f.manage("install");
+    const installed = f.read();
+    assert.equal(installed.hooks.Stop.length,2);
+    for (const event of ["PreToolUse","PostToolUse"]) {
+      const groups = installed.hooks[event];
+      assert.equal(groups.length,1);
+      assert.match(mode === "codex" ? "apply_patch" : "Edit",new RegExp(groups[0].matcher));
+      assert.match("Bash",new RegExp(groups[0].matcher));
+      assert.doesNotMatch("Read",new RegExp(groups[0].matcher));
+    }
+    assert.equal(f.manage("status").agent,"configured");
+    f.manage("remove");
+    assert.deepEqual(f.read(),existing);
+    installed.hooks.Stop[1].hooks[0].timeout = 90;
+    fs.writeFileSync(f.config,JSON.stringify(installed));
+    f.manage("remove",2);
+    f.manage("install",2);
+    assert.deepEqual(f.read(),installed);
+  });
+}
+
+test("live review handles first commit, exceptions, parse errors and stop loop protection", t => {
+  const f = agentFixture(t,"claude");
+  f.manage("install");
+  f.fire("PreToolUse",{tool_name:"Bash"});
+  f.write(".env.example","MA_KHACH_HANG=PRIVATE_VALUE");
+  f.write("external.json",'{"donHang":1}');
+  f.write(".wfc-lint.json",JSON.stringify({allow:[{file:"external.json",identifier:"donHang",reason:"Partner"}]}));
+  f.write("bad.ts","const PRIVATE_VALUE = ");
+  const post = f.fire("PostToolUse",{tool_name:"Bash"}).hookSpecificOutput.additionalContext;
+  assert.match(post,/CUSTOMER_ID/);
+  assert.match(post,/bad\.ts/);
+  assert.doesNotMatch(post,/PRIVATE_VALUE|donHang/);
+  assert.equal(f.fire("Stop").decision,"block");
+  const second = f.fire("Stop",{stop_hook_active:true});
+  assert.equal(second.decision,undefined);
+  assert.match(second.systemMessage,/CUSTOMER_ID/);
+  assert.deepEqual(f.fire("Stop"),{});
+  assert.deepEqual(f.fire("PreToolUse",{cwd:f.home}),{});
+  assert.deepEqual(f.fire("PostToolUse",{cwd:f.home}),{});
+});
+
+test("invalid agent settings and mixed CLI modes leave settings untouched", t => {
+  const f = agentFixture(t, "claude");
+  for (const value of ["{", '{"hooks":[]}', '{"hooks":{"Stop":false}}','{"disableAllHooks":true}']) {
+    fs.writeFileSync(f.config,value);
+    f.manage("install",2);
+    assert.equal(fs.readFileSync(f.config,"utf8"),value);
+  }
+  f.lint(2,"agent","install","--mode","claude","--staged");
+  f.lint(2,"agent","install","--mode","unknown");
+  f.lint(2,"--mode","codex");
+});
+
+test("session data stays outside source and excludes code, keys and tool responses", t => {
+  const f = agentFixture(t, "codex");
+  f.manage("install");
+  f.write(".env.example","MA_KHACH_HANG=PRIVATE_VALUE");
+  f.fire("PreToolUse",{tool_input:{command:"PRIVATE_COMMAND"}});
+  const directory = path.join(f.home,".workflow-bundle","lint-sessions");
+  const [file] = fs.readdirSync(directory);
+  assert.match(file,/^[a-f0-9]{64}\.json$/);
+  assert.doesNotMatch(fs.readFileSync(path.join(directory,file),"utf8"),/MA_KHACH_HANG|PRIVATE|\.env/);
+  f.write("new.ts","const getDonHangById = () => 0;");
+  f.fire("PostToolUse",{tool_response:"PRIVATE_RESPONSE"});
+  assert.equal(f.fire("Stop").decision,"block");
+  assert.equal(f.fire("Stop").decision,undefined);
+  assert.deepEqual(fs.readdirSync(directory),[]);
+});
+
+test("custom home ignores unrelated metadata and refuses malformed, moved or duplicate commands", t => {
+  const f = agentFixture(t, "codex");
+  const home = f.env.CODEX_HOME = path.join(f.home, "custom");
+  fs.mkdirSync(home);
+  const file = path.join(home, "hooks.json");
+  const other = { hooks: { Stop: [{hooks:[{type:"command",command:"echo ok",statusMessage:"identifier-agent.js"}]}] } };
+  fs.writeFileSync(file, JSON.stringify(other));
+  assert.equal(f.manage("install").file, file);
+  const bytes = fs.readFileSync(file, "utf8");
+  const original = fs.statSync(file);
+  f.manage("status");
+  assert.equal(fs.statSync(file).ino, original.ino);
+  assert.equal(fs.readFileSync(file, "utf8"), bytes);
+  const group = JSON.parse(bytes).hooks.Stop[1];
+  f.manage("remove");
+  f.manage("remove");
+  assert.deepEqual(JSON.parse(fs.readFileSync(file)), other);
+  for (const entries of [[null], [{hooks:42}], [group,group],
+    [{hooks:[{type:"command",command:'node "/pilot/identifier-agent.js" codex'}]}]]) {
+    const value = JSON.stringify({hooks:{Stop:entries}});
+    fs.writeFileSync(file,value);
+    for (const action of ["install","remove","status"]) f.manage(action,2);
+    assert.equal(fs.readFileSync(file,"utf8"),value);
+  }
+  assert.equal(fs.existsSync(f.config),false);
+  fs.unlinkSync(file);
+  fs.symlinkSync(f.config, file);
+  f.manage("install",2);
+  assert.equal(fs.existsSync(f.config),false);
+  f.lint(2,"agent","install","--mode","claude","--mode","codex");
+});
+
+test("refuse a concurrent settings edit before replacing the file", t => {
+  const f = agentFixture(t,"claude");
+  fs.writeFileSync(f.config,"{}");
+  const script = `
+    const fs = require("node:fs");
+    const write = fs.writeFileSync;
+    fs.writeFileSync = (file,...args) => {
+      write(file,...args);
+      if (file.endsWith(".tmp")) write(process.argv[1], '{"edited":true}');
+    };
+    require(process.argv[2]).manage("claude","install");`;
+  const result = f.run(process.execPath,["-e",script,f.config,path.join(pkg,"scripts/identifier-agent-config.js")]);
+  assert.notEqual(result.status,0);
+  assert.match(result.stderr,/changed during update/);
+  assert.deepEqual(f.read(),{edited:true});
+  assert.deepEqual(fs.readdirSync(path.dirname(f.config)),["settings.json"]);
+});
+
+test("preexisting parse errors remain visible without blocking and failed Stop clears the baseline", t => {
+  const f = agentFixture(t,"codex");
+  f.manage("install");
+  f.write("broken.ts","const PRIVATE_VALUE = ");
+  f.fire("PreToolUse");
+  const post = JSON.stringify(f.fire("PostToolUse"));
+  assert.match(post,/broken\.ts/);
+  assert.doesNotMatch(post,/PRIVATE_VALUE/);
+  assert.match(f.fire("Stop").systemMessage,/broken\.ts/);
+  f.fire("PreToolUse");
+  f.write(".wfc-lint.json","{");
+  assert.match(f.fire("Stop").systemMessage,/wfc lint/);
+  assert.deepEqual(fs.readdirSync(path.join(f.home,".workflow-bundle","lint-sessions")),[]);
+});
+
+test("refuse duplicate JSON keys, unsafe parent links and non-roundtripping settings", t => {
+  const f = agentFixture(t,"claude");
+  for (const text of ['{"hooks":{"Stop":[],"\\u0053top":[]}}','{"id":9007199254740993}', '{"hooks":{"Stop":[{"hooks":[{}]}]}}']) {
+    fs.writeFileSync(f.config,text);
+    f.manage("install",2);
+    assert.equal(fs.readFileSync(f.config,"utf8"),text);
+  }
+  const alias = path.join(f.home,"alias");
+  fs.symlinkSync(path.dirname(f.config),alias,"dir");
+  f.env.CLAUDE_CONFIG_DIR = path.join(alias,"nested");
+  f.manage("install",2);
+  assert.equal(fs.existsSync(f.env.CLAUDE_CONFIG_DIR),false);
+});
+
+test("stale sessions expire and an initial empty repository stays pinned after commit", t => {
+  const f = agentFixture(t,"codex");
+  f.manage("install");
+  f.fire("PreToolUse");
+  const dir = path.join(f.home,".workflow-bundle","lint-sessions");
+  const file = path.join(dir,fs.readdirSync(dir)[0]);
+  fs.utimesSync(file,0,0);
+  assert.match(f.fire("PostToolUse").systemMessage,/wfc lint/);
+  assert.equal(fs.existsSync(file),false);
+  f.fire("PreToolUse");
+  f.write("order.ts","const orderId = 0;");
+  f.git("add","order.ts");
+  f.git("commit","-qm","first");
+  assert.equal(JSON.parse(fs.readFileSync(file)).base,null);
+  f.write("broken.ts","const =");
+  assert.match(f.fire("Stop").systemMessage,/broken\.ts/);
+  assert.equal(fs.existsSync(file),false);
+});

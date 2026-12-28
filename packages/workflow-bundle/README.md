@@ -4,13 +4,15 @@ language: en
 
 # workflow-bundle
 
+> **v2.14.0 candidate** adds optional identifier checks while Codex or Claude edits code. Opt in with `wfc lint agent install --mode codex` or `--mode claude`.
+
 > **v2.13.0** — `wfc lint` checks new identifiers in Git changes. Use `wfc lint --staged` for the index. The pre-commit hook is opt-in.
 
 > **v2.11.2** — Claude can compact a session from a subdirectory of the same project. Update both the CLI and each project’s hooks. [Upgrade and rollback instructions](https://github.com/haonh87/Code-Factory/releases/tag/v2.11.2)
 
 > Vietnamese: README.vi.md
 
-`workflow-bundle` is the CLI package for `v2.13.0`. It installs the workflow bundle for Codex or Claude Code, routes requests into an applicable governance lane, scaffolds or validates delivery workflows, supports journaled human approval bundles, and provides exact workflow-state disposition. Applicable gates still require their authorized human reviewers and independent trusted receipts. See the v2.13.0 release record for verification details.
+`workflow-bundle` is the CLI package for the `v2.14.0` candidate. It installs the workflow bundle for Codex or Claude Code, routes requests into an applicable governance lane, scaffolds or validates delivery workflows, supports journaled human approval bundles, and provides exact workflow-state disposition. Applicable gates still require their authorized human reviewers and independent trusted receipts. See the v2.13.0 release record for verification details.
 
 Detailed quickstart: [`docs/workflow-bundle-quickstart.md`](../../docs/workflow-bundle-quickstart.md)
 
@@ -27,6 +29,30 @@ For a fixed external key, map it to English internally. If needed, commit an exa
 ```
 
 To opt in per repository, ensure Git can find `wfc` on PATH and run `wfc lint hook install`. Inspect with `wfc lint hook status` or undo with `wfc lint hook remove`. Manage shared hooks from the main checkout. With an existing hook or custom `core.hooksPath`, integrate `wfc lint --staged` manually and propagate its exit status.
+
+### Automatic checks during a coding session
+
+With a CLI build containing `lint agent`, opt in separately for each local harness. Install from a stable path with Node and Git on PATH.
+
+```sh
+wfc lint agent install --mode claude
+wfc lint agent install --mode codex
+wfc lint agent status --mode codex
+wfc lint agent remove --mode claude
+```
+
+Use either mode for each operation. Start fresh sessions and review the three Codex commands in `/hooks`. Configured status only confirms the definitions. The installer preserves existing hooks and rejects conflicts. Remove these entries before moving or deleting this CLI. Git pre-commit settings are independent.
+
+User hooks apply to Git checkouts. Before the first matching tool, the checker records the initial commit and hashed counts of existing findings. After edits and shell commands it scans working changes, including untracked files, and sends new findings to the assistant. Stop rechecks and can request one correction pass. Remaining issues are reported without an infinite loop. No automatic renames occur. The checker uses the repository containing the event working directory. Concurrent edits there can appear in the report. Work outside that repository, ignored untracked files and unsupported syntax are outside coverage. A normal stop clears the baseline under `~/.workflow-bundle/lint-sessions`. Baselines older than 24 hours are discarded on next use.
+
+### Migration and rollback
+
+Run `wfc doctor --mode codex --json` in the project or `wfc doctor --all`. Check `identifier_hooks` for configuration, enablement, trust, version and recovery guidance. Exit 0 allows absent or unknown evidence. Confirmed problems return 1 and invalid arguments return 2. In a fresh Codex session, open `/hooks` and inspect PreToolUse, PostToolUse and Stop. `Trusted` means already reviewed. Approve only after checking each command path. Claude has no equivalent trust step.
+
+1. On `conflict`, back up the settings and keep the old runtime. Inspect `CODEX_HOME/hooks.json` or `CLAUDE_CONFIG_DIR/settings.json`, normally under `~/.codex` or `~/.claude`.
+2. For the local pilot run `node ~/.workflow-bundle/identifier-review/workflow-lint.js agent remove --mode codex`. Substitute `claude` to manage Claude independently. Stop and review edited entries if removal fails.
+3. From a stable installation run `wfc lint agent install --mode codex`. Recheck doctor and review trust in `/hooks`. Repeat separately for Claude if needed.
+4. To roll back, use the v2.14.0 CLI to run `wfc lint agent remove --mode codex`. Restore the checksum-verified v2.13.0 CLI and use the former pilot with `agent install` if previously enabled. Verify definitions, trust and pre-commit before retiring the new runtime.
 
 ## Manage registered projects on this machine
 

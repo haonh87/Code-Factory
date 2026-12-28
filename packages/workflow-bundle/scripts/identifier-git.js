@@ -70,7 +70,7 @@ function repository(cwd) {
     const ref = options.base || "HEAD";
     if (options.base !== undefined && !/^[a-fA-F0-9]{7,64}$/.test(options.base))
       throw new Error("--base requires a commit SHA");
-    const base = git(["rev-parse","--verify","--quiet",ref+"^{commit}"],true)?.trim();
+    const base = options.emptyBase ? null : git(["rev-parse","--verify","--quiet",ref+"^{commit}"],true)?.trim();
     if (!base && options.base) throw new Error("Missing base commit. Fetch full history.");
     const tracked = new Map(), old = new Map(), changed = new Map();
     for (const record of records(["ls-files","--stage","-z"])) {
@@ -96,7 +96,7 @@ function repository(cwd) {
     const files = options.all ? new Set([...tracked.keys(),...changed.keys()]) : new Set(changed.keys());
     const read = file => staged ? (tracked.has(file) ? blob(tracked.get(file)) : null) : working(file);
     const config = read(configName);
-    return { config, files: [...files].filter(file => file !== configName && syntax(file)).sort(),
+    return { base: base || null, config, files: [...files].filter(file => file !== configName && syntax(file)).sort(),
       read, previous(file) {
         if (!changed.has(file)) return { unchanged: true };
         const before = changed.get(file);
@@ -104,7 +104,7 @@ function repository(cwd) {
         return { file: before, source: blob(old.get(before)) };
       } };
   }
-  return { hook, scan };
+  return { hook, scan, root: cwd };
 }
 
 module.exports = { repository };

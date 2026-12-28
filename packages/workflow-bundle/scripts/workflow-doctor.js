@@ -8,6 +8,7 @@ const { isDeepStrictEqual } = require("node:util");
 const { parseCliArgs } = require("./workflow-validator-utils");
 const { resolveRuntimeHome } = require("./workflow-bundle-utils");
 const { read, safe, blockOf, hookEvents, managedHook, managedCommandCount } = require("./workflow-project-context");
+const { diagnose, nativeHome } = require("./identifier-agent-config");
 const { version } = require("../package.json");
 
 const usage = "wfc doctor [--mode claude|codex] [--project-root PATH] [--runtime-home PATH] [--json]";
@@ -178,6 +179,24 @@ function inspect(mode, root, args) {
   return { status, mode, project_root: root, cwd: process.cwd(), runtime_home: home, versions, node, checks };
 }
 
+// Apply the optional check only to doctor. Shared inspection also serves status.
+function withIdentifierHooks(report, verdict) {
+  const hooks = {...verdict};
+  if (report.mode === "claude" && ["configured","partial"].includes(hooks.configuration) &&
+      report.checks?.some(check => check.code === "WFC_HOOKS_DISABLED")) {
+    hooks.enabled = "disabled";
+    hooks.action = [hooks.action,"Review disableAllHooks in project settings."].filter(Boolean).join(" ");
+  }
+  const failed = ["invalid","conflict","partial"].includes(hooks.configuration) ||
+    hooks.enabled === "disabled" || hooks.trust === "untrusted" || hooks.version === "mismatch";
+  return {...report, status:failed ? "error" : report.status, identifier_hooks:hooks};
+}
+
+function printIdentifierHooks(hooks) {
+  console.log("identifier_hooks", "configuration=" + hooks.configuration, "enabled=" + hooks.enabled,
+    "trust=" + hooks.trust, "version=" + hooks.version, hooks.action || "");
+}
+
 function main() {
   const args = parseCliArgs(process.argv.slice(2));
   if (args.help) return console.log(usage);
@@ -188,17 +207,22 @@ function main() {
   const root = args["project-root"] ? fs.realpathSync(args["project-root"]) : discoverRoot(process.cwd());
   if (!fs.statSync(root).isDirectory()) throw new Error(usage);
   const selected = args.mode ? [args.mode] : installedModes(root);
-  const reports = (selected.length ? selected : ["codex"]).map((mode) => inspect(mode, root, args));
+  const reports = (selected.length ? selected : ["codex"]).map((mode) => {
+    const report = inspect(mode, root, args);
+    const explicit = args["runtime-home"] || args[mode + "-home"];
+    return withIdentifierHooks(report, diagnose(mode, explicit ? report.runtime_home : nativeHome(mode), version));
+  });
   if (args.json) console.log(JSON.stringify(reports.length === 1 ? reports[0] : reports, null, 2));
   else for (const r of reports) {
     console.log(r.mode + " " + r.status.toUpperCase() + " | root=" + JSON.stringify(root) + " cwd=" + JSON.stringify(r.cwd));
     console.log("Node " + r.node.version + " | CLI " + version + " | global " + (r.versions.global || "-") +
       " | project " + (r.versions.project || "-"));
+    printIdentifierHooks(r.identifier_hooks);
     for (const c of r.checks) console.log(c.code + " " + c.message + (c.action ? " " + c.action : ""));
   }
   if (reports.some((r) => r.status === "error")) process.exitCode = 1;
 }
-module.exports = { inspect };
+module.exports = { inspect, withIdentifierHooks, printIdentifierHooks };
 if (require.main === module) try { main(); } catch {
   const code = "WFC_DOCTOR_INPUT";
   const message = "Check the directory and arguments. " + usage;
